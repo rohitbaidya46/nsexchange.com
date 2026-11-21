@@ -1,325 +1,165 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>NS Exchange · Coming Soon</title>
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome for Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #0B0E11;
-    }
-    .bg-grid-pattern {
-      background-image: 
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 40px 40px;
-      animation: slowDrift 20s linear infinite;
-    }
-    @keyframes slowDrift {
-      0% { background-position: 0 0; }
-      100% { background-position: 40px 40px; }
-    }
-    .candle-glow {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.03;
-      background: repeating-linear-gradient(45deg, #FCD535 0px, #FCD535 2px, transparent 2px, transparent 10px);
-      animation: candlePulse 8s ease-in-out infinite;
-    }
-    @keyframes candlePulse {
-      0%,100% { opacity: 0.02; }
-      50% { opacity: 0.05; }
-    }
-    .card-premium {
-      background: #1E2329;
-      border: 1px solid #2a313c;
-      backdrop-filter: blur(2px);
-      transition: transform 0.2s ease, border-color 0.2s;
-    }
-    .card-premium:hover {
-      border-color: #FCD53540;
-    }
-    .countdown-box {
-      background: #1E2329;
-      border: 1px solid #2a313c;
-      border-radius: 16px;
-      padding: 0.75rem 1.25rem;
-      min-width: 80px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-    }
-    .btn-accent {
-      background: #FCD535;
-      color: #0B0E11;
-      font-weight: 700;
-      transition: all 0.2s;
-      border: none;
-    }
-    .btn-accent:hover {
-      background: #e6c02a;
-      transform: scale(1.02);
-      box-shadow: 0 0 15px #FCD53560;
-    }
-    .input-dark {
-      background: #0B0E11;
-      border: 1px solid #2a313c;
-      color: white;
-    }
-    .input-dark:focus {
-      border-color: #FCD535;
-      outline: none;
-      box-shadow: 0 0 0 2px #FCD53530;
-    }
-    .footer-link {
-      color: #848e9c;
-      transition: color 0.2s;
-    }
-    .footer-link:hover {
-      color: #FCD535;
-    }
-    @media (max-width: 640px) {
-      .countdown-box {
-        min-width: 60px;
-        padding: 0.5rem 0.5rem;
-      }
-    }
-    /* Right-side logo styling */
-    .header-logo-mark {
-      background: linear-gradient(145deg, #1E2329, #0f1216);
-      border: 1px solid #FCD53540;
-      box-shadow: 0 0 12px #FCD53520;
-    }
-  </style>
-</head>
-<body class="relative text-gray-100 antialiased overflow-x-hidden">
+# VoiceFree: Free Text to Speech & Translator
 
-  <!-- Animated background layers -->
-  <div class="fixed inset-0 bg-grid-pattern z-0"></div>
-  <div class="candle-glow z-0"></div>
+A creator-focused AI text-to-speech and translation studio built for YouTube videos, Instagram Reels, and Shorts in **Hindi**, **English**, and **Hinglish**.
 
-  <div class="relative z-10 flex flex-col min-h-screen">
+> **Free to start.** Browser Web Speech voices and LibreTranslate work with zero API keys. Premium voices use your own API key configured strictly on the server and may cost money after the provider's free limit.
 
-    <!-- Header: Left logo, right logo mark (no text badge) -->
-    <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between border-b border-gray-800/50">
-      <!-- LEFT: NS Exchange Logo -->
-      <div class="flex items-center gap-2">
-        <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg">
-          <i class="fas fa-chart-line text-gray-900 text-xl"></i>
-        </div>
-        <span class="text-2xl font-bold tracking-tight text-white">NS <span class="text-[#FCD535]">Exchange</span></span>
-      </div>
-      
-      <!-- RIGHT: Clean logo mark (replaces compliance text) -->
-      <div class="header-logo-mark flex items-center justify-center w-11 h-11 rounded-xl">
-        <div class="flex flex-col items-center -space-y-1">
-          <span class="text-[#FCD535] font-black text-xl leading-5">NS</span>
-          <i class="fas fa-shield-hal text-[#FCD535] text-[10px]"></i>
-        </div>
-      </div>
-    </header>
+---
 
-    <!-- Hero Section -->
-    <main class="flex-1 flex flex-col justify-center items-center text-center px-4 sm:px-6 py-10 max-w-7xl mx-auto w-full">
-      <div class="mb-6 inline-flex items-center gap-2 bg-[#1E2329]/80 backdrop-blur-sm px-4 py-2 rounded-full border border-yellow-600/30">
-        <span class="relative flex h-3 w-3">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-        </span>
-        <span class="text-sm font-medium text-gray-300">Institutional Launch · Q4 2026</span>
-      </div>
+## Features
 
-      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
-        The Next-Gen <br class="sm:hidden"/> <span class="text-[#FCD535]">Indian Exchange</span>
-      </h1>
-      <p class="mt-5 text-lg sm:text-xl text-gray-300 max-w-3xl">
-        FIU-Compliant. Institution-Grade Security. Binance-Level Liquidity.
-      </p>
+- **Script Studio**: Paste Hindi Devanagari, English, or Hinglish scripts with live character count, word count, estimated duration, and automatic `> 5,000` character splitting & audio merging.
+- **Side-by-Side Translator**: Translate between Hindi, English, and 50+ languages using free/self-hosted **LibreTranslate** by default or optional **Google Translate API**.
+- **Auto Clean-Up**: Converts numbers into Hindi or English words (e.g., `64,000` -> `चौंसठ हज़ार`, `$64,000` -> `चौंसठ हज़ार डॉलर`), strips emojis, and normalizes pauses after `।`, `.`, `,`, `?`, `!`.
+- **Voice Selection & Previews**: Male and female voices for `hi-IN`, `en-IN`, `en-US`, and 50+ languages, with instant **Preview** buttons.
+- **Voice Controls**: Speed (`0.7x`–`1.5x`), pitch (`-10` to `+10` st), sentence pause (`200ms`–`1500ms`), style (`Calm`, `Energetic`, `News`), stability, and `MP3` / `WAV` export.
+- **Free-First Browser Capture**: Default browser `speechSynthesis` engine with optional tab-audio WAV capture, plus optional server providers (**Google Cloud TTS**, **Azure Speech**, **OpenAI TTS**, **ElevenLabs**, **Gemini AI Voice**).
+- **History & Script Library**: Persistent SQLite storage for generated voiceovers (play, download, rename, delete, regenerate) and reusable snippets like your `"97% Follow Outro"`.
+- **Auth & Daily Quota**: Guest mode (`5,000 chars/day`) and Email + Password accounts (`25,000 chars/day`) with a live quota progress bar.
 
-      <!-- Countdown Timer -->
-      <div class="mt-10 flex flex-wrap justify-center gap-3 sm:gap-5">
-        <div class="countdown-box">
-          <span id="days" class="text-4xl sm:text-5xl font-bold text-white">00</span>
-          <span class="block text-xs uppercase tracking-wider text-gray-400 mt-1">Days</span>
-        </div>
-        <div class="countdown-box">
-          <span id="hours" class="text-4xl sm:text-5xl font-bold text-white">00</span>
-          <span class="block text-xs uppercase tracking-wider text-gray-400 mt-1">Hours</span>
-        </div>
-        <div class="countdown-box">
-          <span id="minutes" class="text-4xl sm:text-5xl font-bold text-white">00</span>
-          <span class="block text-xs uppercase tracking-wider text-gray-400 mt-1">Mins</span>
-        </div>
-        <div class="countdown-box">
-          <span id="seconds" class="text-4xl sm:text-5xl font-bold text-white">00</span>
-          <span class="block text-xs uppercase tracking-wider text-gray-400 mt-1">Secs</span>
-        </div>
-      </div>
-      <p class="text-sm text-gray-400 mt-3">Launching December 31, 2026 · 23:59 IST</p>
+---
 
-      <!-- Email Signup Form -->
-      <div class="mt-10 w-full max-w-md mx-auto">
-        <form id="earlyAccessForm" class="flex flex-col sm:flex-row gap-3">
-          <input type="email" id="emailInput" placeholder="Your email address" required 
-                 class="input-dark flex-1 px-5 py-3.5 rounded-xl text-base placeholder-gray-500 focus:ring-0 transition">
-          <button type="submit" class="btn-accent px-6 py-3.5 rounded-xl text-base whitespace-nowrap shadow-lg">
-            Get Early Access
-          </button>
-        </form>
-        <div id="formFeedback" class="text-sm text-green-400 mt-2 h-5"></div>
-        <p class="text-xs text-gray-400 mt-3 flex items-center justify-center gap-1">
-          <i class="fas fa-rupee-sign text-gray-500"></i> 
-          <span>₹1 Bank Verification Ready. KYC with Live Selfie Required.</span>
-        </p>
-      </div>
+## Step-by-Step Local Setup
 
-      <!-- Features Grid (3 columns) -->
-      <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-        <div class="card-premium rounded-2xl p-6 text-left backdrop-blur-sm bg-opacity-90">
-          <div class="w-12 h-12 rounded-xl bg-[#FCD535]/10 flex items-center justify-center mb-5">
-            <i class="fas fa-passport text-2xl text-[#FCD535]"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-2">FIU-IND Compliant</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">
-            Real-time geo-tagged KYC, live selfie verification, and Travel Rule ready. Fully aligned with PMLA 2026 mandates.
-          </p>
-        </div>
-        <div class="card-premium rounded-2xl p-6 text-left backdrop-blur-sm bg-opacity-90">
-          <div class="w-12 h-12 rounded-xl bg-[#FCD535]/10 flex items-center justify-center mb-5">
-            <i class="fas fa-chart-bar text-2xl text-[#FCD535]"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-2">Spot & Futures</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">
-            Deep liquidity matching engine, sub‑millisecond order execution, USDT perpetuals with up to 125x leverage.
-          </p>
-        </div>
-        <div class="card-premium rounded-2xl p-6 text-left backdrop-blur-sm bg-opacity-90">
-          <div class="w-12 h-12 rounded-xl bg-[#FCD535]/10 flex items-center justify-center mb-5">
-            <i class="fas fa-building-columns text-2xl text-[#FCD535]"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-2">INR On/Off Ramp</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">
-            Instant deposits & withdrawals via IMPS, NEFT, UPI. Bank-grade security and 24/7 fiat liquidity.
-          </p>
-        </div>
-      </div>
-    </main>
+### Prerequisites
+- **Node.js 22+** (uses native `node:sqlite` and TypeScript execution)
+- **npm**
 
-    <!-- Footer -->
-    <footer class="border-t border-gray-800/50 mt-10 py-8 px-4 sm:px-6">
-      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          <a href="#" class="footer-link flex items-center gap-1"><i class="fas fa-shield text-xs"></i> FIU Compliance Policy</a>
-          <a href="#" class="footer-link">Terms of Service</a>
-          <a href="#" class="footer-link flex items-center gap-1"><i class="fas fa-file-certificate"></i> CERT-In Audit Report</a>
-          <a href="#" class="footer-link">Privacy</a>
-        </div>
-        <div class="text-gray-500 flex items-center gap-2">
-          <i class="far fa-copyright"></i> 
-          <span>NS Exchange 2026 · All rights reserved</span>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto mt-6 text-xs text-gray-600 flex justify-center gap-4 overflow-hidden whitespace-nowrap">
-        <span>BTC/INR 5,210,000 ▲2.4%</span> <span class="text-gray-700">|</span>
-        <span>ETH/INR 298,500 ▲1.8%</span> <span class="text-gray-700">|</span>
-        <span>SOL/INR 18,250 ▼0.5%</span> <span class="text-gray-700">|</span>
-        <span>FIU-IND Registration No. pending (ready)</span>
-      </div>
-    </footer>
-  </div>
+### 1. Install Dependencies
+```bash
+npm install
+```
 
-  <script>
-    (function() {
-      "use strict";
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` (or export variables in your shell):
+```bash
+cp .env.example .env
+```
 
-      // COUNTDOWN to Dec 31, 2026 23:59:59 IST (UTC+5:30)
-      const targetDate = new Date(Date.UTC(2026, 11, 31, 18, 29, 59));
+### 3. Run in Development
+```bash
+npm run dev
+```
+Open `http://localhost:3000`.
 
-      function updateCountdown() {
-        const now = new Date();
-        const diff = targetDate - now;
+### 4. Run Tests, Typecheck & Production Build
+```bash
+npm test
+npm run lint
+npm run build
+npm start
+```
 
-        if (diff <= 0) {
-          document.getElementById('days').textContent = '00';
-          document.getElementById('hours').textContent = '00';
-          document.getElementById('minutes').textContent = '00';
-          document.getElementById('seconds').textContent = '00';
-          return;
-        }
+---
 
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % 86400000) / 3600000);
-        const minutes = Math.floor((diff % 3600000) / 60000);
-        const seconds = Math.floor((diff % 60000) / 1000);
+## Environment Variables
 
-        document.getElementById('days').textContent = String(days).padStart(2, '0');
-        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-      }
+All API keys are kept **only on the server** in environment variables and are never sent to the browser.
 
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
+| Variable | Required | Description |
+|---|---|---|
+| `PORT` | No | Server port (defaults to `3000`) |
+| `SESSION_SECRET` | Recommended | Random 32+ char secret for signing Bearer auth tokens |
+| `GUEST_DAILY_LIMIT` | No | Daily free character limit for guests (default `5000`) |
+| `USER_DAILY_LIMIT` | No | Daily free character limit for signed-in users (default `25000`) |
+| `LIBRETRANSLATE_URL` | No | LibreTranslate endpoint (default `https://libretranslate.com/translate`) |
+| `LIBRETRANSLATE_API_KEY` | No | Optional LibreTranslate API key if your instance requires one |
+| `GOOGLE_TRANSLATE_API_KEY` | Optional | Google Cloud Translation v2 API key |
+| `GOOGLE_TTS_API_KEY` | Optional | Google Cloud Text-to-Speech API key (`hi-IN`, `en-IN` Neural2) |
+| `AZURE_SPEECH_KEY` | Optional | Azure Cognitive Services Speech key |
+| `AZURE_SPEECH_REGION` | Optional | Azure Speech region (e.g. `centralindia`, `eastus`) |
+| `OPENAI_API_KEY` | Optional | OpenAI API key for `gpt-4o-mini-tts` |
+| `ELEVENLABS_API_KEY` | Optional | ElevenLabs API key for `eleven_multilingual_v2` |
+| `GEMINI_API_KEY` | Optional | Gemini API key for `gemini-3.8-flash-lite-tts` |
+| `SUPABASE_URL` | Vercel/Cloud | Supabase project URL (when deploying serverless on Vercel) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel/Cloud | Supabase service role key (server-side only) |
 
-      // EMAIL SIGNUP + FIU-AUDIT LOG
-      const form = document.getElementById('earlyAccessForm');
-      const emailInput = document.getElementById('emailInput');
-      const feedbackDiv = document.getElementById('formFeedback');
+---
 
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const email = emailInput.value.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        
-        if (!emailRegex.test(email)) {
-          feedbackDiv.textContent = '⚠ Please enter a valid email address.';
-          feedbackDiv.classList.remove('text-green-400');
-          feedbackDiv.classList.add('text-red-400');
-          return;
-        }
-        
-        feedbackDiv.textContent = '✓ You’re on the list! Early access details will be sent.';
-        feedbackDiv.classList.remove('text-red-400');
-        feedbackDiv.classList.add('text-green-400');
-        
-        console.log(`[FIU-AUDIT] Early Access Signup: ${email}`);
-        
-        emailInput.value = '';
-        setTimeout(() => { feedbackDiv.textContent = ''; }, 5000);
-      });
+## How to Get Each Optional API Key
 
-      emailInput.addEventListener('input', function() {
-        if (feedbackDiv.classList.contains('text-red-400')) {
-          feedbackDiv.textContent = '';
-          feedbackDiv.classList.remove('text-red-400');
-        }
-      });
+1. **Google Cloud Text-to-Speech & Google Translate**:
+   - Open [Google Cloud Console](https://console.cloud.google.com/).
+   - Create or select a project, then enable **Cloud Text-to-Speech API** (and optionally **Cloud Translation API**).
+   - Go to **APIs & Services -> Credentials -> Create Credentials -> API Key**.
+   - Restrict the key to the Text-to-Speech / Translation APIs and set `GOOGLE_TTS_API_KEY` (and `GOOGLE_TRANSLATE_API_KEY`) on the server.
+2. **Azure Speech (`hi-IN-SwaraNeural`, `hi-IN-MadhurNeural`)**:
+   - Open [Azure Portal](https://portal.azure.com/) -> **Create a resource -> Speech**.
+   - Select a region close to your users (e.g. `Central India` -> `centralindia`).
+   - Copy **Key 1** into `AZURE_SPEECH_KEY` and the region slug into `AZURE_SPEECH_REGION`.
+3. **OpenAI TTS (`gpt-4o-mini-tts`)**:
+   - Go to [OpenAI Platform](https://platform.openai.com/api-keys).
+   - Click **Create new secret key** and store it in `OPENAI_API_KEY`.
+4. **ElevenLabs (`eleven_multilingual_v2`)**:
+   - Sign in at [ElevenLabs](https://elevenlabs.io/), click your profile icon -> **Profile + API key**.
+   - Copy your API key into `ELEVENLABS_API_KEY`.
+5. **LibreTranslate (Free / Self-Hosted)**:
+   - Run locally with Docker: `docker run -ti --rm -p 5000:5000 libretranslate/libretranslate` and set `LIBRETRANSLATE_URL=http://localhost:5000/translate`.
 
-      console.log('[FIU-AUDIT] NS Exchange Landing — Compliance ready. Header logo mark active.');
-    })();
-  </script>
+---
 
-  <style>
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover, 
-    input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 30px #0B0E11 inset !important;
-      -webkit-text-fill-color: white !important;
-    }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0B0E11; }
-    ::-webkit-scrollbar-thumb { background: #2a313c; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #FCD535; }
-  </style>
-</body>
-</html>
+## Deploying Free on Vercel (Frontend + API) with Supabase (Database)
+
+Because Vercel serverless functions have an ephemeral local filesystem, pair Vercel with **Supabase** (Postgres + Storage) for persistent accounts, history, library snippets, and MP3/WAV files:
+
+### 1. Create a Free Supabase Project
+1. Sign in at [Supabase](https://supabase.com/) and create a new free project.
+2. Open **SQL Editor** and create the persistent tables:
+   ```sql
+   create table if not exists users (
+     id uuid primary key default gen_random_uuid(),
+     email text unique not null,
+     password_hash text not null,
+     created_at timestamptz not null default now()
+   );
+
+   create table if not exists voiceovers (
+     id uuid primary key default gen_random_uuid(),
+     owner_key text not null,
+     title text not null,
+     script text not null,
+     cleaned_script text not null,
+     language text not null,
+     provider text not null,
+     voice_id text not null,
+     voice_label text not null,
+     format text not null,
+     speed real not null,
+     pitch real not null,
+     pause_ms int not null,
+     style text not null,
+     char_count int not null,
+     duration_sec int not null,
+     chunks_count int not null,
+     audio_url text,
+     created_at timestamptz not null default now()
+   );
+
+   create table if not exists snippets (
+     id uuid primary key default gen_random_uuid(),
+     owner_key text not null,
+     title text not null,
+     category text not null,
+     content text not null,
+     created_at timestamptz not null default now()
+   );
+   ```
+3. In **Storage**, create a private bucket named `voiceovers` for storing generated MP3/WAV files.
+4. Copy **Project URL** (`SUPABASE_URL`) and **Service Role Key** (`SUPABASE_SERVICE_ROLE_KEY`) from **Project Settings -> API**.
+
+### 2. Deploy to Vercel
+1. Push this repository to GitHub.
+2. In [Vercel](https://vercel.com/), click **Add New -> Project** and import your GitHub repo.
+3. Configure Build & Output:
+   - Framework Preset: **Vite** (with `/api/*.ts` serverless functions or Express adapter)
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+4. Add your server environment variables (`SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, plus any optional TTS keys) in **Vercel -> Project Settings -> Environment Variables**.
+5. Click **Deploy**.
+
+### Alternative: One-Click Persistent SQLite Hosting on Render
+If you want to run this exact `server.ts` + SQLite + local audio disk with zero database changes:
+1. Create a **New Web Service** on [Render](https://render.com/) connected to your GitHub repo.
+2. Build Command: `npm install && npm run build`
+3. Start Command: `npm start`
+4. Add your environment variables in the Render dashboard (and optionally attach a persistent disk mounted at `/opt/render/project/src/data`).

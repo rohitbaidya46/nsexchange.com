@@ -1,0 +1,8 @@
+{
+  "name": "NS Exchange · Coming Soon",
+  "description": "FIU-compliant next-gen Indian crypto exchange landing page with integrated Text-to-Speech audio briefing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
