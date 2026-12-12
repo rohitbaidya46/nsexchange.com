@@ -1,3 +1,4 @@
+import { safeNext } from './useAuthFlow';
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useLogout, useSession } from './session';
 import { useIdleTimeout } from './useIdleTimeout';
@@ -63,8 +64,10 @@ export function GuestOnly() {
   const loc = useLocation();
   if (isLoading) return <PageLoader />;
   if (user) {
+    // Signed-in users never see login/signup. 2FA is mandatory, so finish that first.
+    if (!user.twoFactorEnabled) return <Navigate to="/auth/2fa-setup" replace state={loc.state} />;
     const next = new URLSearchParams(loc.search).get('next');
-    return <Navigate to={next && next.startsWith('/') && !next.startsWith('//') ? next : '/markets'} replace />;
+    return <Navigate to={safeNext(next)} replace state={loc.state} />;
   }
   return <Outlet />;
 }
