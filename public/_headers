@@ -1,0 +1,21 @@
+# Cloudflare Pages headers. Adjust connect-src to your real API and WebSocket hosts.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.nsexchange.com wss://stream.nsexchange.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+# Hidden closed-beta route: never index.
+/beta-login
+  X-Robots-Tag: noindex, nofollow
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/index.html
+  Cache-Control: no-cache
+
+/mockServiceWorker.js
+  Cache-Control: no-store

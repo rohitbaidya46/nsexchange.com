@@ -1,10 +1,25 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { RouterProvider } from 'react-router-dom';
 import './index.css';
+import './i18n';
+import { AppProviders } from '@/app/providers';
+import { createRouter } from '@/app/router';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+async function enableMocks() {
+  // Compared literally so Vite can drop the whole mock layer from production builds.
+  if (import.meta.env.VITE_ENABLE_MOCKS !== 'true') return;
+  const { startMockWorker } = await import('./mocks/browser');
+  await startMockWorker();
+}
+
+enableMocks().then(() => {
+  const router = createRouter();
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <AppProviders>
+        <RouterProvider router={router} future={{ v7_startTransition: true }} />
+      </AppProviders>
+    </StrictMode>,
+  );
+});
