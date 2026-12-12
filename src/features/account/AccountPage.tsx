@@ -54,13 +54,13 @@ export default function AccountPage() {
       <Tabs value={active} onValueChange={(v) => navigate(`/account/${v}`)} className="mt-6">
         <TabsList className="flex h-auto flex-wrap justify-start" aria-label="Account sections">
           {TABS.map((t) => (
-            <TabsTrigger key={t.v} value={t.v}>
+            <TabsTrigger controls="account-panel" key={t.v} value={t.v}>
               {t.l}
             </TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
-      <div className="mt-6 space-y-6">
+      <div id="account-panel" role="tabpanel" aria-label="Account section" className="mt-6 space-y-6">
         {active === 'profile' && <ProfileTab />}
         {active === 'security' && <SecurityTab />}
         {active === 'api-keys' && <ApiKeysTab />}

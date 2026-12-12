@@ -142,7 +142,7 @@ export default function HistoryPage() {
         <Tabs value={kind} onValueChange={(v) => navigate(`/history/${v}`)}>
           <TabsList aria-label="History type">
             {TABS.map((t) => (
-              <TabsTrigger key={t.v} value={t.v}>
+              <TabsTrigger controls="history-panel" key={t.v} value={t.v}>
                 {t.l}
               </TabsTrigger>
             ))}
@@ -177,7 +177,7 @@ export default function HistoryPage() {
         </Alert>
       )}
 
-      <Card className="mt-4 overflow-hidden">
+      <Card id="history-panel" role="tabpanel" aria-label="History records" className="mt-4 overflow-hidden">
         <QueryState
           query={q}
           loading={<LoadingRows rows={6} className="p-4" />}

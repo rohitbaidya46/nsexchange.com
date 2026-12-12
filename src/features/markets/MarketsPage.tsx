@@ -71,9 +71,9 @@ export default function MarketsPage() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
           <TabsList aria-label="Market">
-            <TabsTrigger value="INR">INR</TabsTrigger>
-            <TabsTrigger value="USDT">USDT</TabsTrigger>
-            <TabsTrigger value="FAV">
+            <TabsTrigger controls="markets-panel" value="INR">INR</TabsTrigger>
+            <TabsTrigger controls="markets-panel" value="USDT">USDT</TabsTrigger>
+            <TabsTrigger controls="markets-panel" value="FAV">
               <Star className="mr-1 h-3.5 w-3.5" aria-hidden /> Favourites
             </TabsTrigger>
           </TabsList>
@@ -84,7 +84,7 @@ export default function MarketsPage() {
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-lg border">
+      <div id="markets-panel" role="tabpanel" aria-label="Market list" className="mt-4 overflow-x-auto rounded-lg border">
         {loading ? (
           <LoadingRows rows={10} className="p-3" />
         ) : error ? (

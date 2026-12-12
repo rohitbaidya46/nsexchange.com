@@ -4,7 +4,7 @@ import { ChevronDown, Search } from 'lucide-react';
 import type { Pair, Ticker } from '@/api/types';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { TabPanel, Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatPrice } from '@/lib/format';
 import { ChangeText } from '@/features/market/ChangeText';
 import { AssetIcon } from '@/features/market/AssetIcon';
@@ -32,10 +32,11 @@ export function PairSelector({ pair, pairs, tickers }: { pair: Pair; pairs: Pair
         </div>
         <Tabs value={quote} onValueChange={setQuote} className="mt-3">
           <TabsList>
-            <TabsTrigger value="INR">INR</TabsTrigger>
-            <TabsTrigger value="USDT">USDT</TabsTrigger>
+            <TabsTrigger controls="pair-panel" value="INR">INR</TabsTrigger>
+            <TabsTrigger controls="pair-panel" value="USDT">USDT</TabsTrigger>
           </TabsList>
         </Tabs>
+        <TabPanel id="pair-panel" label="Pairs">
         <ul className="mt-2 max-h-80 overflow-y-auto">
           {list.map((p) => {
             const t = tickers.get(p.symbol);
@@ -60,6 +61,7 @@ export function PairSelector({ pair, pairs, tickers }: { pair: Pair; pairs: Pair
           })}
           {list.length === 0 && <li className="p-4 text-center text-sm text-muted-foreground">No markets found</li>}
         </ul>
+        </TabPanel>
       </DialogContent>
     </Dialog>
   );

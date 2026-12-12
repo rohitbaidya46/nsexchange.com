@@ -19,7 +19,7 @@ export function AppLayout() {
           <Logo />
           <ThemeToggle />
         </header>
-        <main id="main" className="flex-1">
+        <main id="main" className="min-h-[calc(100vh-4rem)] flex-1">
           <Suspense fallback={<PageLoader />}>
             <Outlet />
           </Suspense>
@@ -36,7 +36,7 @@ export function AppLayout() {
       <ConnectionBanner />
       <SiteHeader />
       <Flash />
-      <main id="main" className="flex-1">
+      <main id="main" className="min-h-[calc(100vh-4rem)] flex-1">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

@@ -8,9 +8,20 @@ const COLORS: Record<string, string> = {
 /** Neutral lettermark (no third-party logos bundled). */
 export function AssetIcon({ asset, className }: { asset: string; className?: string }) {
   const bg = COLORS[asset] ?? '#475569';
+  const fg = textOn(bg);
   return (
-    <span aria-hidden className={cn('inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white', className)} style={{ background: bg }}>
+    <span aria-hidden className={cn('inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold', className)} style={{ background: bg, color: fg }}>
       {asset === 'INR' ? '₹' : asset.slice(0, 3)}
     </span>
   );
+}
+
+/** Black or white, whichever contrasts more with `hex` (always at least 4.5:1). */
+function textOn(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return (l + 0.05) / 0.05 > 1.05 / (l + 0.05) ? '#000' : '#fff';
 }

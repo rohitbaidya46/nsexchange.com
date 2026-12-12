@@ -76,7 +76,7 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
                   {env.grievanceEmail}
                 </a>
               </p>
-              <Link to="/legal/grievance-redressal" className="text-muted-foreground underline">
+              <Link to="/legal/grievance-redressal" className="inline-block py-1 text-muted-foreground underline">
                 Grievance redressal process
               </Link>
             </div>
