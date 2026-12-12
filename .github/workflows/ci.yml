@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Production build (mocks off)
+        run: npm run build
+        env:
+          VITE_ENABLE_MOCKS: 'false'
+      - name: Check no mock code ships
+        run: |
+          test ! -f dist/mockServiceWorker.js
+          ! grep -l "MSW enabled" dist/assets/*.js
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env:
+          CI: 'true'
