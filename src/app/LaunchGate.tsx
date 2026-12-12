@@ -6,6 +6,13 @@ import { useSession } from '@/features/auth/session';
 import ComingSoonPage from '@/features/coming-soon/ComingSoonPage';
 import { PageLoader } from '@/components/layout/PageLoader';
 
+/** True while the Coming soon gate applies to this visitor (used for minimal chrome on legal pages). */
+export function useGateActive(comingSoon = env.comingSoon, launchAt = env.launchAt): boolean {
+  const launched = useHasReached(launchAt);
+  const session = useSession();
+  return comingSoon && !launched && !session.data?.betaAccess;
+}
+
 export function isGateExempt(pathname: string): boolean {
   const p = pathname.replace(/\/+$/, '') || '/';
   return COMING_SOON_ALLOWED_PATHS.includes(p);

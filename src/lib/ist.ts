@@ -61,3 +61,8 @@ export function formatIstDateTime(input: string | number | Date): string {
 }
 
 export const pad2 = (n: number) => String(n).padStart(2, '0');
+
+/** "15:04:05" in IST, for trade tapes. */
+export function formatIstClock(input: string | number | Date): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: IST_TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date(input));
+}

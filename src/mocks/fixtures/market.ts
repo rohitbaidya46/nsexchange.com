@@ -117,13 +117,11 @@ function initSim(pair: Pair): Sim {
   const base = seedFor(pair);
   const changePct = (r() - 0.45) * 12; // -5.4% .. +6.6%
   const open24 = base / (1 + changePct / 100);
-  const spark: number[] = [];
-  let p = open24;
-  for (let i = 0; i < 24; i++) {
-    p = p * (1 + (r() - 0.5) * 0.02);
-    spark.push(p);
-  }
-  spark[23] = base;
+  // Random walk from open24, then bend it (Brownian bridge) so it ends exactly at `base`.
+  const walk: number[] = [open24];
+  for (let i = 1; i < 24; i++) walk.push(walk[i - 1] * (1 + (r() - 0.5) * 0.02));
+  const drift = base / walk[23];
+  const spark = walk.map((v, i) => v * drift ** (i / 23));
   const volUnits = pair.quote === 'INR' ? 5e6 + r() * 5e8 : 5e4 + r() * 5e6;
   return {
     last: base,
