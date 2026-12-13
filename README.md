@@ -203,11 +203,11 @@ WebSocket (`VITE_WS_URL`):
 
 ## Deploying to GitHub Pages (current)
 
-`.github/workflows/deploy-pages.yml` deploys on every push to `main`. It builds a production bundle with mocks off and Coming soon mode on. The site is served at `https://<owner>.github.io/<repo>/`, so the build sets `BASE_PATH=/<repo>/`.
+`.github/workflows/deploy-pages.yml` deploys on every push to `main`. It builds a production bundle with mocks off and Coming soon mode on. The build reads the path and URL from the Pages settings. With the custom domain (`nsexchange.com`) set, the site is built for `/`. Without it, it's built for `/<repo>/` on `github.io`.
 
 - **Pages source:** in Settings → Pages, Source must be **GitHub Actions**.
 - **Configuration:** set any `VITE_*` value as a repository variable (Settings → Secrets and variables → Actions → Variables). Examples: `VITE_API_URL` once the backend exists, `VITE_FIU_REG_NO`, or `VITE_COMING_SOON=false` after launch. Then re-run the workflow.
-- **Custom domain:** to use `nsexchange.com`, add it in Settings → Pages. Then set the variables `BASE_PATH=/` and `SITE_URL=https://nsexchange.com`.
+- **Custom domain:** managed in Settings → Pages. The DNS must point at GitHub Pages, and "Enforce HTTPS" should be on.
 - **SPA fallback:** GitHub Pages has no rewrites, so the build copies `index.html` to `404.html` to make deep links work.
 - **Limitations:** GitHub Pages ignores `public/_headers`, so the CSP and other security headers don't apply there. It also can't proxy `/api` to the backend. For production with a backend, use Cloudflare Pages as described below, or put Cloudflare in front of Pages.
 - **Backend:** until it exists, the waitlist form shows "We couldn't add you right now".

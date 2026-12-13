@@ -5,8 +5,8 @@
 #   VITE_COMING_SOON   default "true"
 #   VITE_LAUNCH_AT     default 2027-02-19T10:00:00+05:30
 #   VITE_API_URL, VITE_WS_URL, VITE_FIU_REG_NO, VITE_SUPPORT_EMAIL, VITE_GRIEVANCE_EMAIL
-#   BASE_PATH          default "/<repo-name>/"; set to "/" when using a custom domain
-#   SITE_URL           default https://<owner>.github.io/<repo-name>
+#   BASE_PATH / SITE_URL  override the path and URL; by default they come from the Pages
+#                         settings (custom domain → "/", otherwise "/<repo-name>/")
 name: Deploy to GitHub Pages
 
 on:
@@ -36,19 +36,21 @@ jobs:
       VITE_FIU_REG_NO: ${{ vars.VITE_FIU_REG_NO || '[RE-ID]' }}
       VITE_SUPPORT_EMAIL: ${{ vars.VITE_SUPPORT_EMAIL || 'support@nsexchange.com' }}
       VITE_GRIEVANCE_EMAIL: ${{ vars.VITE_GRIEVANCE_EMAIL || 'grievance@nsexchange.com' }}
-      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
-      VITE_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: test ! -f dist/mockServiceWorker.js
-      - uses: actions/configure-pages@v5
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH || format('{0}/', steps.pages.outputs.base_path) }}
+          VITE_SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+      - run: test ! -f dist/mockServiceWorker.js && grep -o 'src="[^"]*index-[^"]*"' dist/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
