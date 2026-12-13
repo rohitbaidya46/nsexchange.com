@@ -12,6 +12,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths: ['apps/web/**', 'packages/**', 'package-lock.json', '.github/workflows/deploy-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -32,10 +33,10 @@ jobs:
       VITE_COMING_SOON: ${{ vars.VITE_COMING_SOON || 'true' }}
       VITE_LAUNCH_AT: ${{ vars.VITE_LAUNCH_AT || '2027-02-19T10:00:00+05:30' }}
       VITE_API_URL: ${{ vars.VITE_API_URL }}
-      VITE_WS_URL: ${{ vars.VITE_WS_URL || 'wss://stream.nsexchange.com/ws' }}
-      VITE_FIU_REG_NO: ${{ vars.VITE_FIU_REG_NO || '[RE-ID]' }}
-      VITE_SUPPORT_EMAIL: ${{ vars.VITE_SUPPORT_EMAIL || 'support@nsexchange.com' }}
-      VITE_GRIEVANCE_EMAIL: ${{ vars.VITE_GRIEVANCE_EMAIL || 'grievance@nsexchange.com' }}
+      VITE_WS_URL: ${{ vars.VITE_WS_URL || 'wss://stream.ns.exchange/ws' }}
+      VITE_FIU_REG_NO: ${{ vars.VITE_FIU_REG_NO }}
+      VITE_SUPPORT_EMAIL: ${{ vars.VITE_SUPPORT_EMAIL || 'support@ns.exchange' }}
+      VITE_GRIEVANCE_EMAIL: ${{ vars.VITE_GRIEVANCE_EMAIL || 'grievance@ns.exchange' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,14 +47,14 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build -w nsexchange-web
         env:
           BASE_PATH: ${{ vars.BASE_PATH || format('{0}/', steps.pages.outputs.base_path) }}
           VITE_SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
-      - run: test ! -f dist/mockServiceWorker.js && grep -o 'src="[^"]*index-[^"]*"' dist/index.html
+      - run: test ! -f apps/web/dist/mockServiceWorker.js && grep -o 'src="[^"]*index-[^"]*"' apps/web/dist/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: apps/web/dist
 
   deploy:
     needs: build

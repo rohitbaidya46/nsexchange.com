@@ -19,17 +19,20 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Design tokens are generated and pass WCAG checks
+        run: npm run tokens && git diff --exit-code -- apps/web/src/styles apps/mobile/lib/theme packages/design-tokens/index.ts
       - run: npm run typecheck
       - run: npm test
       - name: Production build (mocks off)
-        run: npm run build
+        run: npm run build -w nsexchange-web
         env:
           VITE_ENABLE_MOCKS: 'false'
       - name: Check no mock code ships
         run: |
-          test ! -f dist/mockServiceWorker.js
-          ! grep -l "MSW enabled" dist/assets/*.js
+          test ! -f apps/web/dist/mockServiceWorker.js
+          ! grep -l "MSW enabled" apps/web/dist/assets/*.js
       - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
       - run: npm run e2e
         env:
           CI: 'true'

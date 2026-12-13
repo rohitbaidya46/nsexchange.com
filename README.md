@@ -6,6 +6,8 @@ This repository is **only the client**. Matching, wallets, the ledger and all bu
 
 **Stack:** React 18, TypeScript, Vite, Tailwind with Radix/shadcn-style components, TanStack Query, React Router, Zod, i18next, TradingView Lightweight Charts, native WebSocket, MSW, Vitest and Playwright.
 
+**Monorepo:** `apps/web` (this web app), `apps/mobile` (Flutter, in progress), `packages/design-tokens` (shared colours, type and logo; run `npm run tokens`), `packages/api-spec` (OpenAPI) and `mocks/` (shared fixtures). The structure, navigation maps and API resource list are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Run every `npm` command below from the repo root; root scripts forward to the web workspace.
+
 ---
 
 ## Quick start

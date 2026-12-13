@@ -1,0 +1,61 @@
+{
+  "common": {
+    "riskLine": "Crypto prices can move sharply. Trade only what you can afford to lose. Crypto assets are unregulated and highly risky.",
+    "fiuLine": "Registered with FIU-IND as a Reporting Entity (Reg. No. {{regNo}})",
+    "copyright": "© {{year}} NS Exchange · {{company}}",
+    "support": "Support",
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Toggle colour theme",
+    "offline": "You are offline. Prices and balances may be out of date.",
+    "reconnecting": "Live data connection lost. Reconnecting…",
+    "language": "Language",
+    "optional": "optional"
+  },
+  "comingSoon": {
+    "title": "NS Exchange is coming soon",
+    "subtitle": "India's compliant crypto exchange. Launching 19 February 2027.",
+    "countdownLabel": "Time until launch",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "launchTime": "Launch time: {{time}}",
+    "featureInr": "Spot, Swap and P2P in one wallet",
+    "featureInrDesc": "Trade INR and USDT markets, swap instantly at a locked rate, or buy USDT P2P with INR.",
+    "featureKyc": "KYC-verified accounts",
+    "featureKycDesc": "Every account is identity-verified. NS Exchange is registering with FIU-IND as a reporting entity under PMLA.",
+    "featureCold": "Cold storage for most funds",
+    "featureColdDesc": "Most customer crypto is held offline in cold wallets.",
+    "launched": "We're live! Loading NS Exchange…"
+  },
+  "waitlist": {
+    "heading": "Join the waitlist",
+    "intro": "Get an email when sign-ups open.",
+    "name": "Full name",
+    "email": "Email",
+    "mobile": "Mobile number",
+    "mobileHint": "10-digit Indian mobile number. Used only for launch SMS.",
+    "consent": "I agree to receive launch updates from NS Exchange and accept the <privacy>Privacy Policy</privacy>.",
+    "submit": "Join the waitlist",
+    "submitting": "Joining…",
+    "successTitle": "You're on the list. We'll notify you before launch.",
+    "alreadyJoined": "You've already joined the waitlist on this device.",
+    "joinAnother": "Add another email",
+    "referralTitle": "Share your link to move up the list",
+    "share": "Share",
+    "position": "Your place in the queue: #{{position}}",
+    "errors": {
+      "nameRequired": "Enter your full name.",
+      "nameShort": "Name must be at least 2 characters.",
+      "nameLong": "Name must be 80 characters or fewer.",
+      "nameChars": "Use letters, spaces, dots, apostrophes or hyphens only.",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address, like name@example.com.",
+      "mobileInvalid": "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.",
+      "consentRequired": "Please tick the box to agree before joining.",
+      "rateLimited": "Too many attempts. Please wait {{seconds}}s and try again.",
+      "duplicate": "This email is already on the waitlist.",
+      "generic": "We couldn't add you right now. Please try again in a moment."
+    }
+  }
+}
