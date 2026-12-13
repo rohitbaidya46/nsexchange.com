@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '@/api';
 import { isApiError } from '@/api/client';
 import type { AuthChallenge, OAuthProvider } from '@/api/types';
@@ -13,6 +13,7 @@ export default function OAuthCallbackPage() {
   const { provider } = useParams<{ provider: OAuthProvider }>();
   const [params] = useSearchParams();
   const { challenge, advance } = useAuthFlow(params.get('next'));
+  const navigate = useNavigate();
   const [error, setError] = useState<string>();
   const started = useRef(false);
 
@@ -43,7 +44,7 @@ export default function OAuthCallbackPage() {
   if (challenge && (challenge.step === 'otp' || challenge.step === 'totp')) {
     return (
       <AuthCard title="Two-factor authentication">
-        <CodeStep key={challenge.step} kind={challenge.step} challenge={challenge} onDone={advance} onBack={() => window.location.assign('/login')} />
+        <CodeStep key={challenge.step} kind={challenge.step} challenge={challenge} onDone={advance} onBack={() => navigate('/login')} />
       </AuthCard>
     );
   }

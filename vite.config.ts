@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { rmSync } from 'node:fs';
+import { copyFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
@@ -16,11 +16,16 @@ function stripMockWorker(enabled: boolean): Plugin {
     },
     closeBundle() {
       if (!enabled) rmSync(resolve(outDir, 'mockServiceWorker.js'), { force: true });
+      // SPA fallback for hosts without rewrites (GitHub Pages serves 404.html for unknown paths).
+      const index = resolve(outDir, 'index.html');
+      if (existsSync(index)) copyFileSync(index, resolve(outDir, '404.html'));
     },
   };
 }
 
 export default defineConfig(({ mode }) => ({
+  // Sub-path deploys (e.g. GitHub Pages project sites) set BASE_PATH=/repo-name/.
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), stripMockWorker(loadEnv(mode, process.cwd(), 'VITE_').VITE_ENABLE_MOCKS === 'true')],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

@@ -115,4 +115,4 @@ export const ROUTER_FUTURE = {
   v7_skipActionErrorRevalidation: true,
 } as const;
 
-export const createRouter = () => createBrowserRouter(routes, { future: ROUTER_FUTURE });
+export const createRouter = () => createBrowserRouter(routes, { future: ROUTER_FUTURE, basename: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/' });

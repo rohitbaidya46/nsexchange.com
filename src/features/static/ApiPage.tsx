@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { z } from 'zod';
 import { useMutation } from '@tanstack/react-query';
@@ -85,9 +86,9 @@ POST /v1/orders   { "symbol": "BTC-INR", "side": "buy",
           Read the full API documentation
         </a>{' '}
         · Create keys in{' '}
-        <a href="/account/api-keys" className="underline">
+        <Link to="/account/api-keys" className="underline">
           Account → API keys
-        </a>
+        </Link>
       </p>
 
       <Card>

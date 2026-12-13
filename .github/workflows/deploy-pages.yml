@@ -1,0 +1,64 @@
+# Builds the Vite app and deploys it to GitHub Pages.
+# Settings → Pages → Source must be "GitHub Actions".
+#
+# Optional repository variables (Settings → Secrets and variables → Actions → Variables):
+#   VITE_COMING_SOON   default "true"
+#   VITE_LAUNCH_AT     default 2027-02-19T10:00:00+05:30
+#   VITE_API_URL, VITE_WS_URL, VITE_FIU_REG_NO, VITE_SUPPORT_EMAIL, VITE_GRIEVANCE_EMAIL
+#   BASE_PATH          default "/<repo-name>/"; set to "/" when using a custom domain
+#   SITE_URL           default https://<owner>.github.io/<repo-name>
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_ENABLE_MOCKS: 'false'
+      VITE_COMING_SOON: ${{ vars.VITE_COMING_SOON || 'true' }}
+      VITE_LAUNCH_AT: ${{ vars.VITE_LAUNCH_AT || '2027-02-19T10:00:00+05:30' }}
+      VITE_API_URL: ${{ vars.VITE_API_URL }}
+      VITE_WS_URL: ${{ vars.VITE_WS_URL || 'wss://stream.nsexchange.com/ws' }}
+      VITE_FIU_REG_NO: ${{ vars.VITE_FIU_REG_NO || '[RE-ID]' }}
+      VITE_SUPPORT_EMAIL: ${{ vars.VITE_SUPPORT_EMAIL || 'support@nsexchange.com' }}
+      VITE_GRIEVANCE_EMAIL: ${{ vars.VITE_GRIEVANCE_EMAIL || 'grievance@nsexchange.com' }}
+      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+      VITE_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: test ! -f dist/mockServiceWorker.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
