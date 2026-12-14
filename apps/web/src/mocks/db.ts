@@ -81,13 +81,13 @@ function demoUser(): MockUser {
     createdAt: iso(40 * DAY),
     kyc: structuredClone(approvedKyc),
     balances: [
-      { asset: 'INR', available: '250000.00', inOrders: '15000.00', inrValue: '0' },
-      { asset: 'BTC', available: '0.04210000', inOrders: '0.00500000', inrValue: '0' },
-      { asset: 'ETH', available: '1.250000', inOrders: '0', inrValue: '0' },
-      { asset: 'USDT', available: '1520.50', inOrders: '0', inrValue: '0' },
-      { asset: 'SOL', available: '12.5000', inOrders: '0', inrValue: '0' },
-      { asset: 'XRP', available: '850.00', inOrders: '0', inrValue: '0' },
-      { asset: 'DOGE', available: '0.40', inOrders: '0', inrValue: '0' },
+      { asset: 'INR', available: '250000.00', inEscrow: '0', inOrders: '15000.00', inrValue: '0' },
+      { asset: 'BTC', available: '0.04210000', inEscrow: '0', inOrders: '0.00500000', inrValue: '0' },
+      { asset: 'ETH', available: '1.250000', inEscrow: '0', inOrders: '0', inrValue: '0' },
+      { asset: 'USDT', available: '1520.50', inEscrow: '120.00', inOrders: '0', inrValue: '0' },
+      { asset: 'SOL', available: '12.5000', inEscrow: '0', inOrders: '0', inrValue: '0' },
+      { asset: 'XRP', available: '850.00', inEscrow: '0', inOrders: '0', inrValue: '0' },
+      { asset: 'DOGE', available: '0.40', inEscrow: '0', inOrders: '0', inrValue: '0' },
     ],
     orders: [
       order('ord_1', 'BTC-INR', 'buy', 'limit', '8300000.00', '0.001800', 'open', iso(2 * 3600_000)),
@@ -186,7 +186,7 @@ export function newUser(identifier: string, password: string): MockUser {
     kycStatus: 'not_started',
     createdAt: new Date().toISOString(),
     kyc: emptyKyc(),
-    balances: [{ asset: 'INR', available: '0.00', inOrders: '0.00', inrValue: '0' }],
+    balances: [{ asset: 'INR', available: '0.00', inEscrow: '0', inOrders: '0.00', inrValue: '0' }],
     orders: [],
     fills: [],
     deposits: [],
@@ -207,7 +207,7 @@ function initial(): DbShape {
   return { users: [demoUser(), fresh], sessionUserId: null, challenges: [], waitlist: [], reauthTokens: [], pendingTotp: {} };
 }
 
-const KEY = 'ns_mock_db_v1';
+const KEY = 'ns_mock_db_v2';
 function load(): DbShape {
   try {
     const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(KEY) : null;

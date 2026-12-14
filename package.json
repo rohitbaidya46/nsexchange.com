@@ -1,7 +1,10 @@
 {
   "name": "ns-exchange",
   "private": true,
-  "workspaces": ["apps/web", "packages/*"],
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
   "scripts": {
     "tokens": "npm run build -w @ns/design-tokens",
     "dev": "npm run dev -w nsexchange-web",
@@ -9,7 +12,9 @@
     "test": "npm test -w nsexchange-web",
     "e2e": "npm run e2e -w nsexchange-web",
     "typecheck": "npm run typecheck -w nsexchange-web",
-    "spec:lint": "npx --yes @redocly/cli@1 lint packages/api-spec/openapi.yaml"
+    "api": "npm run build -w @ns/api-spec && npm run lint -w @ns/api-spec"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

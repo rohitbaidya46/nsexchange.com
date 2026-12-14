@@ -1,0 +1,62 @@
+# WebSocket contract shared by web (src/api/ws.ts) and mobile (lib/api/ws_client.dart).
+# Payload schemas reference openapi.yaml components.
+asyncapi: 3.0.0
+info:
+  title: NS Exchange stream
+  version: 0.1.0
+  description: |
+    One socket per client. Public channels need no auth; private channels use the
+    session (web cookie) or `?token=` (mobile access token).
+    Client → server: `{"op":"subscribe"|"unsubscribe","channels":[...]}`, `{"op":"ping"}` every 20 s.
+    Server → client: `{"ch": <channel>, "data": <payload>}` and `{"op":"pong"}`.
+    Clients reconnect with exponential backoff (1 s → 30 s, jitter), resubscribe,
+    and show an offline / reconnecting banner. Book messages are full snapshots
+    (top 50 levels) so a missed message never corrupts state.
+servers:
+  production:
+    host: stream.ns.exchange
+    pathname: /ws
+    protocol: wss
+channels:
+  tickers:
+    address: tickers
+    messages: { tickers: { payload: { type: array, items: { $ref: 'openapi.yaml#/components/schemas/Ticker' } } } }
+  book:
+    address: 'book:{symbol}'
+    parameters: { symbol: { description: 'Pair symbol, e.g. BTC-INR' } }
+    messages: { book: { payload: { $ref: 'openapi.yaml#/components/schemas/OrderBook' } } }
+  trades:
+    address: 'trades:{symbol}'
+    parameters: { symbol: { description: 'Pair symbol' } }
+    messages: { trades: { payload: { type: array, items: { $ref: 'openapi.yaml#/components/schemas/PublicTrade' } } } }
+  orders:
+    address: orders
+    description: Private. The user's spot order updates.
+    messages: { order: { payload: { $ref: 'openapi.yaml#/components/schemas/Order' } } }
+  balances:
+    address: balances
+    description: Private. One-wallet balances (available, in escrow, in orders).
+    messages: { balances: { payload: { type: array, items: { $ref: 'openapi.yaml#/components/schemas/Balance' } } } }
+  p2p:
+    address: 'p2p:{orderId}'
+    description: Private. P2P order status changes and chat messages.
+    parameters: { orderId: { description: 'P2P order id' } }
+    messages:
+      p2pEvent:
+        payload:
+          type: object
+          properties:
+            order: { $ref: 'openapi.yaml#/components/schemas/P2pOrder' }
+            message: { $ref: 'openapi.yaml#/components/schemas/P2pMessage' }
+  notifications:
+    address: notifications
+    description: Private. Same events as push; never contains OTPs or balances.
+    messages: { notification: { payload: { $ref: 'openapi.yaml#/components/schemas/AppNotification' } } }
+operations:
+  receiveTickers: { action: receive, channel: { $ref: '#/channels/tickers' } }
+  receiveBook: { action: receive, channel: { $ref: '#/channels/book' } }
+  receiveTrades: { action: receive, channel: { $ref: '#/channels/trades' } }
+  receiveOrders: { action: receive, channel: { $ref: '#/channels/orders' } }
+  receiveBalances: { action: receive, channel: { $ref: '#/channels/balances' } }
+  receiveP2p: { action: receive, channel: { $ref: '#/channels/p2p' } }
+  receiveNotifications: { action: receive, channel: { $ref: '#/channels/notifications' } }

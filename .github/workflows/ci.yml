@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - name: Design tokens are generated and pass WCAG checks
         run: npm run tokens && git diff --exit-code -- apps/web/src/styles apps/mobile/lib/theme packages/design-tokens/index.ts
+      - name: OpenAPI spec is generated and valid
+        run: npm run api && git diff --exit-code -- packages/api-spec/openapi.yaml
       - run: npm run typecheck
       - run: npm test
       - name: Production build (mocks off)

@@ -11,7 +11,7 @@ const MAKER = 0.002;
 function bal(u: MockUser, asset: string) {
   let b = u.balances.find((x) => x.asset === asset);
   if (!b) {
-    b = { asset, available: '0', inOrders: '0', inrValue: '0' };
+    b = { asset, available: '0', inEscrow: '0', inOrders: '0', inrValue: '0' };
     u.balances.push(b);
   }
   return b;
