@@ -10,10 +10,9 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 
 const NAV = [
   { to: '/markets', label: 'Markets' },
-  { to: '/trade/BTC-INR', label: 'Trade', match: '/trade' },
-  { to: '/fees', label: 'Fees' },
-  { to: '/api', label: 'API' },
-  { to: '/support', label: 'Support' },
+  { to: '/spot/BTC-INR', label: 'Spot' },
+  { to: '/swap', label: 'Swap' },
+  { to: '/p2p', label: 'P2P' },
 ];
 const AUTH_NAV = [
   { to: '/wallet', label: 'Wallet' },
@@ -25,7 +24,7 @@ export function SiteHeader() {
   const { data: user } = useSession();
   const logout = useLogout();
   const navigate = useNavigate();
-  const items = user ? [...NAV.slice(0, 2), ...AUTH_NAV, ...NAV.slice(2)] : NAV;
+  const items = user ? [...NAV, ...AUTH_NAV] : NAV;
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     cn('rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted', isActive ? 'text-foreground' : 'text-muted-foreground');

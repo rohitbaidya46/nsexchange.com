@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Navigate, Outlet, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet, useParams, type RouteObject } from 'react-router-dom';
 import { LaunchGate } from './LaunchGate';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { CookieConsent } from '@/components/layout/CookieConsent';
@@ -28,6 +28,11 @@ const ApiPage = lazy(() => import('@/features/static/ApiPage'));
 const Support = lazy(() => import('@/features/support/SupportPage'));
 const Legal = lazy(() => import('@/features/legal/LegalPage'));
 const NotFound = lazy(() => import('./NotFound'));
+
+function LegacyTradeRedirect() {
+  const { symbol = 'BTC-INR' } = useParams();
+  return <Navigate to={`/spot/${symbol}`} replace />;
+}
 
 function Root() {
   return (
@@ -59,8 +64,11 @@ export const routes: RouteObject[] = [
             children: [
               { index: true, element: <Landing /> },
               { path: 'markets', element: <Markets /> },
-              { path: 'trade', element: <Navigate to="/trade/BTC-INR" replace /> },
-              { path: 'trade/:symbol', element: <Trade /> },
+              { path: 'spot', element: <Navigate to="/spot/BTC-INR" replace /> },
+              { path: 'spot/:symbol', element: <Trade /> },
+              // Old links: /trade/* → /spot/*
+              { path: 'trade', element: <Navigate to="/spot/BTC-INR" replace /> },
+              { path: 'trade/:symbol', element: <LegacyTradeRedirect /> },
               { path: 'fees', element: <Fees /> },
               { path: 'api', element: <ApiPage /> },
               { path: 'support', element: <Support /> },

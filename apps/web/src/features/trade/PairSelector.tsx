@@ -46,7 +46,7 @@ export function PairSelector({ pair, pairs, tickers }: { pair: Pair; pairs: Pair
                   className="flex w-full items-center gap-2 rounded px-2 py-2 text-sm hover:bg-muted"
                   onClick={() => {
                     setOpen(false);
-                    navigate(`/trade/${p.symbol}`);
+                    navigate(`/spot/${p.symbol}`);
                   }}
                 >
                   <AssetIcon asset={p.base} className="h-6 w-6" />

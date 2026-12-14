@@ -31,7 +31,7 @@ export default function TradePage() {
   if (pairs.isLoading) return <PageLoader />;
   if (pairs.isError) return <ErrorState error={pairs.error} onRetry={() => pairs.refetch()} />;
   if (!pair) {
-    if (symbol !== symbol.toUpperCase()) return <Navigate to={`/trade/${symbol.toUpperCase()}`} replace />;
+    if (symbol !== symbol.toUpperCase()) return <Navigate to={`/spot/${symbol.toUpperCase()}`} replace />;
     return (
       <div className="container py-16 text-center">
         <h1 className="text-2xl font-bold">Market not found</h1>

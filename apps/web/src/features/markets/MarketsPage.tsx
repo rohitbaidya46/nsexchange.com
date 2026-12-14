@@ -115,7 +115,7 @@ export default function MarketsPage() {
               {rows.map(({ pair, name, t }) => {
                 const fav = favourites.has(pair.symbol);
                 return (
-                  <tr key={pair.symbol} className="cursor-pointer border-b last:border-0 hover:bg-muted/50" onClick={() => navigate(`/trade/${pair.symbol}`)}>
+                  <tr key={pair.symbol} className="cursor-pointer border-b last:border-0 hover:bg-muted/50" onClick={() => navigate(`/spot/${pair.symbol}`)}>
                     <td className="px-3 py-2">
                       <button
                         onClick={(e) => {
@@ -130,7 +130,7 @@ export default function MarketsPage() {
                       </button>
                     </td>
                     <td className="px-3 py-2">
-                      <Link to={`/trade/${pair.symbol}`} className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                      <Link to={`/spot/${pair.symbol}`} className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
                         <AssetIcon asset={pair.base} />
                         <span>
                           <span className="font-semibold">{pair.base}</span>

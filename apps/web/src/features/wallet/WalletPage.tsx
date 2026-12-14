@@ -73,7 +73,7 @@ export default function WalletPage() {
         <QueryState
           query={balances}
           loading={<LoadingRows rows={6} className="p-4" />}
-          isEmpty={(d) => d.every((b) => Number(b.available) + Number(b.inOrders) === 0)}
+          isEmpty={(d) => d.every((b) => Number(b.available) + Number(b.inEscrow) + Number(b.inOrders) === 0)}
           empty={<EmptyState title="Your wallet is empty" description={kycOk ? 'Deposit INR from your verified bank account to get started.' : 'Complete KYC to start depositing.'} />}
         >
           {(data) => {
@@ -87,7 +87,12 @@ export default function WalletPage() {
                     <tr>
                       <th scope="col" className="px-4 py-2 font-medium">Asset</th>
                       <th scope="col" className="px-4 py-2 text-right font-medium">Available</th>
-                      <th scope="col" className="px-4 py-2 text-right font-medium">In orders</th>
+                      <th scope="col" className="px-4 py-2 text-right font-medium">
+                        In escrow <span className="font-normal">(P2P)</span>
+                      </th>
+                      <th scope="col" className="px-4 py-2 text-right font-medium">
+                        In orders <span className="font-normal">(spot)</span>
+                      </th>
                       <th scope="col" className="px-4 py-2 text-right font-medium">INR value</th>
                       <th scope="col" className="px-4 py-2 text-right font-medium">
                         <span className="sr-only">Actions</span>
@@ -106,8 +111,9 @@ export default function WalletPage() {
                             </span>
                           </td>
                           <td className="px-4 py-3 text-right tabular">{mask(fmt(b.available))}</td>
+                          <td className="px-4 py-3 text-right tabular text-muted-foreground">{mask(fmt(b.inEscrow))}</td>
                           <td className="px-4 py-3 text-right tabular text-muted-foreground">{mask(fmt(b.inOrders))}</td>
-                          <td className="px-4 py-3 text-right tabular">{mask(formatINR(isInr ? Number(b.available) + Number(b.inOrders) : b.inrValue))}</td>
+                          <td className="px-4 py-3 text-right tabular">{mask(formatINR(isInr ? Number(b.available) + Number(b.inEscrow) + Number(b.inOrders) : b.inrValue))}</td>
                           <td className="px-4 py-3 text-right">
                             <div className="flex justify-end gap-1">
                               <Button size="sm" variant="ghost" asChild>
@@ -118,7 +124,7 @@ export default function WalletPage() {
                               </Button>
                               {!isInr && (
                                 <Button size="sm" variant="ghost" asChild>
-                                  <Link to={`/trade/${b.asset}-INR`}>Trade</Link>
+                                  <Link to={`/spot/${b.asset}-INR`}>Trade</Link>
                                 </Button>
                               )}
                             </div>

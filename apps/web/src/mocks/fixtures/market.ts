@@ -51,18 +51,6 @@ export const SEEDS: Seed[] = [
     net('BEP20', 'BNB Smart Chain (BEP20)', { confirmations: 15, withdrawFee: '0.5', minWithdraw: '10', minDeposit: '1', addressRegex: EVM, etaMinutes: 3 }),
     net('POLYGON', 'Polygon PoS', { confirmations: 128, withdrawFee: '0.8', minWithdraw: '10', minDeposit: '1', addressRegex: EVM, etaMinutes: 5 }),
   ] },
-  { symbol: 'SOL', name: 'Solana', inr: 15_500, dec: 4, qtyDec: 3, usdt: true, networks: [net('SOL', 'Solana', { confirmations: 32, withdrawFee: '0.01', minWithdraw: '0.1', minDeposit: '0.01', addressRegex: '^[1-9A-HJ-NP-Za-km-z]{32,44}$', etaMinutes: 2 })] },
-  { symbol: 'XRP', name: 'XRP', inr: 215, dec: 2, qtyDec: 1, usdt: true, networks: [net('XRP', 'XRP Ledger', { confirmations: 1, withdrawFee: '0.25', minWithdraw: '20', minDeposit: '10', requiresMemo: true, memoLabel: 'Destination tag', addressRegex: '^r[1-9A-HJ-NP-Za-km-z]{24,34}$', etaMinutes: 2 })] },
-  { symbol: 'DOGE', name: 'Dogecoin', inr: 32, dec: 2, qtyDec: 0, usdt: true, networks: [net('DOGE', 'Dogecoin', { confirmations: 40, withdrawFee: '4', minWithdraw: '40', minDeposit: '10', addressRegex: '^D[1-9A-HJ-NP-Za-km-z]{25,34}$', etaMinutes: 40 })] },
-  { symbol: 'ADA', name: 'Cardano', inr: 75, dec: 2, qtyDec: 1, networks: [net('ADA', 'Cardano', { confirmations: 15, withdrawFee: '1', minWithdraw: '10', minDeposit: '5', addressRegex: '^addr1[0-9a-z]{50,120}$' })] },
-  { symbol: 'TRX', name: 'TRON', inr: 22, dec: 2, qtyDec: 0, networks: [net('TRC20', 'Tron (TRC20)', { confirmations: 20, withdrawFee: '1', minWithdraw: '20', minDeposit: '5', addressRegex: TRON, etaMinutes: 3 })] },
-  { symbol: 'POL', name: 'Polygon', inr: 48, dec: 2, qtyDec: 1, networks: [net('POLYGON', 'Polygon PoS', { confirmations: 128, withdrawFee: '0.1', minWithdraw: '5', minDeposit: '1', addressRegex: EVM })] },
-  { symbol: 'DOT', name: 'Polkadot', inr: 650, dec: 3, qtyDec: 2, networks: [net('DOT', 'Polkadot', { confirmations: 1, withdrawFee: '0.1', minWithdraw: '2', minDeposit: '1', addressRegex: '^1[1-9A-HJ-NP-Za-km-z]{46,47}$' })] },
-  { symbol: 'LTC', name: 'Litecoin', inr: 9_200, dec: 5, qtyDec: 3, networks: [net('LTC', 'Litecoin', { confirmations: 6, withdrawFee: '0.001', minWithdraw: '0.01', minDeposit: '0.001', addressRegex: '^(ltc1|[LM])[a-zA-HJ-NP-Z0-9]{25,62}$' })] },
-  { symbol: 'LINK', name: 'Chainlink', inr: 1_850, dec: 3, qtyDec: 2, networks: [net('ERC20', 'Ethereum (ERC20)', { withdrawFee: '0.4', minWithdraw: '1', minDeposit: '0.5', addressRegex: EVM })] },
-  { symbol: 'AVAX', name: 'Avalanche', inr: 3_100, dec: 3, qtyDec: 2, networks: [net('AVAXC', 'Avalanche C-Chain', { withdrawFee: '0.01', minWithdraw: '0.1', minDeposit: '0.05', addressRegex: EVM, etaMinutes: 2 })] },
-  { symbol: 'SHIB', name: 'Shiba Inu', inr: 0.0021, dec: 0, qtyDec: 0, networks: [net('ERC20', 'Ethereum (ERC20)', { withdrawFee: '350000', minWithdraw: '1000000', minDeposit: '100000', addressRegex: EVM })] },
-  { symbol: 'BNB', name: 'BNB', inr: 58_000, dec: 5, qtyDec: 3, usdt: true, networks: [net('BEP20', 'BNB Smart Chain (BEP20)', { confirmations: 15, withdrawFee: '0.0005', minWithdraw: '0.01', minDeposit: '0.001', addressRegex: EVM, etaMinutes: 3 })] },
 ];
 
 export const ASSETS: Asset[] = SEEDS.map((s) => ({ symbol: s.symbol, name: s.name, displayDecimals: s.dec, networks: s.networks }));

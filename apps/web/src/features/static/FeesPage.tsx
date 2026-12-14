@@ -14,7 +14,7 @@ export default function FeesPage() {
     <div className="container max-w-5xl space-y-8 py-8">
       <div>
         <h1 className="text-3xl font-bold">Fees</h1>
-        <p className="mt-1 text-muted-foreground">Last updated 1 February 2027. Fees may change with notice; the fee shown before you confirm an order is what applies.</p>
+        <p className="mt-1 text-muted-foreground">Last updated 14 December 2026. Fees may change with notice; the fee shown before you confirm an order is what applies.</p>
       </div>
 
       <Card>
@@ -59,14 +59,49 @@ export default function FeesPage() {
         <Alert variant="info" title="18% GST on fees">
           Goods and Services Tax at 18% is charged on trading and withdrawal fees, as required under Indian GST law. It is shown separately on every order and in your reports.
         </Alert>
-        <Alert variant="info" title="1% TDS on sells (Section 194S)">
-          When you sell crypto, 1% of the sale value is deducted as TDS and deposited with the Income Tax Department against your PAN. See it in{' '}
+        <Alert variant="info" title="1% TDS when you sell crypto for INR (Section 194S)">
+          When you sell crypto for INR (Spot sell, Swap to INR, Sell to bank or P2P sell), 1% of the sale value is deducted as TDS and deposited with the Income Tax Department against your PAN. See it in{' '}
           <Link to="/history/tds" className="underline">
             History → TDS
           </Link>{' '}
           and claim it in your tax return.
         </Alert>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Swap, Sell to bank and P2P</CardTitle>
+        </CardHeader>
+        <CardContent className="overflow-x-auto">
+          <table className="w-full min-w-[480px] text-sm">
+            <caption className="sr-only">Fees for Swap, Sell to bank and P2P</caption>
+            <thead className="text-left text-xs text-muted-foreground">
+              <tr className="border-b">
+                <th scope="col" className="py-2 pr-4 font-medium">Product</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Fee</th>
+                <th scope="col" className="py-2 font-medium">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b">
+                <th scope="row" className="py-3 pr-4 text-left font-medium">Swap</th>
+                <td className="py-3 pr-4">No separate trading fee</td>
+                <td className="py-3 text-muted-foreground">The spread is built into the locked quoted rate. GST where applicable and 1% TDS on crypto-to-INR swaps are shown before you confirm.</td>
+              </tr>
+              <tr className="border-b">
+                <th scope="row" className="py-3 pr-4 text-left font-medium">Sell to bank</th>
+                <td className="py-3 pr-4">Shown on the quote</td>
+                <td className="py-3 text-muted-foreground">Breakdown: gross INR, 1% TDS, fee, 18% GST on the fee and net INR, paid by IMPS to your own verified bank account.</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-4 text-left font-medium">P2P</th>
+                <td className="py-3 pr-4">Shown on each offer</td>
+                <td className="py-3 text-muted-foreground">Taken from the crypto you receive. 1% TDS applies on P2P sells.</td>
+              </tr>
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

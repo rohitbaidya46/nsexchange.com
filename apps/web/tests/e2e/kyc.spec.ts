@@ -5,7 +5,7 @@ test('complete KYC: PAN, DigiLocker, liveness, location, profile, penny drop, su
   await login(page, 'new@nsexchange.test', 'Demo@12345', '/kyc');
 
   // Trading is blocked until KYC is approved.
-  await page.goto('/trade/BTC-INR');
+  await page.goto('/spot/BTC-INR');
   await expect(page.getByRole('region', { name: 'KYC required' })).toBeVisible();
   await page.getByRole('link', { name: 'Start KYC' }).click();
 

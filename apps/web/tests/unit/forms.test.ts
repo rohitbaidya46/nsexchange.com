@@ -63,7 +63,8 @@ describe('KYC schemas', () => {
 describe('withdrawal validation', () => {
   const usdt = ASSETS.find((a) => a.symbol === 'USDT')!;
   const trc20 = usdt.networks.find((n) => n.id === 'TRC20')!;
-  const xrp = ASSETS.find((a) => a.symbol === 'XRP')!.networks[0];
+  // Memo/tag networks (e.g. XRP) aren't in the launch list; keep the rule covered with an inline network.
+  const xrp = { ...trc20, id: 'XRP', name: 'XRP Ledger', requiresMemo: true, memoLabel: 'Destination tag', addressRegex: '^r[1-9A-HJ-NP-Za-km-z]{24,34}$' };
   it('validates address format per network', () => {
     expect(validateWithdrawDetails({ address: '0xabc', memo: '', amount: '20' }, trc20, 100).address).toMatch(/valid Tron/);
     expect(validateWithdrawDetails({ address: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbDnX', memo: '', amount: '20' }, trc20, 100)).toEqual({});

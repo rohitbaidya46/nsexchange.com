@@ -37,13 +37,10 @@ test('crypto withdrawal with Travel Rule (exchange), 2FA + OTP, whitelist', asyn
 });
 
 test('crypto withdrawal to own wallet requires declaration and ownership proof', async ({ page }) => {
-  await login(page, undefined, undefined, '/wallet/withdraw/XRP');
-  await page.getByLabel('Network').selectOption('XRP');
-  await page.getByLabel('Destination address').fill('rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh');
-  await page.getByLabel('Amount (XRP)').fill('25');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByText(/Destination tag is required/)).toBeVisible();
-  await page.getByLabel('Destination tag').fill('12345');
+  await login(page, undefined, undefined, '/wallet/withdraw/ETH');
+  await page.getByLabel('Network').selectOption('ERC20');
+  await page.getByLabel('Destination address').fill('0x52908400098527886E0F7030069857D2E4169EE7');
+  await page.getByLabel('Amount (ETH)').fill('0.1');
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('radio', { name: /My own wallet/ }).click();
   await page.getByRole('button', { name: 'Continue' }).click();

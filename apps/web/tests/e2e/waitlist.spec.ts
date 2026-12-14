@@ -34,7 +34,7 @@ test('Coming soon page: countdown, SEO and waitlist sign-up', async ({ page }) =
 });
 
 test('every public route shows Coming soon, except legal pages and /beta-login', async ({ page }) => {
-  for (const path of ['/markets', '/trade/BTC-INR', '/signup', '/legal/aml-kyc']) {
+  for (const path of ['/markets', '/spot/BTC-INR', '/signup', '/legal/aml-kyc']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1, name: 'NS Exchange is coming soon' })).toBeVisible();
   }
@@ -53,7 +53,7 @@ test('swaps to the full landing page when the countdown hits zero, without reloa
   await expect(page.getByTestId('countdown')).toContainText('00');
   await page.evaluate(() => ((window as unknown as { __loaded: boolean }).__loaded = true));
   await page.clock.runFor(4_000);
-  await expect(page.getByRole('heading', { level: 1, name: /Trade crypto in rupees/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Buy, sell and trade crypto in India/ })).toBeVisible();
   // Same document: the marker survives, so no reload happened.
   expect(await page.evaluate(() => (window as unknown as { __loaded?: boolean }).__loaded)).toBe(true);
 });

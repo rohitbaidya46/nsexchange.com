@@ -8,10 +8,18 @@ import { Logo } from './Logo';
 
 const PRODUCT_LINKS = [
   { to: '/markets', label: 'Markets' },
-  { to: '/trade/BTC-INR', label: 'Trade' },
+  { to: '/spot/BTC-INR', label: 'Spot' },
+  { to: '/swap', label: 'Swap' },
+  { to: '/p2p', label: 'P2P' },
   { to: '/fees', label: 'Fees' },
   { to: '/api', label: 'API & market makers' },
-  { to: '/support', label: 'Help centre' },
+];
+const SUPPORT_LINKS = [
+  { to: '/help', label: 'Help centre' },
+  { to: '/announcements', label: 'Announcements' },
+  { to: '/news', label: 'Crypto news' },
+  { to: '/faq', label: 'FAQ' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 /**
@@ -24,7 +32,7 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
   return (
     <footer className="border-t bg-card/50" role="contentinfo">
       <div className="container space-y-8 py-10">
-        <div className={minimal ? 'flex flex-col gap-6 md:flex-row md:items-start md:justify-between' : 'grid gap-8 md:grid-cols-4'}>
+        <div className={minimal ? 'flex flex-col gap-6 md:flex-row md:items-start md:justify-between' : 'grid gap-8 sm:grid-cols-2 lg:grid-cols-5'}>
           <div className="space-y-3">
             <Logo />
             <a href={`mailto:${env.supportEmail}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
@@ -46,6 +54,20 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
               <p className="font-semibold">Product</p>
               <ul className="space-y-2">
                 {PRODUCT_LINKS.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className="text-muted-foreground hover:text-foreground">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {!minimal && (
+            <nav aria-label="Support" className="space-y-2 text-sm">
+              <p className="font-semibold">Support</p>
+              <ul className="space-y-2">
+                {SUPPORT_LINKS.map((l) => (
                   <li key={l.to}>
                     <Link to={l.to} className="text-muted-foreground hover:text-foreground">
                       {l.label}

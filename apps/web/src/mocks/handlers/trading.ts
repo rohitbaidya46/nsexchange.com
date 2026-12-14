@@ -23,7 +23,7 @@ function add(u: MockUser, asset: string, field: 'available' | 'inOrders', delta:
 }
 
 function priced(u: MockUser) {
-  return u.balances.map((b) => ({ ...b, inrValue: ((Number(b.available) + Number(b.inOrders)) * inrPrice(b.asset)).toFixed(2) }));
+  return u.balances.map((b) => ({ ...b, inrValue: ((Number(b.available) + Number(b.inEscrow) + Number(b.inOrders)) * inrPrice(b.asset)).toFixed(2) }));
 }
 
 function fillOrder(u: MockUser, o: Order, price: number) {

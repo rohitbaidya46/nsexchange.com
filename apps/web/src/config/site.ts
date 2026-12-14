@@ -14,6 +14,7 @@ export const LEGAL_LINKS = [
   { to: '/legal/privacy', label: 'Privacy Policy' },
   { to: '/legal/risk-disclosure', label: 'Risk Disclosure' },
   { to: '/legal/aml-kyc', label: 'AML/KYC Policy' },
+  { to: '/legal/p2p-terms', label: 'P2P Terms' },
   { to: '/fees', label: 'Fees' },
   { to: '/legal/grievance-redressal', label: 'Grievance Redressal' },
 ] as const;
