@@ -3,11 +3,11 @@ import { ArrowLeft } from 'lucide-react';
 import { Badge } from '@/components/ui/misc';
 import type { TxStatus } from '@/api/types';
 
-export function WalletPageShell({ title, description, children, back = '/wallet' }: { title: string; description?: string; children: React.ReactNode; back?: string }) {
+export function WalletPageShell({ title, description, children, back = '/wallet', backLabel = 'Wallet' }: { title: string; description?: string; children: React.ReactNode; back?: string; backLabel?: string }) {
   return (
     <div className="container max-w-3xl py-8">
       <Link to={back} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" aria-hidden /> Wallet
+        <ArrowLeft className="h-4 w-4" aria-hidden /> {backLabel}
       </Link>
       <h1 className="mt-2 text-3xl font-bold">{title}</h1>
       {description && <p className="mt-1 text-muted-foreground">{description}</p>}

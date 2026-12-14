@@ -21,6 +21,9 @@ const InrDeposit = lazy(() => import('@/features/wallet/InrDepositPage'));
 const InrWithdraw = lazy(() => import('@/features/wallet/InrWithdrawPage'));
 const CryptoDeposit = lazy(() => import('@/features/wallet/CryptoDepositPage'));
 const CryptoWithdraw = lazy(() => import('@/features/wallet/CryptoWithdrawPage'));
+const Swap = lazy(() => import('@/features/swap/SwapPage'));
+const Sell = lazy(() => import('@/features/sell/SellPage'));
+const SellReceipt = lazy(() => import('@/features/sell/SellReceiptPage'));
 const History = lazy(() => import('@/features/history/HistoryPage'));
 const Account = lazy(() => import('@/features/account/AccountPage'));
 const Fees = lazy(() => import('@/features/static/FeesPage'));
@@ -69,6 +72,8 @@ export const routes: RouteObject[] = [
               // Old links: /trade/* → /spot/*
               { path: 'trade', element: <Navigate to="/spot/BTC-INR" replace /> },
               { path: 'trade/:symbol', element: <LegacyTradeRedirect /> },
+              { path: 'swap', element: <Swap /> },
+              { path: 'sell', element: <Sell /> },
               { path: 'fees', element: <Fees /> },
               { path: 'api', element: <ApiPage /> },
               { path: 'support', element: <Support /> },
@@ -98,6 +103,7 @@ export const routes: RouteObject[] = [
                       { path: 'wallet/withdraw/INR', element: <InrWithdraw /> },
                       { path: 'wallet/deposit/:asset', element: <CryptoDeposit /> },
                       { path: 'wallet/withdraw/:asset', element: <CryptoWithdraw /> },
+                      { path: 'sell/:id', element: <SellReceipt /> },
                       { path: 'history', element: <History /> },
                       { path: 'history/:tab', element: <History /> },
                       { path: 'account', element: <Account /> },

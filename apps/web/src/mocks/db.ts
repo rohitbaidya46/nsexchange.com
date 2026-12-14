@@ -1,5 +1,5 @@
 import type {
-  ApiKey, Balance, Deposit, KycState, NotificationSettings, Order, Session, TdsEntry, TradeFill, User, WhitelistAddress, Withdrawal,
+  ApiKey, Balance, Deposit, KycState, NotificationSettings, Order, SellOrder, SellQuote, Session, Swap, SwapQuote, TdsEntry, TradeFill, User, WhitelistAddress, Withdrawal,
 } from '@/api/types';
 
 /**
@@ -19,6 +19,8 @@ export interface MockUser extends User {
   deposits: Deposit[];
   withdrawals: Withdrawal[];
   tds: TdsEntry[];
+  swaps: Swap[];
+  sells: SellOrder[];
   favourites: string[];
   apiKeys: ApiKey[];
   whitelist: WhitelistAddress[];
@@ -38,6 +40,8 @@ interface DbShape {
   sessionUserId: string | null;
   challenges: Challenge[];
   waitlist: { email: string; code: string }[];
+  swapQuotes: (SwapQuote & { userId: string })[];
+  sellQuotes: (SellQuote & { userId: string })[];
   reauthTokens: string[];
   pendingTotp: Record<string, string>;
 }
@@ -114,6 +118,8 @@ function demoUser(): MockUser {
       tds('tds_1', 'ETH-INR', '30420.00', iso(6 * DAY)),
       tds('tds_2', 'BTC-INR', '16840.00', iso(15 * DAY)),
     ],
+    swaps: [],
+    sells: [],
     favourites: ['BTC-INR', 'ETH-INR', 'USDT-INR'],
     apiKeys: [
       { id: 'key_1', label: 'Trading bot', keyPrefix: 'nsx_live_8f2a', permissions: ['read', 'trade'], ipAllowlist: ['203.0.113.10'], createdAt: iso(25 * DAY), lastUsedAt: iso(3600_000) },
@@ -189,6 +195,8 @@ export function newUser(identifier: string, password: string): MockUser {
     deposits: [],
     withdrawals: [],
     tds: [],
+    swaps: [],
+    sells: [],
     favourites: [],
     apiKeys: [],
     whitelist: [],
@@ -201,10 +209,10 @@ function initial(): DbShape {
   const fresh = newUser('new@nsexchange.test', 'Demo@12345');
   fresh.id = 'usr_new';
   fresh.twoFactorEnabled = true;
-  return { users: [demoUser(), fresh], sessionUserId: null, challenges: [], waitlist: [], reauthTokens: [], pendingTotp: {} };
+  return { users: [demoUser(), fresh], sessionUserId: null, challenges: [], waitlist: [], swapQuotes: [], sellQuotes: [], reauthTokens: [], pendingTotp: {} };
 }
 
-const KEY = 'ns_mock_db_v2';
+const KEY = 'ns_mock_db_v3';
 function load(): DbShape {
   try {
     const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(KEY) : null;

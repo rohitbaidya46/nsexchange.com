@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Download, FileText } from 'lucide-react';
 import { api } from '@/api';
 import { qk } from '@/api/queryKeys';
-import type { Deposit, HistoryKind, HistoryQuery, TdsEntry, TradeFill, Withdrawal } from '@/api/types';
+import type { Deposit, HistoryKind, HistoryQuery, SellOrder, Swap, TdsEntry, TradeFill, Withdrawal } from '@/api/types';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
@@ -21,6 +21,8 @@ import { TxStatusBadge } from '@/features/wallet/common';
 
 const TABS: { v: HistoryKind; l: string }[] = [
   { v: 'trades', l: 'Trades' },
+  { v: 'swaps', l: 'Swaps' },
+  { v: 'sells', l: 'Sell to bank' },
   { v: 'deposits', l: 'Deposits' },
   { v: 'withdrawals', l: 'Withdrawals' },
   { v: 'tds', l: 'TDS' },
@@ -33,6 +35,7 @@ interface Column<T> {
   right?: boolean;
 }
 
+const fmtAsset = (v: string, a: string) => (a === 'INR' ? formatINR(v) : formatCrypto(v, a));
 const fmtQuote = (v: string, symbol: string) => (symbol.endsWith('-INR') ? formatINR(v) : `${formatNumber(v, 2)} USDT`);
 
 const COLS = {
@@ -47,6 +50,25 @@ const COLS = {
     { h: 'GST', get: (r) => fmtQuote(r.gst, r.symbol), csv: (r) => r.gst, right: true },
     { h: 'TDS', get: (r) => fmtQuote(r.tds, r.symbol), csv: (r) => r.tds, right: true },
   ] as Column<TradeFill>[],
+  swaps: [
+    { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
+    { h: 'From', get: (r) => fmtAsset(r.amountFrom, r.from), csv: (r) => `${r.amountFrom} ${r.from}` },
+    { h: 'To', get: (r) => fmtAsset(r.amountTo, r.to), csv: (r) => `${r.amountTo} ${r.to}` },
+    { h: 'Rate', get: (r) => `1 ${r.from} = ${formatNumber(r.rate, r.to === 'INR' ? 2 : 8, 2)} ${r.to}`, csv: (r) => r.rate, right: true },
+    { h: 'GST', get: (r) => formatINR(r.gstInr), csv: (r) => r.gstInr, right: true },
+    { h: 'TDS', get: (r) => formatINR(r.tdsInr), csv: (r) => r.tdsInr, right: true },
+    { h: 'Status', get: (r) => <TxStatusBadge status={r.status} />, csv: (r) => r.status },
+  ] as Column<Swap>[],
+  sells: [
+    { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
+    { h: 'Sold', get: (r) => <Link className="text-primary hover:underline" to={`/sell/${r.id}`}>{formatCrypto(r.amount, r.asset)}</Link>, csv: (r) => `${r.amount} ${r.asset}` },
+    { h: 'Gross', get: (r) => formatINR(r.grossInr), csv: (r) => r.grossInr, right: true },
+    { h: 'TDS (1%)', get: (r) => formatINR(r.tdsInr), csv: (r) => r.tdsInr, right: true },
+    { h: 'Fee + GST', get: (r) => formatINR(Number(r.feeInr) + Number(r.gstInr)), csv: (r) => (Number(r.feeInr) + Number(r.gstInr)).toFixed(2), right: true },
+    { h: 'Net to bank', get: (r) => formatINR(r.netInr), csv: (r) => r.netInr, right: true },
+    { h: 'UTR', get: (r) => <span className="font-mono text-xs">{r.utr ?? '—'}</span>, csv: (r) => r.utr ?? '' },
+    { h: 'Status', get: (r) => <TxStatusBadge status={r.status} />, csv: (r) => r.status },
+  ] as Column<SellOrder>[],
   deposits: [
     { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
     { h: 'Asset', get: (r) => `${r.asset}${r.network ? ` · ${r.network}` : ''}`, csv: (r) => `${r.asset}${r.network ? ` ${r.network}` : ''}` },
@@ -73,7 +95,7 @@ const COLS = {
   ] as Column<TdsEntry>[],
 };
 
-const FETCH = { trades: api.history.trades, deposits: api.history.deposits, withdrawals: api.history.withdrawals, tds: api.history.tds } as const;
+const FETCH = { trades: api.history.trades, swaps: api.history.swaps, sells: api.history.sells, deposits: api.history.deposits, withdrawals: api.history.withdrawals, tds: api.history.tds } as const;
 
 function fyOptions(): string[] {
   const now = financialYear(new Date());

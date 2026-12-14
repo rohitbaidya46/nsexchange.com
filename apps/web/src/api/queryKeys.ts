@@ -13,6 +13,7 @@ export const qk = {
   openOrders: (s?: string) => ['orders', 'open', s ?? 'all'] as const,
   orderHistory: (s?: string) => ['orders', 'history', s ?? 'all'] as const,
   balances: ['balances'] as const,
+  sellOrder: (id: string) => ['sell-order', id] as const,
   inrDeposit: ['inr-deposit'] as const,
   inrWithdraw: ['inr-withdraw'] as const,
   depositAddress: (a: string, n: string) => ['deposit-address', a, n] as const,

@@ -85,7 +85,19 @@ export const api = {
     whitelist: () => http.get<T.WhitelistAddress[]>('/api/wallet/whitelist'),
     removeWhitelist: (id: string, reauthToken: string) => http.del<void>(`/api/wallet/whitelist/${id}`, { reauthToken }),
   },
+  swap: {
+    quote: (body: T.SwapQuoteRequest) => http.post<T.SwapQuote>('/api/swap/quotes', body),
+    accept: (quoteId: string) => http.post<T.Swap>(`/api/swap/quotes/${quoteId}/accept`),
+  },
+  sell: {
+    quote: (body: T.SellQuoteRequest) => http.post<T.SellQuote>('/api/sell/quotes', body),
+    accept: (quoteId: string, body: T.SellAcceptRequest, reauthToken: string) =>
+      http.post<T.SellOrder>(`/api/sell/quotes/${quoteId}/accept`, body, { reauthToken }),
+    get: (id: string) => http.get<T.SellOrder>(`/api/sell/orders/${id}`),
+  },
   history: {
+    swaps: (q: T.HistoryQuery) => http.get<T.Page<T.Swap>>('/api/history/swaps', { ...q }),
+    sells: (q: T.HistoryQuery) => http.get<T.Page<T.SellOrder>>('/api/history/sells', { ...q }),
     trades: (q: T.HistoryQuery) => http.get<T.Page<T.TradeFill>>('/api/history/trades', { ...q }),
     deposits: (q: T.HistoryQuery) => http.get<T.Page<T.Deposit>>('/api/history/deposits', { ...q }),
     withdrawals: (q: T.HistoryQuery) => http.get<T.Page<T.Withdrawal>>('/api/history/withdrawals', { ...q }),

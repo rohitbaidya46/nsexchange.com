@@ -8,7 +8,7 @@ import { emitOrder } from './ws';
 const TAKER = 0.0025;
 const MAKER = 0.002;
 
-function bal(u: MockUser, asset: string) {
+export function bal(u: MockUser, asset: string) {
   let b = u.balances.find((x) => x.asset === asset);
   if (!b) {
     b = { asset, available: '0', inEscrow: '0', inOrders: '0', inrValue: '0' };
@@ -16,13 +16,13 @@ function bal(u: MockUser, asset: string) {
   }
   return b;
 }
-const dec = (asset: string) => (asset === 'INR' ? 2 : ASSETS.find((a) => a.symbol === asset)?.displayDecimals ?? 8);
-function add(u: MockUser, asset: string, field: 'available' | 'inOrders', delta: number) {
+export const dec = (asset: string) => (asset === 'INR' ? 2 : ASSETS.find((a) => a.symbol === asset)?.displayDecimals ?? 8);
+export function add(u: MockUser, asset: string, field: 'available' | 'inEscrow' | 'inOrders', delta: number) {
   const b = bal(u, asset);
   b[field] = Math.max(0, Number(b[field]) + delta).toFixed(dec(asset));
 }
 
-function priced(u: MockUser) {
+export function priced(u: MockUser) {
   return u.balances.map((b) => ({ ...b, inrValue: ((Number(b.available) + Number(b.inEscrow) + Number(b.inOrders)) * inrPrice(b.asset)).toFixed(2) }));
 }
 
@@ -56,9 +56,9 @@ function fillOrder(u: MockUser, o: Order, price: number) {
   }
 }
 
-const page = <T,>(items: T[]) => HttpResponse.json({ items, nextCursor: null, total: items.length });
+export const page = <T,>(items: T[]) => HttpResponse.json({ items, nextCursor: null, total: items.length });
 
-function inRange<T extends { ts?: string; createdAt?: string }>(items: T[], url: string) {
+export function inRange<T extends { ts?: string; createdAt?: string }>(items: T[], url: string) {
   const sp = new URL(url).searchParams;
   const from = sp.get('from') ? Date.parse(sp.get('from')!) : -Infinity;
   const to = sp.get('to') ? Date.parse(sp.get('to')!) + 86_400_000 : Infinity;

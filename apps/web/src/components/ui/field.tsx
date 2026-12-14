@@ -14,16 +14,18 @@ interface FieldProps {
   error?: string;
   hint?: React.ReactNode;
   optional?: boolean;
+  /** Keep the label for screen readers only. */
+  labelHidden?: boolean;
   className?: string;
   children: (a11y: { id: string; 'aria-invalid': boolean; 'aria-describedby'?: string }) => React.ReactNode;
 }
 
 /** Label + control + hint + inline error, wired up for screen readers. */
-export function Field({ id, label, error, hint, optional, className, children }: FieldProps) {
+export function Field({ id, label, error, hint, optional, labelHidden, className, children }: FieldProps) {
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(' ') || undefined;
   return (
     <div className={cn('space-y-1.5', className)}>
-      <Label htmlFor={id}>
+      <Label htmlFor={id} className={labelHidden ? 'sr-only' : undefined}>
         {label}
         {optional && <span className="ml-1 font-normal text-muted-foreground">({i18n.t('common.optional', 'optional')})</span>}
       </Label>

@@ -411,7 +411,7 @@ export interface WhitelistAddress {
   createdAt: ISODate;
 }
 export interface SendOtpRequest {
-  purpose: 'withdrawal' | 'inr_withdrawal' | 'api_key' | 'account_closure';
+  purpose: 'withdrawal' | 'inr_withdrawal' | 'sell' | 'api_key' | 'account_closure';
   channel: 'email' | 'sms';
 }
 export interface SendOtpResponse {
@@ -449,7 +449,7 @@ export interface HistoryQuery {
   cursor?: string;
 }
 export type ExportFormat = 'csv' | 'pdf';
-export type HistoryKind = 'trades' | 'deposits' | 'withdrawals' | 'tds';
+export type HistoryKind = 'trades' | 'swaps' | 'sells' | 'deposits' | 'withdrawals' | 'tds';
 
 /* ---------------- Account ---------------- */
 export interface Session {
@@ -617,9 +617,9 @@ export interface SellQuote {
   netInr: Decimal;
   expiresAt: ISODate;
 }
+/** Requires X-Reauth-Token (2FA step-up). */
 export interface SellAcceptRequest {
   bankAccountId: string;
-  reauthToken?: string;
 }
 export interface SellOrder extends Omit<SellQuote, 'expiresAt'> {
   status: TxStatus;

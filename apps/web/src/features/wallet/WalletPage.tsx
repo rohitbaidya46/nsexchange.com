@@ -40,7 +40,7 @@ export default function WalletPage() {
           </p>
           <p className="text-3xl font-bold tabular">{balances.isLoading ? '…' : mask(formatINR(total))}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button asChild>
             <Link to="/wallet/deposit/INR">
               <ArrowDownToLine className="h-4 w-4" aria-hidden /> Deposit INR
@@ -50,6 +50,12 @@ export default function WalletPage() {
             <Link to="/wallet/withdraw/INR">
               <ArrowUpFromLine className="h-4 w-4" aria-hidden /> Withdraw INR
             </Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/swap">Swap</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/sell">Sell to bank</Link>
           </Button>
         </div>
       </div>

@@ -3786,6 +3786,7 @@ components:
           enum:
             - withdrawal
             - inr_withdrawal
+            - sell
             - api_key
             - account_closure
         channel:
@@ -3895,6 +3896,8 @@ components:
       type: string
       enum:
         - trades
+        - swaps
+        - sells
         - deposits
         - withdrawals
         - tds
@@ -4446,11 +4449,10 @@ components:
       properties:
         bankAccountId:
           type: string
-        reauthToken:
-          type: string
       required:
         - bankAccountId
       additionalProperties: false
+      description: Requires X-Reauth-Token (2FA step-up).
     SellOrder:
       type: object
       properties:
