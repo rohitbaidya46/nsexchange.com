@@ -411,7 +411,7 @@ export interface WhitelistAddress {
   createdAt: ISODate;
 }
 export interface SendOtpRequest {
-  purpose: 'withdrawal' | 'inr_withdrawal' | 'sell' | 'api_key' | 'account_closure';
+  purpose: 'withdrawal' | 'inr_withdrawal' | 'sell' | 'p2p_release' | 'api_key' | 'account_closure';
   channel: 'email' | 'sms';
 }
 export interface SendOtpResponse {
@@ -449,7 +449,7 @@ export interface HistoryQuery {
   cursor?: string;
 }
 export type ExportFormat = 'csv' | 'pdf';
-export type HistoryKind = 'trades' | 'swaps' | 'sells' | 'deposits' | 'withdrawals' | 'tds';
+export type HistoryKind = 'trades' | 'swaps' | 'sells' | 'p2p' | 'deposits' | 'withdrawals' | 'tds';
 
 /* ---------------- Account ---------------- */
 export interface Session {
@@ -641,6 +641,8 @@ export interface P2pMerchant {
   tradeCount30d: number;
   avgReleaseMin: number;
   online: boolean;
+  joinedAt: ISODate;
+  positiveFeedbackPct: Decimal;
 }
 export interface P2pOffer {
   id: string;
@@ -662,6 +664,8 @@ export interface P2pOfferQuery {
   side: P2pSide;
   amountInr?: Decimal;
   method?: P2pPaymentMethod;
+  /** Only this merchant's offers (merchant profile page). */
+  merchantId?: string;
 }
 export interface P2pLimits {
   dailyLimitInr: Decimal;
@@ -689,6 +693,9 @@ export interface P2pOrder {
   /** Counterparty payee details shown to the payer (masked except what's needed to pay). */
   payee: { name: string; method: P2pPaymentMethod; vpa?: string; accountLast4?: string; ifsc?: string } | null;
   payByAt: ISODate;
+  paidAt: ISODate | null;
+  /** The user's own verified account used for this order (pay from on a buy, receive into on a sell). */
+  myPaymentMethod: { id: string; method: P2pPaymentMethod; label: string };
   proofUploaded: boolean;
   dispute: P2pDispute | null;
   createdAt: ISODate;

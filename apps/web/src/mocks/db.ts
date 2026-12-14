@@ -1,6 +1,7 @@
 import type {
-  ApiKey, Balance, Deposit, KycState, NotificationSettings, Order, SellOrder, SellQuote, Session, Swap, SwapQuote, TdsEntry, TradeFill, User, WhitelistAddress, Withdrawal,
+  ApiKey, Balance, Deposit, KycState, NotificationSettings, Order, P2pMessage, P2pOrder, SellOrder, UpiId, SellQuote, Session, Swap, SwapQuote, TdsEntry, TradeFill, User, WhitelistAddress, Withdrawal,
 } from '@/api/types';
+import { MERCHANT_PAYEE, offers } from './fixtures/p2p';
 
 /**
  * In-memory mock database. Persisted to sessionStorage (mock mode only) so a
@@ -21,6 +22,8 @@ export interface MockUser extends User {
   tds: TdsEntry[];
   swaps: Swap[];
   sells: SellOrder[];
+  p2pOrders: P2pOrder[];
+  upiIds: (UpiId & { vpa: string })[];
   favourites: string[];
   apiKeys: ApiKey[];
   whitelist: WhitelistAddress[];
@@ -43,6 +46,9 @@ interface DbShape {
   swapQuotes: (SwapQuote & { userId: string })[];
   sellQuotes: (SellQuote & { userId: string })[];
   reauthTokens: string[];
+  p2pMessages: Record<string, P2pMessage[]>;
+  /** Simulated counterparty actions: when the merchant pays (on a user sell) or releases (on a user buy). */
+  p2pSim: Record<string, { at: number; action: 'merchant_paid' | 'merchant_release' }>;
   pendingTotp: Record<string, string>;
 }
 
@@ -120,6 +126,8 @@ function demoUser(): MockUser {
     ],
     swaps: [],
     sells: [],
+    p2pOrders: seedP2pOrders(),
+    upiIds: [{ id: 'upi_1', vpa: 'arjun.mehta@okhdfc', vpaMasked: maskVpa('arjun.mehta@okhdfc'), holderName: 'ARJUN MEHTA', verified: true }],
     favourites: ['BTC-INR', 'ETH-INR', 'USDT-INR'],
     apiKeys: [
       { id: 'key_1', label: 'Trading bot', keyPrefix: 'nsx_live_8f2a', permissions: ['read', 'trade'], ipAllowlist: ['203.0.113.10'], createdAt: iso(25 * DAY), lastUsedAt: iso(3600_000) },
@@ -171,6 +179,35 @@ function fill(id: string, orderId: string, symbol: string, side: 'buy' | 'sell',
   };
 }
 
+export function maskVpa(vpa: string): string {
+  const [name, handle] = vpa.split('@');
+  return `${name.slice(0, 2)}••••${name.length > 4 ? name.slice(-2) : ''}@${handle}`;
+}
+
+/** A finished buy and a sell still held in escrow under dispute (the 120 USDT "In escrow"). */
+function seedP2pOrders(): P2pOrder[] {
+  const all = offers();
+  const buy = all.find((o) => o.id === 'off_b1')!;
+  const sell = all.find((o) => o.id === 'off_s2')!;
+  const bank = { id: 'bank_1', method: 'imps' as const, label: 'HDFC Bank ••••4321' };
+  const kp = MERCHANT_PAYEE.mer_kavya;
+  return [
+    {
+      id: 'p2po_seed_dispute', offer: { ...sell, price: '87.40' }, side: 'sell', amountInr: '10488.00', qty: '120.00', feeQty: '0.00', netQty: '120.00', tdsInr: '104.88',
+      status: 'disputed', payee: { name: 'ARJUN MEHTA', method: 'imps', accountLast4: '4321', ifsc: 'HDFC0001234' }, payByAt: iso(2 * DAY - 30 * 60_000), paidAt: iso(2 * DAY - 10 * 60_000),
+      myPaymentMethod: bank, proofUploaded: true,
+      dispute: { id: 'dsp_seed', reason: 'not_received', description: 'Buyer says paid but nothing has reached my HDFC account.', status: 'under_review', evidenceCount: 1, openedAt: iso(2 * DAY - 5 * 60_000) },
+      createdAt: iso(2 * DAY - 45 * 60_000), updatedAt: iso(2 * DAY - 5 * 60_000),
+    },
+    {
+      id: 'p2po_seed_done', offer: { ...buy, price: '88.95' }, side: 'buy', amountInr: '8895.00', qty: '100.00', feeQty: '0.20', netQty: '99.80', tdsInr: '0.00',
+      status: 'released', payee: { name: kp.name, method: 'upi', vpa: kp.vpa }, payByAt: iso(5 * DAY - 15 * 60_000), paidAt: iso(5 * DAY - 25 * 60_000),
+      myPaymentMethod: { id: 'upi_1', method: 'upi', label: maskVpa('arjun.mehta@okhdfc') }, proofUploaded: true, dispute: null,
+      createdAt: iso(5 * DAY - 30 * 60_000), updatedAt: iso(5 * DAY - 22 * 60_000),
+    },
+  ];
+}
+
 function tds(id: string, symbol: string, sale: string, ts: string): TdsEntry {
   return { id, ts, reference: `TRD-${id.toUpperCase()}`, symbol, saleValueInr: sale, tdsInr: (Number(sale) * 0.01).toFixed(2), section: '194S' };
 }
@@ -197,6 +234,8 @@ export function newUser(identifier: string, password: string): MockUser {
     tds: [],
     swaps: [],
     sells: [],
+    p2pOrders: [],
+    upiIds: [],
     favourites: [],
     apiKeys: [],
     whitelist: [],
@@ -209,10 +248,10 @@ function initial(): DbShape {
   const fresh = newUser('new@nsexchange.test', 'Demo@12345');
   fresh.id = 'usr_new';
   fresh.twoFactorEnabled = true;
-  return { users: [demoUser(), fresh], sessionUserId: null, challenges: [], waitlist: [], swapQuotes: [], sellQuotes: [], reauthTokens: [], pendingTotp: {} };
+  return { users: [demoUser(), fresh], sessionUserId: null, challenges: [], waitlist: [], swapQuotes: [], sellQuotes: [], reauthTokens: [], p2pMessages: {}, p2pSim: {}, pendingTotp: {} };
 }
 
-const KEY = 'ns_mock_db_v3';
+const KEY = 'ns_mock_db_v4';
 function load(): DbShape {
   try {
     const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(KEY) : null;

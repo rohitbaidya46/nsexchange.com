@@ -95,7 +95,33 @@ export const api = {
       http.post<T.SellOrder>(`/api/sell/quotes/${quoteId}/accept`, body, { reauthToken }),
     get: (id: string) => http.get<T.SellOrder>(`/api/sell/orders/${id}`),
   },
+  p2p: {
+    offers: (q: T.P2pOfferQuery) => http.get<T.P2pOffer[]>('/api/p2p/offers', { ...q }),
+    offer: (id: string) => http.get<T.P2pOffer>(`/api/p2p/offers/${id}`),
+    merchant: (id: string) => http.get<T.P2pMerchant>(`/api/p2p/merchants/${id}`),
+    limits: () => http.get<T.P2pLimits>('/api/p2p/limits'),
+    createOrder: (body: T.CreateP2pOrderRequest) => http.post<T.P2pOrder>('/api/p2p/orders', body),
+    orders: (q: T.HistoryQuery = {}) => http.get<T.Page<T.P2pOrder>>('/api/p2p/orders', { ...q }),
+    order: (id: string) => http.get<T.P2pOrder>(`/api/p2p/orders/${id}`),
+    markPaid: (id: string) => http.post<T.P2pOrder>(`/api/p2p/orders/${id}/paid`),
+    release: (id: string, reauthToken: string) => http.post<T.P2pOrder>(`/api/p2p/orders/${id}/release`, undefined, { reauthToken }),
+    cancel: (id: string) => http.post<T.P2pOrder>(`/api/p2p/orders/${id}/cancel`),
+    messages: (id: string) => http.get<T.P2pMessage[]>(`/api/p2p/orders/${id}/messages`),
+    sendMessage: (id: string, text: string) => http.post<T.P2pMessage>(`/api/p2p/orders/${id}/messages`, { text }),
+    uploadProof: (id: string, file: File) => {
+      const fd = new FormData();
+      fd.append('file', file);
+      return request<T.P2pOrder>(`/api/p2p/orders/${id}/proof`, { method: 'POST', body: fd });
+    },
+    openDispute: (id: string, body: T.OpenDisputeRequest) => http.post<T.P2pOrder>(`/api/p2p/orders/${id}/dispute`, body),
+    addEvidence: (id: string, file: File) => {
+      const fd = new FormData();
+      fd.append('file', file);
+      return request<T.P2pOrder>(`/api/p2p/orders/${id}/dispute/evidence`, { method: 'POST', body: fd });
+    },
+  },
   history: {
+    p2p: (q: T.HistoryQuery) => http.get<T.Page<T.P2pOrder>>('/api/p2p/orders', { ...q }),
     swaps: (q: T.HistoryQuery) => http.get<T.Page<T.Swap>>('/api/history/swaps', { ...q }),
     sells: (q: T.HistoryQuery) => http.get<T.Page<T.SellOrder>>('/api/history/sells', { ...q }),
     trades: (q: T.HistoryQuery) => http.get<T.Page<T.TradeFill>>('/api/history/trades', { ...q }),
@@ -107,6 +133,9 @@ export const api = {
     taxStatement: (fy: string) => request<Response>('/api/reports/tax-statement', { query: { fy }, raw: true }),
   },
   account: {
+    bankAccounts: () => http.get<T.BankAccount[]>('/api/account/bank-accounts'),
+    upiIds: () => http.get<T.UpiId[]>('/api/account/upi-ids'),
+    addUpi: (body: T.AddUpiRequest) => http.post<T.UpiId>('/api/account/upi-ids', body),
     profile: () => http.get<T.Profile>('/api/account/profile'),
     sessions: () => http.get<T.Session[]>('/api/account/sessions'),
     revokeSession: (id: string) => http.del<void>(`/api/account/sessions/${id}`),

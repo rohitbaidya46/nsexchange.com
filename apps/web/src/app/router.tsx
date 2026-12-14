@@ -24,6 +24,10 @@ const CryptoWithdraw = lazy(() => import('@/features/wallet/CryptoWithdrawPage')
 const Swap = lazy(() => import('@/features/swap/SwapPage'));
 const Sell = lazy(() => import('@/features/sell/SellPage'));
 const SellReceipt = lazy(() => import('@/features/sell/SellReceiptPage'));
+const P2p = lazy(() => import('@/features/p2p/P2pPage'));
+const P2pOrder = lazy(() => import('@/features/p2p/P2pOrderPage'));
+const P2pOrders = lazy(() => import('@/features/p2p/P2pOrdersPage'));
+const P2pMerchant = lazy(() => import('@/features/p2p/MerchantPage'));
 const History = lazy(() => import('@/features/history/HistoryPage'));
 const Account = lazy(() => import('@/features/account/AccountPage'));
 const Fees = lazy(() => import('@/features/static/FeesPage'));
@@ -74,6 +78,8 @@ export const routes: RouteObject[] = [
               { path: 'trade/:symbol', element: <LegacyTradeRedirect /> },
               { path: 'swap', element: <Swap /> },
               { path: 'sell', element: <Sell /> },
+              { path: 'p2p', element: <P2p /> },
+              { path: 'p2p/merchant/:id', element: <P2pMerchant /> },
               { path: 'fees', element: <Fees /> },
               { path: 'api', element: <ApiPage /> },
               { path: 'support', element: <Support /> },
@@ -104,6 +110,8 @@ export const routes: RouteObject[] = [
                       { path: 'wallet/deposit/:asset', element: <CryptoDeposit /> },
                       { path: 'wallet/withdraw/:asset', element: <CryptoWithdraw /> },
                       { path: 'sell/:id', element: <SellReceipt /> },
+                      { path: 'p2p/orders', element: <P2pOrders /> },
+                      { path: 'p2p/order/:id', element: <P2pOrder /> },
                       { path: 'history', element: <History /> },
                       { path: 'history/:tab', element: <History /> },
                       { path: 'account', element: <Account /> },

@@ -59,7 +59,7 @@ export const routes = [
   ['post', '/sell/quotes/{id}/accept', 'sell', 'Accept; INR goes by IMPS to the user\'s own verified bank account', 'SellAcceptRequest', 'SellOrder', { reauth: true }],
   ['get', '/sell/orders/{id}', 'sell', 'Sell-to-bank order and receipt', null, 'SellOrder'],
   // p2p
-  ['get', '/p2p/offers', 'p2p', 'Marketplace offers', null, 'P2pOffer[]', { query: { side: 'P2pSide', amountInr: 'Decimal', method: 'P2pPaymentMethod' } }],
+  ['get', '/p2p/offers', 'p2p', 'Marketplace offers', null, 'P2pOffer[]', { query: { side: 'P2pSide', amountInr: 'Decimal', method: 'P2pPaymentMethod', merchantId: 'string' } }],
   ['get', '/p2p/offers/{id}', 'p2p', 'Offer detail', null, 'P2pOffer'],
   ['get', '/p2p/limits', 'p2p', 'Daily P2P limits', null, 'P2pLimits'],
   ['post', '/p2p/orders', 'p2p', 'Open a P2P order (crypto moves to escrow)', 'CreateP2pOrderRequest', 'P2pOrder', { status: 201 }],

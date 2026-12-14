@@ -1158,6 +1158,11 @@ paths:
           required: false
           schema:
             $ref: "#/components/schemas/P2pPaymentMethod"
+        - name: merchantId
+          in: query
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -3787,6 +3792,7 @@ components:
             - withdrawal
             - inr_withdrawal
             - sell
+            - p2p_release
             - api_key
             - account_closure
         channel:
@@ -3898,6 +3904,7 @@ components:
         - trades
         - swaps
         - sells
+        - p2p
         - deposits
         - withdrawals
         - tds
@@ -4538,6 +4545,10 @@ components:
           type: number
         online:
           type: boolean
+        joinedAt:
+          $ref: "#/components/schemas/ISODate"
+        positiveFeedbackPct:
+          $ref: "#/components/schemas/Decimal"
       required:
         - id
         - name
@@ -4546,6 +4557,8 @@ components:
         - tradeCount30d
         - avgReleaseMin
         - online
+        - joinedAt
+        - positiveFeedbackPct
       additionalProperties: false
     P2pOffer:
       type: object
@@ -4601,6 +4614,9 @@ components:
           $ref: "#/components/schemas/Decimal"
         method:
           $ref: "#/components/schemas/P2pPaymentMethod"
+        merchantId:
+          type: string
+          description: Only this merchant's offers (merchant profile page).
       required:
         - side
       additionalProperties: false
@@ -4683,6 +4699,25 @@ components:
           description: Counterparty payee details shown to the payer (masked except what's needed to pay).
         payByAt:
           $ref: "#/components/schemas/ISODate"
+        paidAt:
+          anyOf:
+            - $ref: "#/components/schemas/ISODate"
+            - type: "null"
+        myPaymentMethod:
+          type: object
+          properties:
+            id:
+              type: string
+            method:
+              $ref: "#/components/schemas/P2pPaymentMethod"
+            label:
+              type: string
+          required:
+            - id
+            - method
+            - label
+          additionalProperties: false
+          description: The user's own verified account used for this order (pay from on a buy, receive into on a sell).
         proofUploaded:
           type: boolean
         dispute:
@@ -4705,6 +4740,8 @@ components:
         - status
         - payee
         - payByAt
+        - paidAt
+        - myPaymentMethod
         - proofUploaded
         - dispute
         - createdAt

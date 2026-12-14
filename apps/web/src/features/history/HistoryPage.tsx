@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Download, FileText } from 'lucide-react';
 import { api } from '@/api';
 import { qk } from '@/api/queryKeys';
-import type { Deposit, HistoryKind, HistoryQuery, SellOrder, Swap, TdsEntry, TradeFill, Withdrawal } from '@/api/types';
+import type { Deposit, HistoryKind, HistoryQuery, P2pOrder, SellOrder, Swap, TdsEntry, TradeFill, Withdrawal } from '@/api/types';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
@@ -18,11 +18,13 @@ import { downloadBlob, downloadCsv, financialYear } from '@/lib/csv';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { cn } from '@/lib/cn';
 import { TxStatusBadge } from '@/features/wallet/common';
+import { P2pStatusBadge } from '@/features/p2p/common';
 
 const TABS: { v: HistoryKind; l: string }[] = [
   { v: 'trades', l: 'Trades' },
   { v: 'swaps', l: 'Swaps' },
   { v: 'sells', l: 'Sell to bank' },
+  { v: 'p2p', l: 'P2P' },
   { v: 'deposits', l: 'Deposits' },
   { v: 'withdrawals', l: 'Withdrawals' },
   { v: 'tds', l: 'TDS' },
@@ -69,6 +71,18 @@ const COLS = {
     { h: 'UTR', get: (r) => <span className="font-mono text-xs">{r.utr ?? '—'}</span>, csv: (r) => r.utr ?? '' },
     { h: 'Status', get: (r) => <TxStatusBadge status={r.status} />, csv: (r) => r.status },
   ] as Column<SellOrder>[],
+  p2p: [
+    { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
+    { h: 'Order', get: (r) => <Link className="font-mono text-xs text-primary hover:underline" to={`/p2p/order/${r.id}`}>{r.id}</Link>, csv: (r) => r.id },
+    { h: 'Side', get: (r) => <span className={cn('font-medium capitalize', r.side === 'buy' ? 'text-up' : 'text-down')}>{r.side}</span>, csv: (r) => r.side },
+    { h: 'Merchant', get: (r) => r.offer.merchant.name, csv: (r) => r.offer.merchant.name },
+    { h: 'Price', get: (r) => formatINR(r.offer.price), csv: (r) => r.offer.price, right: true },
+    { h: 'INR', get: (r) => formatINR(r.amountInr), csv: (r) => r.amountInr, right: true },
+    { h: 'USDT', get: (r) => formatCrypto(r.side === 'buy' ? r.netQty : r.qty, 'USDT'), csv: (r) => (r.side === 'buy' ? r.netQty : r.qty), right: true },
+    { h: 'Fee (USDT)', get: (r) => formatCrypto(r.feeQty, 'USDT'), csv: (r) => r.feeQty, right: true },
+    { h: 'TDS', get: (r) => formatINR(r.tdsInr), csv: (r) => r.tdsInr, right: true },
+    { h: 'Status', get: (r) => <P2pStatusBadge status={r.status} />, csv: (r) => r.status },
+  ] as Column<P2pOrder>[],
   deposits: [
     { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
     { h: 'Asset', get: (r) => `${r.asset}${r.network ? ` · ${r.network}` : ''}`, csv: (r) => `${r.asset}${r.network ? ` ${r.network}` : ''}` },
@@ -95,7 +109,7 @@ const COLS = {
   ] as Column<TdsEntry>[],
 };
 
-const FETCH = { trades: api.history.trades, swaps: api.history.swaps, sells: api.history.sells, deposits: api.history.deposits, withdrawals: api.history.withdrawals, tds: api.history.tds } as const;
+const FETCH = { trades: api.history.trades, swaps: api.history.swaps, sells: api.history.sells, p2p: api.history.p2p, deposits: api.history.deposits, withdrawals: api.history.withdrawals, tds: api.history.tds } as const;
 
 function fyOptions(): string[] {
   const now = financialYear(new Date());

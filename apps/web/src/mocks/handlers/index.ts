@@ -4,6 +4,7 @@ import { kycHandlers } from './kyc';
 import { tradingHandlers } from './trading';
 import { accountHandlers } from './account';
 import { swapSellHandlers } from './swapSell';
+import { p2pHandlers } from './p2p';
 import { wsHandlers } from './ws';
 
-export const handlers = [...publicHandlers, ...authHandlers, ...kycHandlers, ...tradingHandlers, ...swapSellHandlers, ...accountHandlers, ...wsHandlers];
+export const handlers = [...publicHandlers, ...authHandlers, ...kycHandlers, ...tradingHandlers, ...swapSellHandlers, ...p2pHandlers, ...accountHandlers, ...wsHandlers];

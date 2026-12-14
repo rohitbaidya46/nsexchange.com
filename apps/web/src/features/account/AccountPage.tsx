@@ -23,10 +23,12 @@ import { ReauthDialog } from '@/features/auth/SecurityPrompts';
 import { fieldErrors, newPasswordSchema, passwordRules } from '@/features/auth/schemas';
 import { CheckRow } from '@/features/auth/SignupPage';
 import { apiKeySchema, parseIpList } from './apiKeySchema';
+import { BankUpiTab } from './BankUpiTab';
 
 const TABS = [
   { v: 'profile', l: 'Profile' },
   { v: 'security', l: 'Security' },
+  { v: 'bank-upi', l: 'Bank & UPI' },
   { v: 'api-keys', l: 'API keys' },
   { v: 'notifications', l: 'Notifications' },
   { v: 'close', l: 'Close account' },
@@ -63,6 +65,7 @@ export default function AccountPage() {
       <div id="account-panel" role="tabpanel" aria-label="Account section" className="mt-6 space-y-6">
         {active === 'profile' && <ProfileTab />}
         {active === 'security' && <SecurityTab />}
+        {active === 'bank-upi' && <BankUpiTab />}
         {active === 'api-keys' && <ApiKeysTab />}
         {active === 'notifications' && <NotificationsTab />}
         {active === 'close' && <CloseTab />}

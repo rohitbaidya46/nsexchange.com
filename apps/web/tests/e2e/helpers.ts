@@ -17,11 +17,11 @@ export async function login(page: Page, email = DEMO.email, password = DEMO.pass
   await page.getByLabel('Verification code').fill(DEMO.code);
   await page.getByRole('button', { name: 'Verify' }).click();
   const totp = page.getByLabel('Authenticator code');
-  const done = new RegExp(next.replace(/[/]/g, '\\/'));
+  const done = new RegExp(next.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'));
   await Promise.race([totp.waitFor(), page.waitForURL(done)]);
   if (await totp.isVisible()) {
     await totp.fill(DEMO.code);
     await page.getByRole('button', { name: 'Verify' }).click();
   }
-  await expect(page).toHaveURL(new RegExp(next.replace(/[/]/g, '\\/')));
+  await expect(page).toHaveURL(done);
 }
