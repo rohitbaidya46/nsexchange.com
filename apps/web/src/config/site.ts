@@ -21,3 +21,6 @@ export const LEGAL_LINKS = [
 
 /** Legal pages that stay reachable while the Coming soon gate is on. */
 export const COMING_SOON_ALLOWED_PATHS = ['/legal/terms', '/legal/privacy', '/legal/risk-disclosure', '/beta-login'];
+
+/** OTC desk minimum per trade, in INR. Placeholder until the business confirms it. */
+export const OTC_MIN_INR = 2_500_000;

@@ -84,7 +84,7 @@ export default function LoginPage() {
           Log in
         </Button>
         <p className="text-center text-sm">
-          <Link to="/support/reset-password" className="text-muted-foreground underline">
+          <Link to="/help/reset-password" className="text-muted-foreground underline">
             Forgot password?
           </Link>
         </p>

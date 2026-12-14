@@ -54,8 +54,11 @@ export interface User {
   twoFactorEnabled: boolean;
   kycStatus: KycStatus;
   betaAccess: boolean;
+  /** OTC desk access: needs KYC plus an approved OTC application. */
+  otcAccess: OtcAccess;
   createdAt: ISODate;
 }
+export type OtcAccess = 'none' | 'pending' | 'approved';
 
 export interface LoginRequest {
   identifier: string; // email or +91 mobile
@@ -449,7 +452,7 @@ export interface HistoryQuery {
   cursor?: string;
 }
 export type ExportFormat = 'csv' | 'pdf';
-export type HistoryKind = 'trades' | 'swaps' | 'sells' | 'p2p' | 'deposits' | 'withdrawals' | 'tds';
+export type HistoryKind = 'trades' | 'swaps' | 'sells' | 'p2p' | 'otc' | 'deposits' | 'withdrawals' | 'tds';
 
 /* ---------------- Account ---------------- */
 export interface Session {
@@ -521,6 +524,28 @@ export interface HelpArticle {
   title: string;
   summary: string;
   body: string;
+}
+export type AnnouncementCategory = 'listing' | 'product' | 'maintenance' | 'compliance';
+export interface Announcement {
+  id: string;
+  slug: string;
+  category: AnnouncementCategory;
+  title: string;
+  summary: string;
+  /** Plain text; paragraphs separated by blank lines. */
+  body: string;
+  pinned: boolean;
+  publishedAt: ISODate;
+}
+/** Short market news written by the NS Exchange team. */
+export interface NewsItem {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  body: string;
+  assets: string[];
+  publishedAt: ISODate;
 }
 export interface TicketRequest {
   category: string;
@@ -732,6 +757,12 @@ export interface OtcRequestBody {
   settlement: 'inr_bank' | 'usdt' | 'wallet';
   contactName: string;
   contactPhone: string;
+  notes?: string;
+}
+export interface OtcAccessRequest {
+  expectedMonthlyVolumeInr: Decimal;
+  sourceOfFunds: 'business_income' | 'salary_savings' | 'investments' | 'property_sale' | 'other';
+  entityType: 'individual' | 'company' | 'family_office';
   notes?: string;
 }
 export interface OtcRequest extends OtcRequestBody {

@@ -1,5 +1,5 @@
 import type {
-  ApiKey, Balance, Deposit, KycState, NotificationSettings, Order, P2pMessage, P2pOrder, SellOrder, UpiId, SellQuote, Session, Swap, SwapQuote, TdsEntry, TradeFill, User, WhitelistAddress, Withdrawal,
+  ApiKey, Balance, Deposit, KycState, NotificationSettings, OtcRequest, Order, P2pMessage, P2pOrder, SellOrder, UpiId, SellQuote, Session, Swap, SwapQuote, TdsEntry, TradeFill, User, WhitelistAddress, Withdrawal,
 } from '@/api/types';
 import { MERCHANT_PAYEE, offers } from './fixtures/p2p';
 
@@ -24,6 +24,7 @@ export interface MockUser extends User {
   sells: SellOrder[];
   p2pOrders: P2pOrder[];
   upiIds: (UpiId & { vpa: string })[];
+  otcRequests: OtcRequest[];
   favourites: string[];
   apiKeys: ApiKey[];
   whitelist: WhitelistAddress[];
@@ -88,6 +89,7 @@ function demoUser(): MockUser {
     twoFactorEnabled: true,
     kycStatus: 'approved',
     betaAccess: false,
+    otcAccess: 'approved',
     createdAt: iso(40 * DAY),
     kyc: structuredClone(approvedKyc),
     balances: [
@@ -127,6 +129,7 @@ function demoUser(): MockUser {
     swaps: [],
     sells: [],
     p2pOrders: seedP2pOrders(),
+    otcRequests: [],
     upiIds: [{ id: 'upi_1', vpa: 'arjun.mehta@okhdfc', vpaMasked: maskVpa('arjun.mehta@okhdfc'), holderName: 'ARJUN MEHTA', verified: true }],
     favourites: ['BTC-INR', 'ETH-INR', 'USDT-INR'],
     apiKeys: [
@@ -236,6 +239,8 @@ export function newUser(identifier: string, password: string): MockUser {
     sells: [],
     p2pOrders: [],
     upiIds: [],
+    otcRequests: [],
+    otcAccess: 'none',
     favourites: [],
     apiKeys: [],
     whitelist: [],
@@ -251,7 +256,7 @@ function initial(): DbShape {
   return { users: [demoUser(), fresh], sessionUserId: null, challenges: [], waitlist: [], swapQuotes: [], sellQuotes: [], reauthTokens: [], p2pMessages: {}, p2pSim: {}, pendingTotp: {} };
 }
 
-const KEY = 'ns_mock_db_v4';
+const KEY = 'ns_mock_db_v5';
 function load(): DbShape {
   try {
     const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(KEY) : null;
@@ -282,8 +287,8 @@ export function currentUser(): MockUser | null {
 }
 
 export function publicUser(u: MockUser): User {
-  const { id, name, email, mobile, twoFactorEnabled, kycStatus, betaAccess, createdAt } = u;
-  return { id, name, email, mobile, twoFactorEnabled, kycStatus: u.kyc.status ?? kycStatus, betaAccess, createdAt };
+  const { id, name, email, mobile, twoFactorEnabled, kycStatus, betaAccess, otcAccess, createdAt } = u;
+  return { id, name, email, mobile, twoFactorEnabled, kycStatus: u.kyc.status ?? kycStatus, betaAccess, otcAccess, createdAt };
 }
 
 export function createChallenge(userId: string, next: Challenge['next'], then?: Challenge['then']): Challenge {

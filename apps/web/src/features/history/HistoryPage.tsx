@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Download, FileText } from 'lucide-react';
 import { api } from '@/api';
 import { qk } from '@/api/queryKeys';
-import type { Deposit, HistoryKind, HistoryQuery, P2pOrder, SellOrder, Swap, TdsEntry, TradeFill, Withdrawal } from '@/api/types';
+import type { Deposit, HistoryKind, HistoryQuery, OtcRequest, P2pOrder, SellOrder, Swap, TdsEntry, TradeFill, Withdrawal } from '@/api/types';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
@@ -25,6 +25,7 @@ const TABS: { v: HistoryKind; l: string }[] = [
   { v: 'swaps', l: 'Swaps' },
   { v: 'sells', l: 'Sell to bank' },
   { v: 'p2p', l: 'P2P' },
+  { v: 'otc', l: 'OTC' },
   { v: 'deposits', l: 'Deposits' },
   { v: 'withdrawals', l: 'Withdrawals' },
   { v: 'tds', l: 'TDS' },
@@ -83,6 +84,15 @@ const COLS = {
     { h: 'TDS', get: (r) => formatINR(r.tdsInr), csv: (r) => r.tdsInr, right: true },
     { h: 'Status', get: (r) => <P2pStatusBadge status={r.status} />, csv: (r) => r.status },
   ] as Column<P2pOrder>[],
+  otc: [
+    { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
+    { h: 'Reference', get: (r) => <span className="font-mono text-xs">{r.id}</span>, csv: (r) => r.id },
+    { h: 'Side', get: (r) => <span className={cn('font-medium capitalize', r.side === 'buy' ? 'text-up' : 'text-down')}>{r.side}</span>, csv: (r) => r.side },
+    { h: 'Coin', get: (r) => r.asset, csv: (r) => r.asset },
+    { h: 'Amount', get: (r) => (r.amountCurrency === 'INR' ? formatINR(r.amount, 0) : formatCrypto(r.amount, r.asset)), csv: (r) => `${r.amount} ${r.amountCurrency === 'INR' ? 'INR' : r.asset}`, right: true },
+    { h: 'Settlement', get: (r) => ({ inr_bank: 'Bank (INR)', wallet: 'Wallet', usdt: 'USDT' })[r.settlement], csv: (r) => r.settlement },
+    { h: 'Status', get: (r) => <span className="capitalize">{r.status.replace('_', ' ')}</span>, csv: (r) => r.status },
+  ] as Column<OtcRequest>[],
   deposits: [
     { h: 'Date (IST)', get: (r) => formatIstDateTime(r.createdAt), csv: (r) => formatIstDateTime(r.createdAt) },
     { h: 'Asset', get: (r) => `${r.asset}${r.network ? ` · ${r.network}` : ''}`, csv: (r) => `${r.asset}${r.network ? ` ${r.network}` : ''}` },
@@ -109,7 +119,7 @@ const COLS = {
   ] as Column<TdsEntry>[],
 };
 
-const FETCH = { trades: api.history.trades, swaps: api.history.swaps, sells: api.history.sells, p2p: api.history.p2p, deposits: api.history.deposits, withdrawals: api.history.withdrawals, tds: api.history.tds } as const;
+const FETCH = { trades: api.history.trades, swaps: api.history.swaps, sells: api.history.sells, p2p: api.history.p2p, otc: api.history.otc, deposits: api.history.deposits, withdrawals: api.history.withdrawals, tds: api.history.tds } as const;
 
 function fyOptions(): string[] {
   const now = financialYear(new Date());

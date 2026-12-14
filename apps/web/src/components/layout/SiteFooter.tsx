@@ -11,6 +11,8 @@ const PRODUCT_LINKS = [
   { to: '/spot/BTC-INR', label: 'Spot' },
   { to: '/swap', label: 'Swap' },
   { to: '/p2p', label: 'P2P' },
+  { to: '/sell', label: 'Sell to bank' },
+  { to: '/otc', label: 'OTC desk' },
   { to: '/fees', label: 'Fees' },
   { to: '/api', label: 'API & market makers' },
 ];

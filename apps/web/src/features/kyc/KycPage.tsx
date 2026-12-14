@@ -152,7 +152,7 @@ export function KycStatusScreen({ kyc, onRestart }: { kyc: KycState; onRestart: 
         </Alert>
         <p className="mt-4 text-sm text-muted-foreground">
           Fix the issue above and resubmit. If you think this is a mistake,{' '}
-          <Link to="/support" className="underline">
+          <Link to="/contact" className="underline">
             contact support
           </Link>
           .

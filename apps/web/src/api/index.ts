@@ -120,7 +120,25 @@ export const api = {
       return request<T.P2pOrder>(`/api/p2p/orders/${id}/dispute/evidence`, { method: 'POST', body: fd });
     },
   },
+  otc: {
+    applyAccess: (body: T.OtcAccessRequest) => http.post<T.User>('/api/otc/access', body),
+    requests: () => http.get<T.OtcRequest[]>('/api/otc/requests'),
+    create: (body: T.OtcRequestBody) => http.post<T.OtcRequest>('/api/otc/requests', body),
+  },
+  content: {
+    announcements: () => http.get<T.Announcement[]>('/api/content/announcements'),
+    announcement: (slug: string) => http.get<T.Announcement>(`/api/content/announcements/${slug}`),
+    news: () => http.get<T.NewsItem[]>('/api/content/news'),
+    newsItem: (slug: string) => http.get<T.NewsItem>(`/api/content/news/${slug}`),
+  },
   history: {
+    otc: async (q: T.HistoryQuery): Promise<T.Page<T.OtcRequest>> => {
+      const all = await http.get<T.OtcRequest[]>('/api/otc/requests');
+      const from = q.from ? Date.parse(q.from) : -Infinity;
+      const to = q.to ? Date.parse(q.to) + 86_400_000 : Infinity;
+      const items = all.filter((r) => Date.parse(r.createdAt) >= from && Date.parse(r.createdAt) < to);
+      return { items, nextCursor: null };
+    },
     p2p: (q: T.HistoryQuery) => http.get<T.Page<T.P2pOrder>>('/api/p2p/orders', { ...q }),
     swaps: (q: T.HistoryQuery) => http.get<T.Page<T.Swap>>('/api/history/swaps', { ...q }),
     sells: (q: T.HistoryQuery) => http.get<T.Page<T.SellOrder>>('/api/history/sells', { ...q }),

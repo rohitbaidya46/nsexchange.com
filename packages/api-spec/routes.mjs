@@ -75,6 +75,7 @@ export const routes = [
   ['post', '/p2p/orders/{id}/dispute/evidence', 'p2p', 'Add dispute evidence', null, 'P2pOrder', { multipart: true }],
   ['get', '/p2p/merchants/{id}', 'p2p', 'Merchant profile', null, 'P2pMerchant'],
   // otc
+  ['post', '/otc/access', 'otc', 'Apply for OTC desk access', 'OtcAccessRequest', 'User', { status: 202 }],
   ['get', '/otc/requests', 'otc', 'My OTC requests', null, 'OtcRequest[]'],
   ['post', '/otc/requests', 'otc', 'Request an OTC trade (KYC + OTC flag, min ₹25,00,000)', 'OtcRequestBody', 'OtcRequest', { status: 201 }],
   // wallet
@@ -117,6 +118,10 @@ export const routes = [
   ['get', '/notifications', 'notifications', 'Notification centre', null, 'Page<AppNotification>'],
   ['post', '/notifications/read', 'notifications', 'Mark notifications read', null, null, { status: 204 }],
   // content & support
+  ['get', '/content/announcements', 'content', 'Announcements', null, 'Announcement[]', pub],
+  ['get', '/content/announcements/{slug}', 'content', 'Announcement', null, 'Announcement', pub],
+  ['get', '/content/news', 'content', 'Crypto news', null, 'NewsItem[]', pub],
+  ['get', '/content/news/{slug}', 'content', 'News article', null, 'NewsItem', pub],
   ['get', '/support/articles', 'content', 'Help centre articles', null, 'HelpArticle[]', pub],
   ['post', '/support/tickets', 'content', 'Contact support', 'TicketRequest', 'TicketResponse', { status: 201 }],
   ['post', '/institutional/enquiries', 'content', 'Market maker / API enquiry', 'InstitutionalEnquiry', null, { auth: false, status: 202 }],

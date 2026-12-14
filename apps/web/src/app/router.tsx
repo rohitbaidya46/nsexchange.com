@@ -28,6 +28,11 @@ const P2p = lazy(() => import('@/features/p2p/P2pPage'));
 const P2pOrder = lazy(() => import('@/features/p2p/P2pOrderPage'));
 const P2pOrders = lazy(() => import('@/features/p2p/P2pOrdersPage'));
 const P2pMerchant = lazy(() => import('@/features/p2p/MerchantPage'));
+const Otc = lazy(() => import('@/features/otc/OtcPage'));
+const Announcements = lazy(() => import('@/features/content/AnnouncementsPage'));
+const News = lazy(() => import('@/features/content/NewsPage'));
+const Faq = lazy(() => import('@/features/content/FaqPage'));
+const Contact = lazy(() => import('@/features/content/ContactPage'));
 const History = lazy(() => import('@/features/history/HistoryPage'));
 const Account = lazy(() => import('@/features/account/AccountPage'));
 const Fees = lazy(() => import('@/features/static/FeesPage'));
@@ -39,6 +44,11 @@ const NotFound = lazy(() => import('./NotFound'));
 function LegacyTradeRedirect() {
   const { symbol = 'BTC-INR' } = useParams();
   return <Navigate to={`/spot/${symbol}`} replace />;
+}
+
+function LegacySupportRedirect() {
+  const { slug = '' } = useParams();
+  return <Navigate to={`/help/${slug}`} replace />;
 }
 
 function Root() {
@@ -82,8 +92,18 @@ export const routes: RouteObject[] = [
               { path: 'p2p/merchant/:id', element: <P2pMerchant /> },
               { path: 'fees', element: <Fees /> },
               { path: 'api', element: <ApiPage /> },
-              { path: 'support', element: <Support /> },
-              { path: 'support/:slug', element: <Support /> },
+              { path: 'otc', element: <Otc /> },
+              { path: 'help', element: <Support /> },
+              { path: 'help/:slug', element: <Support /> },
+              // Old links: /support/* → /help/*
+              { path: 'support', element: <Navigate to="/help" replace /> },
+              { path: 'support/:slug', element: <LegacySupportRedirect /> },
+              { path: 'announcements', element: <Announcements /> },
+              { path: 'announcements/:slug', element: <Announcements /> },
+              { path: 'news', element: <News /> },
+              { path: 'news/:slug', element: <News /> },
+              { path: 'faq', element: <Faq /> },
+              { path: 'contact', element: <Contact /> },
               { path: 'legal/:doc', element: <Legal /> },
               {
                 element: <GuestOnly />,

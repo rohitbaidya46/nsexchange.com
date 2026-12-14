@@ -48,7 +48,7 @@ function HelpCentre() {
           <ul className="grid gap-3 md:grid-cols-2">
             {list.map((a) => (
               <li key={a.id}>
-                <Link to={`/support/${a.slug}`} className="block h-full rounded-lg border bg-card p-4 hover:border-primary">
+                <Link to={`/help/${a.slug}`} className="block h-full rounded-lg border bg-card p-4 hover:border-primary">
                   <p className="text-xs font-medium text-primary">{a.category}</p>
                   <p className="mt-1 font-semibold">{a.title}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{a.summary}</p>
@@ -71,7 +71,7 @@ function Article({ slug }: { slug: string }) {
   const a = articles.data?.find((x) => x.slug === slug);
   return (
     <div className="container max-w-3xl py-8">
-      <Link to="/support" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <Link to="/help" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" aria-hidden /> Help centre
       </Link>
       {articles.isLoading ? (
@@ -89,7 +89,7 @@ function Article({ slug }: { slug: string }) {
   );
 }
 
-function TicketForm() {
+export function TicketForm() {
   const { data: user } = useSession();
   const [v, setV] = useState({ category: '', subject: '', message: '', email: user?.email ?? '' });
   const [errors, setErrors] = useState<Record<string, string>>({});

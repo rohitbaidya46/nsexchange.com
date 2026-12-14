@@ -1567,6 +1567,31 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "429":
           $ref: "#/components/responses/RateLimited"
+  /api/otc/access:
+    post:
+      tags:
+        - otc
+      summary: Apply for OTC desk access
+      operationId: postOtcAccess
+      responses:
+        "202":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OtcAccessRequest"
   /api/otc/requests:
     get:
       tags:
@@ -2473,6 +2498,94 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "429":
           $ref: "#/components/responses/RateLimited"
+  /api/content/announcements:
+    get:
+      tags:
+        - content
+      summary: Announcements
+      operationId: getContentAnnouncements
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Announcement"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/content/announcements/{slug}:
+    get:
+      tags:
+        - content
+      summary: Announcement
+      operationId: getContentAnnouncementsBySlug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/content/news:
+    get:
+      tags:
+        - content
+      summary: Crypto news
+      operationId: getContentNews
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/content/news/{slug}:
+    get:
+      tags:
+        - content
+      summary: News article
+      operationId: getContentNewsBySlug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
   /api/support/articles:
     get:
       tags:
@@ -2668,6 +2781,9 @@ components:
           $ref: "#/components/schemas/KycStatus"
         betaAccess:
           type: boolean
+        otcAccess:
+          $ref: "#/components/schemas/OtcAccess"
+          description: "OTC desk access: needs KYC plus an approved OTC application."
         createdAt:
           $ref: "#/components/schemas/ISODate"
       required:
@@ -2678,8 +2794,15 @@ components:
         - twoFactorEnabled
         - kycStatus
         - betaAccess
+        - otcAccess
         - createdAt
       additionalProperties: false
+    OtcAccess:
+      type: string
+      enum:
+        - none
+        - pending
+        - approved
     LoginRequest:
       type: object
       properties:
@@ -3905,6 +4028,7 @@ components:
         - swaps
         - sells
         - p2p
+        - otc
         - deposits
         - withdrawals
         - tds
@@ -4169,6 +4293,72 @@ components:
         - summary
         - body
       additionalProperties: false
+    AnnouncementCategory:
+      type: string
+      enum:
+        - listing
+        - product
+        - maintenance
+        - compliance
+    Announcement:
+      type: object
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        category:
+          $ref: "#/components/schemas/AnnouncementCategory"
+        title:
+          type: string
+        summary:
+          type: string
+        body:
+          type: string
+          description: Plain text; paragraphs separated by blank lines.
+        pinned:
+          type: boolean
+        publishedAt:
+          $ref: "#/components/schemas/ISODate"
+      required:
+        - id
+        - slug
+        - category
+        - title
+        - summary
+        - body
+        - pinned
+        - publishedAt
+      additionalProperties: false
+    NewsItem:
+      type: object
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        body:
+          type: string
+        assets:
+          type: array
+          items:
+            type: string
+        publishedAt:
+          $ref: "#/components/schemas/ISODate"
+      required:
+        - id
+        - slug
+        - title
+        - summary
+        - body
+        - assets
+        - publishedAt
+      additionalProperties: false
+      description: Short market news written by the NS Exchange team.
     TicketRequest:
       type: object
       properties:
@@ -4868,6 +5058,32 @@ components:
         - settlement
         - contactName
         - contactPhone
+      additionalProperties: false
+    OtcAccessRequest:
+      type: object
+      properties:
+        expectedMonthlyVolumeInr:
+          $ref: "#/components/schemas/Decimal"
+        sourceOfFunds:
+          type: string
+          enum:
+            - business_income
+            - salary_savings
+            - investments
+            - property_sale
+            - other
+        entityType:
+          type: string
+          enum:
+            - individual
+            - company
+            - family_office
+        notes:
+          type: string
+      required:
+        - expectedMonthlyVolumeInr
+        - sourceOfFunds
+        - entityType
       additionalProperties: false
     OtcRequest:
       type: object
