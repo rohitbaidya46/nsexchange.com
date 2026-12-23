@@ -7,7 +7,8 @@
     "./types": "./src/types.ts"
   },
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node gen-dart.mjs",
+    "dart": "node gen-dart.mjs",
     "lint": "redocly lint openapi.yaml"
   },
   "devDependencies": {

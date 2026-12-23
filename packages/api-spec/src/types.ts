@@ -72,6 +72,18 @@ export interface AuthChallenge {
   otpSentTo?: string;
   newDevice?: boolean;
   user?: User;
+  /** Mobile only (requests with X-Client: mobile): bearer tokens once step is "done". Web gets a session cookie instead. */
+  tokens?: AuthTokens;
+}
+export interface AuthTokens {
+  /** Short-lived bearer token (about 15 minutes). */
+  accessToken: string;
+  /** Rotating refresh token; store in the device keystore/keychain only. */
+  refreshToken: string;
+  accessExpiresAt: ISODate;
+}
+export interface RefreshTokenRequest {
+  refreshToken: string;
 }
 export interface SignupRequest {
   identifier: string;
@@ -100,6 +112,20 @@ export interface TotpSetup {
   secret: string;
   otpauthUrl: string;
 }
+export interface ResendOtpRequest {
+  challengeId: string;
+}
+
+export interface TotpEnableRequest {
+  /** Current 6-digit code from the authenticator app. */
+  code: string;
+}
+
+export interface SendP2pMessageRequest {
+  /** 1–1000 characters. */
+  text: string;
+}
+
 export interface TotpEnableResponse {
   backupCodes: string[];
 }

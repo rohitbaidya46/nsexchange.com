@@ -224,6 +224,12 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "429":
           $ref: "#/components/responses/RateLimited"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResendOtpRequest"
   /api/auth/otp/send:
     post:
       tags:
@@ -383,6 +389,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "429":
           $ref: "#/components/responses/RateLimited"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TotpEnableRequest"
   /api/auth/reauth:
     post:
       tags:
@@ -408,6 +420,30 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/ReauthRequest"
+  /api/auth/token/refresh:
+    post:
+      tags:
+        - auth
+      summary: "Mobile: swap a refresh token for new tokens (the old refresh token stops working)"
+      operationId: postAuthTokenRefresh
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthTokens"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshTokenRequest"
   /api/auth/logout:
     post:
       tags:
@@ -879,6 +915,59 @@ paths:
         - market
       summary: Favourite pairs
       operationId: getFavourites
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/favourites/{symbol}:
+    put:
+      tags:
+        - market
+      summary: Add a favourite pair; returns the full list
+      operationId: putFavouritesBySymbol
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+    delete:
+      tags:
+        - market
+      summary: Remove a favourite pair; returns the full list
+      operationId: deleteFavouritesBySymbol
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         "200":
           description: OK
@@ -1437,6 +1526,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "429":
           $ref: "#/components/responses/RateLimited"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendP2pMessageRequest"
   /api/p2p/orders/{id}/proof:
     post:
       tags:
@@ -1852,6 +1947,37 @@ paths:
                   format: binary
                 text:
                   type: string
+  /api/wallet/ownership-proofs:
+    post:
+      tags:
+        - wallet
+      summary: Upload a self-hosted wallet ownership screenshot before withdrawing
+      operationId: postWalletOwnershipProofs
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                text:
+                  type: string
   /api/travel-rule/vasps:
     get:
       tags:
@@ -2203,6 +2329,47 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Page_TdsEntry"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /api/reports/{kind}:
+    get:
+      tags:
+        - history
+      summary: Download history as CSV/PDF, or the annual tax statement (kind=tax-statement, fy=2026-27). Binary response.
+      operationId: getReportsByKind
+      parameters:
+        - name: kind
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: format
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/ExportFormat"
+        - name: fy
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -2834,8 +3001,35 @@ components:
           type: boolean
         user:
           $ref: "#/components/schemas/User"
+        tokens:
+          $ref: "#/components/schemas/AuthTokens"
+          description: 'Mobile only (requests with X-Client: mobile): bearer tokens once step is "done". Web gets a session cookie instead.'
       required:
         - step
+      additionalProperties: false
+    AuthTokens:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          description: Short-lived bearer token (about 15 minutes).
+        refreshToken:
+          type: string
+          description: Rotating refresh token; store in the device keystore/keychain only.
+        accessExpiresAt:
+          $ref: "#/components/schemas/ISODate"
+      required:
+        - accessToken
+        - refreshToken
+        - accessExpiresAt
+      additionalProperties: false
+    RefreshTokenRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+      required:
+        - refreshToken
       additionalProperties: false
     SignupRequest:
       type: object
@@ -2912,6 +3106,32 @@ components:
       required:
         - secret
         - otpauthUrl
+      additionalProperties: false
+    ResendOtpRequest:
+      type: object
+      properties:
+        challengeId:
+          type: string
+      required:
+        - challengeId
+      additionalProperties: false
+    TotpEnableRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Current 6-digit code from the authenticator app.
+      required:
+        - code
+      additionalProperties: false
+    SendP2pMessageRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          description: 1–1000 characters.
+      required:
+        - text
       additionalProperties: false
     TotpEnableResponse:
       type: object
