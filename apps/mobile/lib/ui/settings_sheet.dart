@@ -26,7 +26,7 @@ class SettingsSheet extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final mode = ref.watch(themeModeProvider);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(NsSpace.s4, 0, NsSpace.s4, NsSpace.s4),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(l.language, style: Theme.of(context).textTheme.titleMedium),

@@ -146,7 +146,7 @@ extension on MockBackend {
       u.swaps.insert(0, swap);
       if (tds > 0) _addTds(u, swap['id'] as String, '$from-INR (Swap)', num_(q['amountTo']));
       _db.swapQuotes.remove(q);
-      notify(u, 'swap_done', 'Swap complete', 'You swapped ${q['amountFrom']} $from for ${swap['amountTo']} $to.', link: '/history?tab=swaps');
+      notify(u, 'swap_done', 'Swap complete', 'Your $from to $to swap is complete.', link: '/history?tab=swaps');
       return MockResponse(200, swap);
     });
 
@@ -192,7 +192,7 @@ extension on MockBackend {
       u.sells.insert(0, order);
       _addTds(u, order['id'] as String, '$asset-INR (Sell to bank)', num_(q['grossInr']));
       _db.sellQuotes.remove(q);
-      notify(u, 'sell_paid', 'INR sent to your bank', '${fmtInr(num_(q['netInr']))} is on its way to ${bank['bankName']} ••••${bank['accountLast4']} by IMPS.', link: '/sell/${order['id']}');
+      notify(u, 'sell_paid', 'INR sent to your bank', 'Your payout is on its way to ${bank['bankName']} ••••${bank['accountLast4']} by IMPS.', link: '/sell/${order['id']}');
       return MockResponse(200, order);
     });
 

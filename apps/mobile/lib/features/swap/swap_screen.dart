@@ -150,8 +150,7 @@ class _SwapScreenState extends ConsumerState<SwapScreen> {
                     }, exclude: _to),
                   ]),
                   Row(children: [
-                    Text('${l.available}: ${Fmt.asset(avail, _from)}', style: context.text.bodySmall),
-                    const Spacer(),
+                    Expanded(child: Text('${l.available}: ${Fmt.asset(avail, _from)}', style: context.text.bodySmall)),
                     TextButton(onPressed: avail == null ? null : () {
                       _amount.text = avail;
                       _changed();

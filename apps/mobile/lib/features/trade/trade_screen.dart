@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
@@ -127,10 +128,17 @@ class _Header extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(NsSpace.s4, NsSpace.s2, NsSpace.s4, 0),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Semantics(
-            liveRegion: false,
-            label: l.lastPrice,
-            child: Text(Fmt.price(t.last, q, decimals: d), style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: context.ns.change(double.tryParse(t.change24h) ?? 0), fontFeatures: const [FontFeature.tabularFigures()])),
+          Flexible(
+            child: Semantics(
+              liveRegion: false,
+              label: l.lastPrice,
+              // Scales down for large BTC prices on narrow phones and large text sizes.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(Fmt.price(t.last, q, decimals: d), style: context.text.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: context.ns.change(double.tryParse(t.change24h) ?? 0), fontFeatures: const [FontFeature.tabularFigures()])),
+              ),
+            ),
           ),
           const SizedBox(width: NsSpace.s2),
           ChangeText(t.change24h),
@@ -483,7 +491,7 @@ class _OrderFormState extends ConsumerState<OrderForm> {
             price: _type == OrderType.market ? null : _price.text.trim(),
             stopPrice: _type == OrderType.stopLimit ? _stop.text.trim() : null,
             qty: _qty.text.trim(),
-            clientOrderId: 'm${DateTime.now().microsecondsSinceEpoch}',
+            clientOrderId: 'm${clk.clock.now().microsecondsSinceEpoch}',
           ),
         ));
     if (!mounted) return;
@@ -504,9 +512,11 @@ class _OrderFormState extends ConsumerState<OrderForm> {
     final fees = ref.read(feesProvider).value;
     return showModalBottomSheet<bool>(
       context: context,
+      // The sell summary (TDS note + risk warning) is taller than the default half-height sheet.
+      isScrollControlled: true,
       showDragHandle: true,
       builder: (c) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(NsSpace.s4, 0, NsSpace.s4, NsSpace.s4),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(l.confirmOrderTitle, style: c.text.titleLarge),
@@ -543,8 +553,22 @@ class _OrderFormState extends ConsumerState<OrderForm> {
         OrderType.stopLimit => l.stopLimit,
       };
 
+  /// Prefill the limit price once with the last trade price; never overwrite what the user typed.
+  bool _pricePrefilled = false;
+  void _prefillPrice() {
+    if (_pricePrefilled || _price.text.isNotEmpty) return;
+    final last = _lastPrice;
+    if (last == null) return;
+    _pricePrefilled = true;
+    _price.text = last.toStringAsFixed(pair.priceDecimals.toInt());
+  }
+
   @override
   Widget build(BuildContext context) {
+    _prefillPrice();
+    ref.listen(tickerProvider(pair.symbol), (_, _) {
+      if (!_pricePrefilled) setState(_prefillPrice);
+    });
     final l = context.l10n;
     final user = ref.watch(userProvider);
     final gate = GateCard.check(ref);

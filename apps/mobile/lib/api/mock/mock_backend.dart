@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -25,7 +26,7 @@ class MockBackend {
     DateTime Function()? clock,
     this.simDelay = const Duration(seconds: 3),
   })  : launchAt = launchAt ?? DateTime.parse('2027-02-19T10:00:00+05:30'),
-        _clock = clock ?? DateTime.now {
+        _clock = clock ?? clk.clock.now {
     _db = _Db.initial(this);
     _registerAuth();
     _registerKyc();
@@ -142,6 +143,8 @@ class MockBackend {
     }).toList();
   }
 
+  /// Feed item, also the push text. Like the real server: never OTPs, amounts or balances,
+  /// because pushes show on the lock screen (checked in test/compliance_test.dart).
   void notify(MockUser u, String type, String title, String body, {String? link}) {
     u.notificationsFeed.insert(0, {'id': newId('ntf'), 'type': type, 'title': title, 'body': body, 'link': link, 'read': false, 'at': nowIso()});
   }

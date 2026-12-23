@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -26,7 +27,7 @@ class _QuoteCountdownState extends State<QuoteCountdown> {
     _t = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (!mounted) return;
       setState(() {});
-      if (!_fired && !DateTime.now().toUtc().isBefore(widget.expiresAt)) {
+      if (!_fired && !clk.clock.now().toUtc().isBefore(widget.expiresAt)) {
         _fired = true;
         widget.onExpired();
       }
@@ -47,7 +48,7 @@ class _QuoteCountdownState extends State<QuoteCountdown> {
 
   @override
   Widget build(BuildContext context) {
-    final left = widget.expiresAt.difference(DateTime.now().toUtc());
+    final left = widget.expiresAt.difference(clk.clock.now().toUtc());
     final secs = left.isNegative ? 0 : (left.inMilliseconds / 1000).ceil();
     final l = context.l10n;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

@@ -493,7 +493,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     } on DioException catch (e) {
       final err = ApiException.from(e);
       setState(() => _error = err.message);
-      if (err.status == 410 && mounted) context.pop();
+      if (err.status == 410 && mounted) popOr(context, '/login');
     } finally {
       if (mounted) setState(() => _busy = false);
     }

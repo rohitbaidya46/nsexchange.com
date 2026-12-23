@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -106,9 +107,9 @@ final remoteProvider = FutureProvider<RemoteState>((ref) async {
   final api = ref.watch(apiProvider);
   final env = ref.watch(envProvider);
   try {
-    final sent = DateTime.now().toUtc();
+    final sent = clk.clock.now().toUtc();
     final results = await Future.wait([api.getConfig(), api.getTime()]);
-    final received = DateTime.now().toUtc();
+    final received = clk.clock.now().toUtc();
     final server = DateTime.parse((results[1] as ServerTime).now).toUtc();
     // Assume the server stamped the time halfway through the round trip.
     final local = sent.add(received.difference(sent) ~/ 2);
@@ -132,8 +133,8 @@ final remoteProvider = FutureProvider<RemoteState>((ref) async {
 /// Server-corrected "now", ticking every second.
 final clockProvider = StreamProvider<DateTime>((ref) async* {
   final offset = ref.watch(remoteProvider).value?.clockOffset ?? Duration.zero;
-  yield DateTime.now().toUtc().add(offset);
-  yield* Stream.periodic(const Duration(seconds: 1), (_) => DateTime.now().toUtc().add(offset));
+  yield clk.clock.now().toUtc().add(offset);
+  yield* Stream.periodic(const Duration(seconds: 1), (_) => clk.clock.now().toUtc().add(offset));
 });
 
 /// True while the Coming soon gate is on: remote config says so and launch time hasn't passed.
@@ -142,7 +143,7 @@ final comingSoonProvider = Provider<bool>((ref) {
   final remote = ref.watch(remoteProvider).value;
   if (remote == null) return ref.watch(envProvider).comingSoonDefault;
   if (!remote.config.comingSoon) return false;
-  final now = ref.watch(clockProvider).value ?? DateTime.now().toUtc();
+  final now = ref.watch(clockProvider).value ?? clk.clock.now().toUtc();
   return now.isBefore(remote.launchAt);
 });
 

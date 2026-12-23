@@ -46,3 +46,14 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Release secrets and per-developer config (see docs/store/README.md)
+android/key.properties
+*.jks
+*.keystore
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/README.md
+Gemfile.lock

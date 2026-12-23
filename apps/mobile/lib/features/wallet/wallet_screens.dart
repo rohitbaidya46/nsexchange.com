@@ -390,7 +390,7 @@ class _InrWithdrawScreenState extends ConsumerState<InrWithdrawScreen> {
       if (!mounted) return;
       toast(context, l.withdrawalSubmitted);
       ref.invalidate(balancesProvider);
-      context.pop();
+      popOr(context, '/wallet');
     } on DioException catch (e) {
       final err = ApiException.from(e);
       setState(() => _errors = err.fieldErrors.isEmpty ? {err.code.contains('totp') ? 'totp' : 'amount': err.message} : err.fieldErrors);
@@ -661,7 +661,7 @@ class _CryptoWithdrawScreenState extends ConsumerState<CryptoWithdrawScreen> {
       if (!mounted) return;
       toast(context, l.withdrawalSubmitted);
       ref.invalidate(balancesProvider);
-      context.pop();
+      popOr(context, '/wallet');
     } on DioException catch (e) {
       final err = ApiException.from(e);
       setState(() {

@@ -38,3 +38,36 @@ jobs:
       - run: npm run e2e
         env:
           CI: 'true'
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+        working-directory: .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get
+      - name: Generated Dart API client matches the spec
+        run: npm run api && git diff --exit-code -- lib/api/generated
+        working-directory: .
+      - name: Strings (English + Hindi) and static content are generated
+        run: |
+          node tool/l10n.mjs
+          flutter gen-l10n
+          node --experimental-strip-types tool/sync_static_content.mts
+          git diff --exit-code -- lib/l10n lib/content
+      - run: dart analyze --fatal-infos lib test integration_test
+      - name: Unit, contract and smoke-flow tests (mock backend)
+        run: flutter test

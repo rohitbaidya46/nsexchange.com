@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../api/api_error.dart';
@@ -296,7 +297,10 @@ class BusyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final child = busy
         ? SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2, color: context.colors.onPrimary))
-        : (icon == null ? Text(label) : Row(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 18), const SizedBox(width: 8), Text(label)]));
+        : (icon == null
+            ? Text(label, textAlign: TextAlign.center)
+            // Flexible so long labels (Hindi, large text sizes) wrap instead of overflowing.
+            : Row(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 18), const SizedBox(width: 8), Flexible(child: Text(label, textAlign: TextAlign.center))]));
     return SizedBox(
       width: double.infinity,
       child: FilledButton(
@@ -387,4 +391,13 @@ class LegalFooter extends ConsumerWidget {
           if (fiuRegNo.isNotEmpty) Text(context.l10n.fiuRegistered(fiuRegNo), style: context.text.bodySmall, textAlign: TextAlign.center),
         ]),
       );
+}
+
+/// Pop back, or go to [fallback] when the screen was opened directly (deep link, notification).
+void popOr(BuildContext context, String fallback) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go(fallback);
+  }
 }

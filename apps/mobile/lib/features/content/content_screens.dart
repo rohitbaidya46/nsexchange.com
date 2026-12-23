@@ -129,7 +129,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
           actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(l.done))],
         ),
       );
-      if (mounted) context.pop();
+      if (mounted) popOr(context, '/help');
     } on DioException catch (e) {
       final err = ApiException.from(e);
       setState(() => _errors = err.fieldErrors.isEmpty ? {'message': err.message} : err.fieldErrors);

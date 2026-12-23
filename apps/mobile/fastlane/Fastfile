@@ -1,0 +1,72 @@
+# Run from apps/mobile:  bundle exec fastlane <platform> <lane>
+# Every lane builds the prod flavour with release dart-defines read from the environment
+# (CERT_PINS is required, so a release can never ship without certificate pinning).
+
+def dart_defines
+  required = %w[CERT_PINS]
+  missing = required.reject { |k| ENV[k] && !ENV[k].empty? }
+  UI.user_error!("Set #{missing.join(', ')} before building a release") unless missing.empty?
+  %w[CERT_PINS FIU_REG_NO GOOGLE_SERVER_CLIENT_ID PUSH_ENABLED COMING_SOON LAUNCH_AT API_URL WS_URL]
+    .select { |k| ENV[k] && !ENV[k].empty? }
+    .map { |k| "--dart-define=#{k}=#{ENV[k]}" }
+    .join(" ")
+end
+
+before_all do
+  Dir.chdir("..") do
+    sh("flutter", "pub", "get")
+    sh("dart analyze --fatal-infos lib")
+    sh("flutter test")
+  end
+end
+
+platform :android do
+  desc "Build a signed App Bundle (prod flavour)"
+  lane :build do
+    Dir.chdir("..") do
+      sh("flutter build appbundle --flavor prod -t lib/main_prod.dart --obfuscate --split-debug-info=build/symbols #{dart_defines}")
+    end
+  end
+
+  desc "Upload to the Play internal testing track"
+  lane :internal do
+    build
+    upload_to_play_store(
+      track: "internal",
+      aab: "../build/app/outputs/bundle/prodRelease/app-prod-release.aab",
+      metadata_path: "fastlane/metadata/android",
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      release_status: "draft"
+    )
+  end
+
+  desc "Push listing text only"
+  lane :metadata do
+    upload_to_play_store(metadata_path: "fastlane/metadata/android", skip_upload_aab: true, skip_upload_apk: true, skip_upload_images: true, skip_upload_screenshots: true)
+  end
+end
+
+platform :ios do
+  desc "Build a signed IPA (prod)"
+  lane :build do
+    Dir.chdir("..") do
+      sh("flutter build ipa -t lib/main_prod.dart --obfuscate --split-debug-info=build/symbols --export-method app-store #{dart_defines}")
+    end
+  end
+
+  desc "Upload to TestFlight"
+  lane :beta do
+    build
+    upload_to_testflight(
+      api_key_path: ENV["APP_STORE_CONNECT_API_KEY_PATH"],
+      ipa: Dir["../build/ios/ipa/*.ipa"].first,
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Push listing text only"
+  lane :metadata do
+    deliver(api_key_path: ENV["APP_STORE_CONNECT_API_KEY_PATH"], metadata_path: "fastlane/metadata/ios", skip_binary_upload: true, skip_screenshots: true, force: true)
+  end
+end

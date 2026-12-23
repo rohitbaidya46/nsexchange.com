@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -602,7 +603,7 @@ class _P2pOrderScreenState extends ConsumerState<P2pOrderScreen> {
 
   Widget _statusHeader(P2pOrder o) {
     final l = context.l10n;
-    final left = DateTime.parse(o.payByAt).toUtc().difference(DateTime.now().toUtc());
+    final left = DateTime.parse(o.payByAt).toUtc().difference(clk.clock.now().toUtc());
     final timer = left.isNegative ? '00:00' : Fmt.mmss(left);
     return Container(
       padding: const EdgeInsets.all(NsSpace.s3),

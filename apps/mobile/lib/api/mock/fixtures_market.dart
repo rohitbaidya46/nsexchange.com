@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:math' as math;
 
 /// Market fixtures and a live price simulation. Port of apps/web/src/mocks/fixtures/market.ts,
@@ -195,7 +196,7 @@ class MarketSim {
     final qd = pair['qtyDecimals'] as int;
     final mid = last(symbol);
     final tick = math.max(math.pow(10, -pd).toDouble(), mid * 0.0002);
-    final r = mulberry32(hashStr(symbol) + DateTime.now().millisecondsSinceEpoch ~/ 1000);
+    final r = mulberry32(hashStr(symbol) + clk.clock.now().millisecondsSinceEpoch ~/ 1000);
     final qtyBase = (pair['quote'] == 'INR' ? 150000 : 1500) / mid;
     List<String> lvl(int i, int side) => [
           _fix(mid + side * tick * (i + 0.5 + r() * 0.4), pd),
@@ -213,7 +214,7 @@ class MarketSim {
     final pair = pairOf(symbol)!;
     final mid = last(symbol);
     final qtyBase = (pair['quote'] == 'INR' ? 40000 : 400) / mid;
-    final now = DateTime.now().toUtc();
+    final now = clk.clock.now().toUtc();
     final qd = pair['qtyDecimals'] as int;
     return [
       for (var i = 0; i < n; i++)
@@ -232,7 +233,7 @@ class MarketSim {
   List<Map<String, dynamic>> candles(String symbol, String interval, {int count = 300}) {
     final step = intervalSec[interval] ?? 3600;
     final r = mulberry32(hashStr(symbol + interval));
-    final end = DateTime.now().millisecondsSinceEpoch ~/ 1000 ~/ step * step;
+    final end = clk.clock.now().millisecondsSinceEpoch ~/ 1000 ~/ step * step;
     final vol = switch (interval) { '1D' => 0.035, '4h' => 0.015, '1h' => 0.008, _ => 0.003 };
     final closes = <double>[last(symbol)];
     for (var i = 1; i < count; i++) {

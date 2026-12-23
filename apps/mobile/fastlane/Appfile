@@ -1,0 +1,7 @@
+# Store identities. Credentials come from the environment, never from this file:
+#   SUPPLY_JSON_KEY      path to the Google Play service-account JSON
+#   APP_STORE_CONNECT_API_KEY_PATH  path to the App Store Connect API key JSON
+#   FASTLANE_TEAM_ID     Apple developer team
+package_name("com.nuvsera.nsexchange")
+app_identifier("com.nuvsera.nsexchange")
+team_id(ENV["FASTLANE_TEAM_ID"]) if ENV["FASTLANE_TEAM_ID"]

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -177,15 +178,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
   Future<void> _taxStatement() async {
     final l = context.l10n;
-    final years = financialYears(DateTime.now());
+    final years = financialYears(clk.clock.now());
     final fy = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
       builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+        child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(title: Text(l.taxStatement, style: c.text.titleMedium), subtitle: Text(l.taxStatementSub)),
           for (final y in years) ListTile(leading: const Icon(Icons.picture_as_pdf_outlined), title: Text('${l.financialYear} $y'), onTap: () => Navigator.pop(c, y)),
-        ]),
+        ])),
       ),
     );
     if (fy != null) await _export('tax-statement', ExportFormat.pdf, fy: fy);
@@ -221,8 +223,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                     setState(() => _range = null);
                     return;
                   }
-                  final now = DateTime.now();
-                  final r = await showDateRangePicker(context: context, firstDate: DateTime(2026), lastDate: now, currentDate: now);
+                  final now = clk.clock.now();
+                  final r = await showDateRangePicker(context: context, firstDate: DateTime(2026), lastDate: now, currentDate: now, locale: context.lang == 'hi' ? null : const Locale('en', 'IN'));
                   if (r != null) setState(() => _range = r);
                 },
               ),

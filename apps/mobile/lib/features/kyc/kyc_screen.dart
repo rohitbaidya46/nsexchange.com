@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -269,7 +270,7 @@ class _PanStepState extends ConsumerState<_PanStep> with _Busy {
     setState(() => errors = {
           if (!Validators.panRe.hasMatch(pan)) 'pan': l.errPan,
           if (!Validators.name(_name.text)) 'name': l.errName,
-          if (_dob == null || !isAdult(_dob!, DateTime.now())) 'dob': l.errDob,
+          if (_dob == null || !isAdult(_dob!, clk.clock.now())) 'dob': l.errDob,
         });
     if (errors.isNotEmpty) return;
     final r = await run(() => ref.read(apiProvider).postKycPan(body: PanVerifyRequest(pan: pan, dob: _dob!.toIso8601String().substring(0, 10), name: _name.text.trim())));
@@ -295,13 +296,15 @@ class _PanStepState extends ConsumerState<_PanStep> with _Busy {
       const SizedBox(height: NsSpace.s3),
       InkWell(
         onTap: () async {
-          final now = DateTime.now();
+          final now = clk.clock.now();
           final d = await showDatePicker(
             context: context,
             initialDate: _dob ?? DateTime(now.year - 25),
             firstDate: DateTime(1920),
             lastDate: DateTime(now.year - 18, now.month, now.day),
             initialEntryMode: DatePickerEntryMode.input,
+            // Indian date order (DD/MM/YYYY) in English; Hindi already uses it.
+            locale: context.lang == 'hi' ? null : const Locale('en', 'IN'),
           );
           if (d != null) setState(() => _dob = d);
         },
@@ -384,10 +387,13 @@ class _SecondIdStepState extends ConsumerState<_SecondIdStep> with _Busy {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    Widget photo(String label, String? id, bool front) => OutlinedButton.icon(
+    Widget photo(String label, String? id, bool front) => OutlinedButton(
           onPressed: busy || _uploading ? null : () => _pick(front),
-          icon: Icon(id == null ? Icons.photo_camera_outlined : Icons.check_circle_rounded, color: id == null ? null : context.ns.up),
-          label: Text(id == null ? '$label · ${l.chooseFile}' : '$label · ${l.uploaded}'),
+          child: Row(children: [
+            Icon(id == null ? Icons.photo_camera_outlined : Icons.check_circle_rounded, color: id == null ? null : context.ns.up),
+            const SizedBox(width: NsSpace.s2),
+            Expanded(child: Text(id == null ? '$label · ${l.chooseFile}' : '$label · ${l.uploaded}')),
+          ]),
         );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SectionCard(
@@ -507,7 +513,7 @@ class _LocationStepState extends ConsumerState<_LocationStep> with _Busy {
 
   Future<void> _share() async {
     if (ref.read(envProvider).useMocks) {
-      return _send(pos: Position(latitude: 19.076, longitude: 72.8777, accuracy: 25, timestamp: DateTime.now(), altitude: 0, altitudeAccuracy: 0, heading: 0, headingAccuracy: 0, speed: 0, speedAccuracy: 0));
+      return _send(pos: Position(latitude: 19.076, longitude: 72.8777, accuracy: 25, timestamp: clk.clock.now(), altitude: 0, altitudeAccuracy: 0, heading: 0, headingAccuracy: 0, speed: 0, speedAccuracy: 0));
     }
     setState(() => busy = true);
     try {

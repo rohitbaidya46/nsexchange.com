@@ -1,0 +1,16 @@
+NS Exchange is a crypto exchange for India, from Nuvsera Technology Pvt Ltd.
+
+• Buy and sell bitcoin, ether, USDT and more against INR or USDT, with a live order book and charts
+• Swap between assets at a quoted rate, or sell crypto straight to your bank account
+• Buy and sell USDT peer-to-peer with escrow, in-app chat and dispute support
+• Deposit INR by bank transfer and withdraw to your own verified account
+• Fees, 18% GST and 1% TDS are shown before you confirm every order, and a tax statement is available for each financial year
+
+Security
+• Authenticator-app 2FA on every account and new-device alerts
+• Biometric unlock and automatic sign-out after 15 idle minutes
+• Withdrawals need 2FA and an email code; crypto withdrawals also need Travel Rule details
+
+KYC with PAN, Aadhaar via DigiLocker and a live selfie is required before you can deposit or trade. Available in English and Hindi.
+
+Crypto prices can move sharply. Trade only what you can afford to lose. Crypto assets are unregulated and highly risky.

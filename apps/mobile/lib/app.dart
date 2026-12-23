@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'dart:async';
 import 'dart:io';
 
@@ -62,7 +63,7 @@ class SessionGuard extends ConsumerStatefulWidget {
 }
 
 class _SessionGuardState extends ConsumerState<SessionGuard> with WidgetsBindingObserver {
-  DateTime _lastActivity = DateTime.now();
+  DateTime _lastActivity = clk.clock.now();
   DateTime? _pausedAt;
   Timer? _idleTimer;
   bool _locked = false;
@@ -98,7 +99,7 @@ class _SessionGuardState extends ConsumerState<SessionGuard> with WidgetsBinding
 
   Future<void> _checkIdle() async {
     if (ref.read(userProvider) == null) return;
-    if (DateTime.now().difference(_lastActivity) >= _timeout) await _timeOut();
+    if (clk.clock.now().difference(_lastActivity) >= _timeout) await _timeOut();
   }
 
   Future<void> _timeOut() async {
@@ -111,15 +112,15 @@ class _SessionGuardState extends ConsumerState<SessionGuard> with WidgetsBinding
   void didChangeAppLifecycleState(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.paused || AppLifecycleState.hidden:
-        _pausedAt ??= DateTime.now();
+        _pausedAt ??= clk.clock.now();
       case AppLifecycleState.resumed:
         final pausedAt = _pausedAt;
         _pausedAt = null;
         ref.read(marketSocketProvider).retryNow();
         if (ref.read(userProvider) == null || pausedAt == null) return;
-        if (DateTime.now().difference(pausedAt) >= _timeout || DateTime.now().difference(_lastActivity) >= _timeout) {
+        if (clk.clock.now().difference(pausedAt) >= _timeout || clk.clock.now().difference(_lastActivity) >= _timeout) {
           _timeOut();
-        } else if (ref.read(biometricEnabledProvider) && DateTime.now().difference(pausedAt) > const Duration(seconds: 30)) {
+        } else if (ref.read(biometricEnabledProvider) && clk.clock.now().difference(pausedAt) > const Duration(seconds: 30)) {
           setState(() => _locked = true);
           _unlock();
         }
@@ -134,7 +135,7 @@ class _SessionGuardState extends ConsumerState<SessionGuard> with WidgetsBinding
     final ok = await ref.read(deviceSecurityProvider).authenticate(context.l10n.unlockReason);
     _unlocking = false;
     if (ok && mounted) {
-      _lastActivity = DateTime.now();
+      _lastActivity = clk.clock.now();
       setState(() => _locked = false);
     }
   }
@@ -162,7 +163,7 @@ class _SessionGuardState extends ConsumerState<SessionGuard> with WidgetsBinding
   Widget build(BuildContext context) {
     ref.listen(userProvider, (prev, next) {
       if (prev?.id == next?.id) return;
-      _lastActivity = DateTime.now();
+      _lastActivity = clk.clock.now();
       ref.read(marketSocketProvider).reconnect(); // private channels use the new token
       final push = ref.read(pushServiceProvider);
       if (next != null && next.twoFactorEnabled) {
@@ -184,7 +185,7 @@ class _SessionGuardState extends ConsumerState<SessionGuard> with WidgetsBinding
 
     return Listener(
       behavior: HitTestBehavior.translucent,
-      onPointerDown: (_) => _lastActivity = DateTime.now(),
+      onPointerDown: (_) => _lastActivity = clk.clock.now(),
       child: Stack(children: [
         widget.child,
         if (outdated) const _Blocker(kind: _BlockKind.update),

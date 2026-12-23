@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart' as clk;
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/semantics.dart';
@@ -79,7 +80,7 @@ class Countdown extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final now = ref.watch(clockProvider).value ?? DateTime.now().toUtc();
+    final now = ref.watch(clockProvider).value ?? clk.clock.now().toUtc();
     var left = target.difference(now);
     if (left.isNegative) left = Duration.zero;
     final d = left.inDays, h = left.inHours % 24, m = left.inMinutes % 60, s = left.inSeconds % 60;
