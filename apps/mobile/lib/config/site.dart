@@ -1,6 +1,9 @@
 /// Fixed product and legal copy shared across screens.
 abstract final class Site {
   static const brand = 'NS Exchange';
+
+  /// Keep in step with pubspec.yaml `version`. Compared with /config minAppVersion.
+  static const appVersion = '1.0.0';
   static const company = 'Nuvsera Technology Pvt Ltd';
   static const copyright = '© NS Exchange · Nuvsera Technology Pvt Ltd';
 
@@ -17,7 +20,7 @@ abstract final class Site {
   static const tdsRate = 0.01;
   static const gstRate = 0.18;
 
-  /// Legal pages: slug → English title. Bodies live in lib/features/legal/legal_content.dart.
+  /// Legal pages: slug → English title. Bodies live in lib/content/static_content.g.dart (synced from apps/web).
   static const legalPages = {
     'terms': 'Terms of Use',
     'privacy': 'Privacy Policy',

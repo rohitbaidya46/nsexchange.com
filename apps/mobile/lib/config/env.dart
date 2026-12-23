@@ -22,6 +22,7 @@ class AppEnv {
     required this.fiuRegNo,
     required this.idleTimeout,
     required this.pushEnabled,
+    this.googleServerClientId = '',
   });
 
   final Flavor flavor;
@@ -56,6 +57,10 @@ class AppEnv {
   /// Firebase Cloud Messaging. Off until google-services.json / GoogleService-Info.plist are added.
   final bool pushEnabled;
 
+  /// OAuth web client ID that Google issues ID tokens for (the backend verifies them).
+  /// Empty hides the Google button outside mock mode.
+  final String googleServerClientId;
+
   bool get isProd => flavor == Flavor.prod;
 
   static const defaultLaunchAt = '2027-02-19T10:00:00+05:30';
@@ -70,6 +75,7 @@ class AppEnv {
     const fiu = String.fromEnvironment('FIU_REG_NO');
     const idle = int.fromEnvironment('IDLE_TIMEOUT_MIN', defaultValue: 15);
     const push = String.fromEnvironment('PUSH_ENABLED');
+    const googleClient = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 
     final (api, ws) = switch (flavor) {
       Flavor.dev => ('https://api.dev.ns.exchange/api', 'wss://stream.dev.ns.exchange/ws'),
@@ -92,6 +98,7 @@ class AppEnv {
       fiuRegNo: RegExp(r'^\s*(\[RE-ID\])?\s*$').hasMatch(fiu) ? '' : fiu.trim(),
       idleTimeout: Duration(minutes: idle < 1 ? 15 : idle),
       pushEnabled: parseBool(push, fallback: false),
+      googleServerClientId: googleClient,
     );
   }
 
@@ -110,6 +117,7 @@ class AppEnv {
         fiuRegNo: fiuRegNo,
         idleTimeout: idleTimeout ?? this.idleTimeout,
         pushEnabled: pushEnabled,
+        googleServerClientId: googleServerClientId,
       );
 }
 

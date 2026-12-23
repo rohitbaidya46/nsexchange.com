@@ -1,0 +1,2670 @@
+{
+  "// common": "",
+  "appName": [
+    "NS Exchange",
+    "NS Exchange"
+  ],
+  "riskWarning": [
+    "Crypto prices can move sharply. Trade only what you can afford to lose. Crypto assets are unregulated and highly risky.",
+    "क्रिप्टो की कीमतें तेज़ी से बदल सकती हैं। केवल उतना ही ट्रेड करें जितना खोने का जोखिम आप उठा सकते हैं। क्रिप्टो एसेट अनियमित और अत्यधिक जोखिम भरे हैं।"
+  ],
+  "copyright": [
+    "© NS Exchange · Nuvsera Technology Pvt Ltd",
+    "© NS Exchange · Nuvsera Technology Pvt Ltd"
+  ],
+  "fiuRegistered": [
+    "Registered with FIU-IND as a Reporting Entity (Reg. No. {regNo})",
+    "FIU-IND के साथ रिपोर्टिंग एंटिटी के रूप में पंजीकृत (पंजीकरण सं. {regNo})"
+  ],
+  "continueLabel": [
+    "Continue",
+    "आगे बढ़ें"
+  ],
+  "cancel": [
+    "Cancel",
+    "रद्द करें"
+  ],
+  "close": [
+    "Close",
+    "बंद करें"
+  ],
+  "confirm": [
+    "Confirm",
+    "पुष्टि करें"
+  ],
+  "retry": [
+    "Try again",
+    "फिर से कोशिश करें"
+  ],
+  "save": [
+    "Save",
+    "सहेजें"
+  ],
+  "done": [
+    "Done",
+    "हो गया"
+  ],
+  "back": [
+    "Back",
+    "वापस"
+  ],
+  "next": [
+    "Next",
+    "आगे"
+  ],
+  "copy": [
+    "Copy",
+    "कॉपी करें"
+  ],
+  "copied": [
+    "Copied",
+    "कॉपी हो गया"
+  ],
+  "share": [
+    "Share",
+    "शेयर करें"
+  ],
+  "search": [
+    "Search",
+    "खोजें"
+  ],
+  "viewAll": [
+    "View all",
+    "सभी देखें"
+  ],
+  "loading": [
+    "Loading…",
+    "लोड हो रहा है…"
+  ],
+  "emptyTitle": [
+    "Nothing here yet",
+    "अभी यहां कुछ नहीं है"
+  ],
+  "errorTitle": [
+    "Something went wrong",
+    "कुछ गलत हो गया"
+  ],
+  "offlineBanner": [
+    "You're offline. Prices and balances may be out of date.",
+    "आप ऑफ़लाइन हैं। कीमतें और बैलेंस पुराने हो सकते हैं।"
+  ],
+  "reconnecting": [
+    "Reconnecting to live prices…",
+    "लाइव कीमतों से दोबारा जुड़ रहे हैं…"
+  ],
+  "required": [
+    "Required",
+    "आवश्यक"
+  ],
+  "optional": [
+    "Optional",
+    "वैकल्पिक"
+  ],
+  "learnMore": [
+    "Learn more",
+    "और जानें"
+  ],
+  "status": [
+    "Status",
+    "स्थिति"
+  ],
+  "amount": [
+    "Amount",
+    "राशि"
+  ],
+  "price": [
+    "Price",
+    "कीमत"
+  ],
+  "total": [
+    "Total",
+    "कुल"
+  ],
+  "fee": [
+    "Fee",
+    "शुल्क"
+  ],
+  "gstOnFee": [
+    "18% GST on fee",
+    "शुल्क पर 18% GST"
+  ],
+  "tdsEstimated": [
+    "Estimated 1% TDS",
+    "अनुमानित 1% TDS"
+  ],
+  "tdsNote": [
+    "1% TDS (Section 194S) is deducted when you sell crypto for INR. It appears in your TDS statement.",
+    "जब आप क्रिप्टो को INR में बेचते हैं तो 1% TDS (धारा 194S) काटा जाता है। यह आपके TDS स्टेटमेंट में दिखता है।"
+  ],
+  "available": [
+    "Available",
+    "उपलब्ध"
+  ],
+  "inEscrow": [
+    "In escrow",
+    "एस्क्रो में"
+  ],
+  "inOrders": [
+    "In orders",
+    "ऑर्डर में"
+  ],
+  "buy": [
+    "Buy",
+    "खरीदें"
+  ],
+  "sell": [
+    "Sell",
+    "बेचें"
+  ],
+  "max": [
+    "Max",
+    "अधिकतम"
+  ],
+  "date": [
+    "Date",
+    "तारीख"
+  ],
+  "reference": [
+    "Reference",
+    "संदर्भ"
+  ],
+  "timeIst": [
+    "Times are in IST",
+    "समय IST में है"
+  ],
+  "sessionExpired": [
+    "Your session ended. Please log in again.",
+    "आपका सत्र समाप्त हो गया। कृपया फिर से लॉग इन करें।"
+  ],
+  "idleLocked": [
+    "For your security we locked this screen after 15 minutes of inactivity.",
+    "आपकी सुरक्षा के लिए 15 मिनट की निष्क्रियता के बाद यह स्क्रीन लॉक कर दी गई।"
+  ],
+  "rootWarningTitle": [
+    "This device may be rooted or jailbroken",
+    "यह डिवाइस रूटेड या जेलब्रोकन हो सकता है"
+  ],
+  "rootWarningBody": [
+    "Apps on modified devices are easier to attack. Your account and funds are safer on a device with the original operating system. You can continue, but we recommend you don't trade or withdraw from this device.",
+    "बदले गए डिवाइस पर ऐप पर हमला करना आसान होता है। मूल ऑपरेटिंग सिस्टम वाले डिवाइस पर आपका खाता और फ़ंड अधिक सुरक्षित हैं। आप जारी रख सकते हैं, लेकिन हम सलाह देते हैं कि इस डिवाइस से ट्रेड या निकासी न करें।"
+  ],
+  "rootWarningContinue": [
+    "I understand, continue",
+    "मैं समझता/समझती हूं, जारी रखें"
+  ],
+  "updateRequiredTitle": [
+    "Update required",
+    "अपडेट आवश्यक है"
+  ],
+  "updateRequiredBody": [
+    "This version of NS Exchange is no longer supported. Please update from the store to continue.",
+    "NS Exchange का यह संस्करण अब समर्थित नहीं है। जारी रखने के लिए कृपया स्टोर से अपडेट करें।"
+  ],
+  "// navigation": "",
+  "navHome": [
+    "Home",
+    "होम"
+  ],
+  "navMarkets": [
+    "Markets",
+    "मार्केट"
+  ],
+  "navTrade": [
+    "Trade",
+    "ट्रेड"
+  ],
+  "navP2p": [
+    "P2P",
+    "P2P"
+  ],
+  "navWallet": [
+    "Wallet",
+    "वॉलेट"
+  ],
+  "account": [
+    "Account",
+    "खाता"
+  ],
+  "notifications": [
+    "Notifications",
+    "सूचनाएं"
+  ],
+  "// coming soon": "",
+  "comingSoonTitle": [
+    "NS Exchange is coming soon",
+    "NS Exchange जल्द आ रहा है"
+  ],
+  "comingSoonSub": [
+    "India's compliant crypto exchange. Launching 19 February 2027.",
+    "भारत का अनुपालन करने वाला क्रिप्टो एक्सचेंज। 19 फ़रवरी 2027 को लॉन्च।"
+  ],
+  "launchTime": [
+    "Launch time: 10:00 AM IST",
+    "लॉन्च समय: सुबह 10:00 बजे IST"
+  ],
+  "countdownDays": [
+    "Days",
+    "दिन"
+  ],
+  "countdownHours": [
+    "Hours",
+    "घंटे"
+  ],
+  "countdownMinutes": [
+    "Minutes",
+    "मिनट"
+  ],
+  "countdownSeconds": [
+    "Seconds",
+    "सेकंड"
+  ],
+  "countdownLabel": [
+    "{days} days, {hours} hours, {minutes} minutes and {seconds} seconds until launch",
+    "लॉन्च में {days} दिन, {hours} घंटे, {minutes} मिनट और {seconds} सेकंड बाकी"
+  ],
+  "waitlistTitle": [
+    "Join the waitlist",
+    "वेटलिस्ट में शामिल हों"
+  ],
+  "waitlistSub": [
+    "Be first to know when we open. We'll only email you about the launch.",
+    "हमारे खुलने पर सबसे पहले जानें। हम आपको केवल लॉन्च के बारे में ईमेल करेंगे।"
+  ],
+  "fieldName": [
+    "Full name",
+    "पूरा नाम"
+  ],
+  "fieldEmail": [
+    "Email",
+    "ईमेल"
+  ],
+  "fieldMobileOptional": [
+    "Mobile (optional)",
+    "मोबाइल (वैकल्पिक)"
+  ],
+  "waitlistConsent": [
+    "I agree to NS Exchange contacting me about the launch, as described in the Privacy Policy.",
+    "मैं गोपनीयता नीति में बताए अनुसार लॉन्च के बारे में NS Exchange के मुझसे संपर्क करने के लिए सहमत हूं।"
+  ],
+  "privacyPolicy": [
+    "Privacy Policy",
+    "गोपनीयता नीति"
+  ],
+  "joinWaitlist": [
+    "Join waitlist",
+    "वेटलिस्ट में शामिल हों"
+  ],
+  "waitlistSuccessTitle": [
+    "You're on the list",
+    "आप सूची में हैं"
+  ],
+  "waitlistSuccessBody": [
+    "We'll email {email} when NS Exchange opens.",
+    "NS Exchange खुलने पर हम {email} पर ईमेल करेंगे।"
+  ],
+  "waitlistPosition": [
+    "Your place in line: #{position}",
+    "कतार में आपका स्थान: #{position}"
+  ],
+  "waitlistReferral": [
+    "Your referral code: {code}",
+    "आपका रेफ़रल कोड: {code}"
+  ],
+  "waitlistAlready": [
+    "This email is already on the waitlist.",
+    "यह ईमेल पहले से वेटलिस्ट में है।"
+  ],
+  "waitlistTooMany": [
+    "Too many attempts. Please wait a minute and try again.",
+    "बहुत अधिक प्रयास। कृपया एक मिनट रुककर फिर से कोशिश करें।"
+  ],
+  "errName": [
+    "Enter your full name (2–80 characters).",
+    "अपना पूरा नाम दर्ज करें (2–80 अक्षर)।"
+  ],
+  "errEmail": [
+    "Enter a valid email address.",
+    "मान्य ईमेल पता दर्ज करें।"
+  ],
+  "errMobile": [
+    "Enter a 10-digit Indian mobile number starting with 6–9.",
+    "6–9 से शुरू होने वाला 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।"
+  ],
+  "errConsent": [
+    "Please accept to join the waitlist.",
+    "वेटलिस्ट में शामिल होने के लिए कृपया स्वीकार करें।"
+  ],
+  "betaLoginLink": [
+    "Have an invite? Beta login",
+    "आमंत्रण है? बीटा लॉगिन"
+  ],
+  "betaLoginTitle": [
+    "Beta login",
+    "बीटा लॉगिन"
+  ],
+  "betaLoginSub": [
+    "For invited testers only. Enter the email your invite was sent to and your invite code.",
+    "केवल आमंत्रित परीक्षकों के लिए। वह ईमेल दर्ज करें जिस पर आमंत्रण भेजा गया था और अपना आमंत्रण कोड।"
+  ],
+  "inviteCode": [
+    "Invite code",
+    "आमंत्रण कोड"
+  ],
+  "launchedTitle": [
+    "We're live!",
+    "हम लाइव हैं!"
+  ],
+  "// auth": "",
+  "login": [
+    "Log in",
+    "लॉग इन करें"
+  ],
+  "logout": [
+    "Log out",
+    "लॉग आउट करें"
+  ],
+  "signup": [
+    "Create account",
+    "खाता बनाएं"
+  ],
+  "loginTitle": [
+    "Welcome back",
+    "वापसी पर स्वागत है"
+  ],
+  "signupTitle": [
+    "Create your account",
+    "अपना खाता बनाएं"
+  ],
+  "emailOrMobile": [
+    "Email or mobile number",
+    "ईमेल या मोबाइल नंबर"
+  ],
+  "password": [
+    "Password",
+    "पासवर्ड"
+  ],
+  "showPassword": [
+    "Show password",
+    "पासवर्ड दिखाएं"
+  ],
+  "hidePassword": [
+    "Hide password",
+    "पासवर्ड छिपाएं"
+  ],
+  "forgotPassword": [
+    "Forgot password?",
+    "पासवर्ड भूल गए?"
+  ],
+  "forgotPasswordBody": [
+    "Reset your password from the login page at nsexchange.com, or email support from your registered address. You'll need a one-time code and your authenticator app. Crypto withdrawals pause for 24 hours after a reset.",
+    "nsexchange.com के लॉगिन पेज से अपना पासवर्ड रीसेट करें, या अपने पंजीकृत पते से सहायता को ईमेल करें। आपको एक वन-टाइम कोड और अपने ऑथेंटिकेटर ऐप की आवश्यकता होगी। रीसेट के बाद 24 घंटे तक क्रिप्टो निकासी रुकी रहती है।"
+  ],
+  "noAccount": [
+    "New to NS Exchange? Create account",
+    "NS Exchange पर नए हैं? खाता बनाएं"
+  ],
+  "haveAccount": [
+    "Already have an account? Log in",
+    "पहले से खाता है? लॉग इन करें"
+  ],
+  "orContinueWith": [
+    "or",
+    "या"
+  ],
+  "continueGoogle": [
+    "Continue with Google",
+    "Google से जारी रखें"
+  ],
+  "continueApple": [
+    "Sign in with Apple",
+    "Apple से साइन इन करें"
+  ],
+  "passwordRules": [
+    "At least 10 characters, with upper and lower case letters, a number and a symbol.",
+    "कम से कम 10 अक्षर, जिनमें बड़े और छोटे अक्षर, एक संख्या और एक चिह्न हों।"
+  ],
+  "errPassword": [
+    "Use at least 10 characters, with upper and lower case letters, a number and a symbol.",
+    "कम से कम 10 अक्षर उपयोग करें, जिनमें बड़े और छोटे अक्षर, एक संख्या और एक चिह्न हों।"
+  ],
+  "errIdentifier": [
+    "Enter an email or a 10-digit mobile number.",
+    "ईमेल या 10 अंकों का मोबाइल नंबर दर्ज करें।"
+  ],
+  "acceptTerms": [
+    "I accept the Terms of Use and Privacy Policy.",
+    "मैं उपयोग की शर्तें और गोपनीयता नीति स्वीकार करता/करती हूं।"
+  ],
+  "acceptRisk": [
+    "I have read the Risk Disclosure and understand crypto is high risk.",
+    "मैंने जोखिम प्रकटीकरण पढ़ लिया है और समझता/समझती हूं कि क्रिप्टो उच्च जोखिम वाला है।"
+  ],
+  "errAccept": [
+    "Please accept to continue.",
+    "जारी रखने के लिए कृपया स्वीकार करें।"
+  ],
+  "otpTitle": [
+    "Enter the 6-digit code",
+    "6 अंकों का कोड दर्ज करें"
+  ],
+  "otpSentTo": [
+    "We sent a code to {target}.",
+    "हमने {target} पर एक कोड भेजा है।"
+  ],
+  "otpCode": [
+    "One-time code",
+    "वन-टाइम कोड"
+  ],
+  "resendCode": [
+    "Resend code",
+    "कोड दोबारा भेजें"
+  ],
+  "resendIn": [
+    "Resend in {seconds}s",
+    "{seconds} सेकंड में दोबारा भेजें"
+  ],
+  "codeResent": [
+    "A new code is on its way.",
+    "एक नया कोड भेजा जा रहा है।"
+  ],
+  "totpTitle": [
+    "Authenticator code",
+    "ऑथेंटिकेटर कोड"
+  ],
+  "totpSub": [
+    "Open your authenticator app and enter the 6-digit code for NS Exchange.",
+    "अपना ऑथेंटिकेटर ऐप खोलें और NS Exchange का 6 अंकों का कोड दर्ज करें।"
+  ],
+  "errCode": [
+    "Enter the 6-digit code.",
+    "6 अंकों का कोड दर्ज करें।"
+  ],
+  "newDeviceNotice": [
+    "New device: we've emailed you about this login. If it wasn't you, change your password straight away.",
+    "नया डिवाइस: हमने आपको इस लॉगिन के बारे में ईमेल किया है। अगर यह आप नहीं थे, तो तुरंत अपना पासवर्ड बदलें।"
+  ],
+  "demoHint": [
+    "Demo mode: use demo@nsexchange.test / Demo@12345, and 123456 for every code.",
+    "डेमो मोड: demo@nsexchange.test / Demo@12345 और हर कोड के लिए 123456 उपयोग करें।"
+  ],
+  "// 2fa": "",
+  "twoFaSetupTitle": [
+    "Set up two-factor authentication",
+    "टू-फ़ैक्टर ऑथेंटिकेशन सेट करें"
+  ],
+  "twoFaSetupSub": [
+    "2FA is required for every NS Exchange account. Scan this QR code with Google Authenticator, Microsoft Authenticator or Authy.",
+    "हर NS Exchange खाते के लिए 2FA आवश्यक है। इस QR कोड को Google Authenticator, Microsoft Authenticator या Authy से स्कैन करें।"
+  ],
+  "twoFaManualKey": [
+    "Can't scan? Enter this key manually:",
+    "स्कैन नहीं कर पा रहे? यह कुंजी मैन्युअल रूप से दर्ज करें:"
+  ],
+  "twoFaOpenApp": [
+    "Open authenticator app",
+    "ऑथेंटिकेटर ऐप खोलें"
+  ],
+  "twoFaEnterCode": [
+    "Enter the 6-digit code from the app to finish.",
+    "समाप्त करने के लिए ऐप से 6 अंकों का कोड दर्ज करें।"
+  ],
+  "twoFaEnable": [
+    "Turn on 2FA",
+    "2FA चालू करें"
+  ],
+  "backupCodesTitle": [
+    "Save your backup codes",
+    "अपने बैकअप कोड सहेजें"
+  ],
+  "backupCodesSub": [
+    "Each code works once if you lose your phone. Store them offline, somewhere safe. We won't show them again.",
+    "अगर आपका फ़ोन खो जाए तो हर कोड एक बार काम करता है। इन्हें ऑफ़लाइन, किसी सुरक्षित जगह रखें। हम इन्हें दोबारा नहीं दिखाएंगे।"
+  ],
+  "backupCodesSaved": [
+    "I've saved my backup codes",
+    "मैंने अपने बैकअप कोड सहेज लिए हैं"
+  ],
+  "// reauth": "",
+  "reauthTitle": [
+    "Confirm it's you",
+    "पुष्टि करें कि यह आप हैं"
+  ],
+  "reauthSub": [
+    "Enter your authenticator code to continue.",
+    "जारी रखने के लिए अपना ऑथेंटिकेटर कोड दर्ज करें।"
+  ],
+  "reauthWithPassword": [
+    "Enter your password and authenticator code to continue.",
+    "जारी रखने के लिए अपना पासवर्ड और ऑथेंटिकेटर कोड दर्ज करें।"
+  ],
+  "emailSmsCode": [
+    "Email/SMS code",
+    "ईमेल/SMS कोड"
+  ],
+  "sendCode": [
+    "Send code",
+    "कोड भेजें"
+  ],
+  "// biometrics": "",
+  "unlockTitle": [
+    "NS Exchange is locked",
+    "NS Exchange लॉक है"
+  ],
+  "unlockSub": [
+    "Unlock with your fingerprint, face or device PIN.",
+    "अपने फ़िंगरप्रिंट, चेहरे या डिवाइस पिन से अनलॉक करें।"
+  ],
+  "unlock": [
+    "Unlock",
+    "अनलॉक करें"
+  ],
+  "unlockReason": [
+    "Unlock NS Exchange",
+    "NS Exchange अनलॉक करें"
+  ],
+  "biometricToggle": [
+    "Biometric unlock",
+    "बायोमेट्रिक अनलॉक"
+  ],
+  "biometricToggleSub": [
+    "Ask for fingerprint or Face ID when you open the app.",
+    "ऐप खोलते समय फ़िंगरप्रिंट या फ़ेस आईडी मांगें।"
+  ],
+  "biometricUnavailable": [
+    "Biometric unlock isn't set up on this device.",
+    "इस डिवाइस पर बायोमेट्रिक अनलॉक सेट नहीं है।"
+  ],
+  "usePasswordInstead": [
+    "Log out and use password",
+    "लॉग आउट करें और पासवर्ड उपयोग करें"
+  ],
+  "// settings": "",
+  "language": [
+    "Language",
+    "भाषा"
+  ],
+  "theme": [
+    "Theme",
+    "थीम"
+  ],
+  "themeDark": [
+    "Dark",
+    "डार्क"
+  ],
+  "themeLight": [
+    "Light",
+    "लाइट"
+  ],
+  "themeSystem": [
+    "System",
+    "सिस्टम"
+  ],
+  "errPasswordEmpty": [
+    "Enter your password.",
+    "अपना पासवर्ड दर्ज करें।"
+  ],
+  "confirmPassword": [
+    "Confirm password",
+    "पासवर्ड की पुष्टि करें"
+  ],
+  "errPasswordMatch": [
+    "Passwords do not match.",
+    "पासवर्ड मेल नहीं खाते।"
+  ],
+  "navMore": [
+    "More",
+    "और"
+  ],
+  "pushPermissionTitle": [
+    "Get order and security alerts",
+    "ऑर्डर और सुरक्षा अलर्ट पाएं"
+  ],
+  "pushPermissionBody": [
+    "We'll tell you when orders fill, deposits arrive and someone logs in from a new device. Alerts never contain codes or balances.",
+    "ऑर्डर पूरा होने, जमा पहुंचने और किसी नए डिवाइस से लॉगिन होने पर हम आपको बताएंगे। अलर्ट में कभी कोड या बैलेंस नहीं होते।"
+  ],
+  "kycRequiredTitle": [
+    "Complete KYC to continue",
+    "जारी रखने के लिए KYC पूरा करें"
+  ],
+  "kycRequiredBody": [
+    "Verify your identity to trade, deposit and withdraw. It takes about 5 minutes.",
+    "ट्रेड, जमा और निकासी के लिए अपनी पहचान सत्यापित करें। इसमें लगभग 5 मिनट लगते हैं।"
+  ],
+  "kycPendingBody": [
+    "Your KYC is under review. Most applications are reviewed within 24 hours.",
+    "आपका KYC समीक्षा में है। अधिकांश आवेदनों की समीक्षा 24 घंटे में होती है।"
+  ],
+  "startKyc": [
+    "Start KYC",
+    "KYC शुरू करें"
+  ],
+  "viewKyc": [
+    "View KYC status",
+    "KYC स्थिति देखें"
+  ],
+  "loginRequiredTitle": [
+    "Log in to continue",
+    "जारी रखने के लिए लॉग इन करें"
+  ],
+  "loginRequiredBody": [
+    "Create a free account or log in to use this feature.",
+    "इस सुविधा का उपयोग करने के लिए मुफ़्त खाता बनाएं या लॉग इन करें।"
+  ],
+  "marketsInr": [
+    "INR",
+    "INR"
+  ],
+  "marketsUsdt": [
+    "USDT",
+    "USDT"
+  ],
+  "marketsFavourites": [
+    "Favourites",
+    "पसंदीदा"
+  ],
+  "searchCoins": [
+    "Search coins",
+    "कॉइन खोजें"
+  ],
+  "sortBy": [
+    "Sort by",
+    "इसके अनुसार क्रमबद्ध करें"
+  ],
+  "sortVolume": [
+    "Volume",
+    "वॉल्यूम"
+  ],
+  "sortChange": [
+    "24h change",
+    "24 घंटे का बदलाव"
+  ],
+  "sortPrice": [
+    "Price",
+    "कीमत"
+  ],
+  "sortName": [
+    "Name",
+    "नाम"
+  ],
+  "pair": [
+    "Pair",
+    "जोड़ी"
+  ],
+  "lastPrice": [
+    "Last price",
+    "अंतिम कीमत"
+  ],
+  "change24h": [
+    "24h change",
+    "24 घंटे का बदलाव"
+  ],
+  "high24h": [
+    "24h high",
+    "24 घंटे का उच्च"
+  ],
+  "low24h": [
+    "24h low",
+    "24 घंटे का निम्न"
+  ],
+  "volume24h": [
+    "24h volume",
+    "24 घंटे का वॉल्यूम"
+  ],
+  "addFavourite": [
+    "Add {pair} to favourites",
+    "{pair} को पसंदीदा में जोड़ें"
+  ],
+  "removeFavourite": [
+    "Remove {pair} from favourites",
+    "{pair} को पसंदीदा से हटाएं"
+  ],
+  "noFavourites": [
+    "No favourites yet. Tap the star on any pair to add it here.",
+    "अभी कोई पसंदीदा नहीं। किसी भी जोड़ी पर स्टार टैप करके उसे यहां जोड़ें।"
+  ],
+  "noResults": [
+    "No coins match \"{query}\".",
+    "\"{query}\" से कोई कॉइन मेल नहीं खाता।"
+  ],
+  "priceA11y": [
+    "{pair}, price {price}, {change} in 24 hours",
+    "{pair}, कीमत {price}, 24 घंटे में {change}"
+  ],
+  "homeGreeting": [
+    "Hello, {name}",
+    "नमस्ते, {name}"
+  ],
+  "homeGuest": [
+    "India's compliant crypto exchange",
+    "भारत का अनुपालन करने वाला क्रिप्टो एक्सचेंज"
+  ],
+  "portfolioValue": [
+    "Estimated portfolio value",
+    "अनुमानित पोर्टफ़ोलियो मूल्य"
+  ],
+  "hideBalances": [
+    "Hide balances",
+    "बैलेंस छिपाएं"
+  ],
+  "showBalances": [
+    "Show balances",
+    "बैलेंस दिखाएं"
+  ],
+  "deposit": [
+    "Deposit",
+    "जमा करें"
+  ],
+  "withdraw": [
+    "Withdraw",
+    "निकासी"
+  ],
+  "swap": [
+    "Swap",
+    "स्वैप"
+  ],
+  "sellToBank": [
+    "Sell to bank",
+    "बैंक में बेचें"
+  ],
+  "otc": [
+    "OTC desk",
+    "OTC डेस्क"
+  ],
+  "history": [
+    "History",
+    "इतिहास"
+  ],
+  "help": [
+    "Help",
+    "सहायता"
+  ],
+  "announcements": [
+    "Announcements",
+    "घोषणाएं"
+  ],
+  "news": [
+    "News",
+    "समाचार"
+  ],
+  "fees": [
+    "Fees",
+    "शुल्क"
+  ],
+  "faq": [
+    "FAQ",
+    "अक्सर पूछे जाने वाले प्रश्न"
+  ],
+  "contactUs": [
+    "Contact us",
+    "संपर्क करें"
+  ],
+  "topMovers": [
+    "Top movers",
+    "सबसे ज़्यादा बदलाव"
+  ],
+  "quickActions": [
+    "Quick actions",
+    "त्वरित कार्य"
+  ],
+  "seeMarkets": [
+    "See all markets",
+    "सभी मार्केट देखें"
+  ],
+  "chart": [
+    "Chart",
+    "चार्ट"
+  ],
+  "orderBook": [
+    "Order book",
+    "ऑर्डर बुक"
+  ],
+  "recentTrades": [
+    "Recent trades",
+    "हाल के ट्रेड"
+  ],
+  "openOrders": [
+    "Open orders",
+    "खुले ऑर्डर"
+  ],
+  "orderHistory": [
+    "Order history",
+    "ऑर्डर इतिहास"
+  ],
+  "limit": [
+    "Limit",
+    "लिमिट"
+  ],
+  "market": [
+    "Market",
+    "मार्केट"
+  ],
+  "stopLimit": [
+    "Stop-limit",
+    "स्टॉप-लिमिट"
+  ],
+  "stopPrice": [
+    "Stop price",
+    "स्टॉप कीमत"
+  ],
+  "limitPrice": [
+    "Limit price",
+    "लिमिट कीमत"
+  ],
+  "marketPriceHint": [
+    "Best available market price",
+    "सर्वोत्तम उपलब्ध बाज़ार कीमत"
+  ],
+  "quantity": [
+    "Amount ({asset})",
+    "राशि ({asset})"
+  ],
+  "spendTotal": [
+    "Total ({asset})",
+    "कुल ({asset})"
+  ],
+  "percentOfBalance": [
+    "{percent}% of available balance",
+    "उपलब्ध बैलेंस का {percent}%"
+  ],
+  "buyAsset": [
+    "Buy {asset}",
+    "{asset} खरीदें"
+  ],
+  "sellAsset": [
+    "Sell {asset}",
+    "{asset} बेचें"
+  ],
+  "estFee": [
+    "Est. fee ({rate})",
+    "अनुमानित शुल्क ({rate})"
+  ],
+  "youReceiveEst": [
+    "You receive (est.)",
+    "आपको मिलेगा (अनुमानित)"
+  ],
+  "confirmOrderTitle": [
+    "Confirm order",
+    "ऑर्डर की पुष्टि करें"
+  ],
+  "orderPlaced": [
+    "Order placed",
+    "ऑर्डर दिया गया"
+  ],
+  "orderFilled": [
+    "Order filled",
+    "ऑर्डर पूरा हुआ"
+  ],
+  "orderCancelled": [
+    "Order cancelled",
+    "ऑर्डर रद्द किया गया"
+  ],
+  "cancelOrder": [
+    "Cancel order",
+    "ऑर्डर रद्द करें"
+  ],
+  "cancelOrderA11y": [
+    "Cancel {side} order for {qty} at {price}",
+    "{price} पर {qty} का {side} ऑर्डर रद्द करें"
+  ],
+  "noOpenOrders": [
+    "No open orders",
+    "कोई खुला ऑर्डर नहीं"
+  ],
+  "noOrderHistory": [
+    "No past orders yet",
+    "अभी कोई पिछला ऑर्डर नहीं"
+  ],
+  "filled": [
+    "Filled",
+    "पूरा हुआ"
+  ],
+  "side": [
+    "Side",
+    "पक्ष"
+  ],
+  "type": [
+    "Type",
+    "प्रकार"
+  ],
+  "errAmount": [
+    "Enter a valid amount.",
+    "मान्य राशि दर्ज करें।"
+  ],
+  "errPrice": [
+    "Enter a valid price.",
+    "मान्य कीमत दर्ज करें।"
+  ],
+  "errInsufficient": [
+    "Not enough {asset} available.",
+    "पर्याप्त {asset} उपलब्ध नहीं है।"
+  ],
+  "errMinNotional": [
+    "Minimum order value is {min}.",
+    "न्यूनतम ऑर्डर मूल्य {min} है।"
+  ],
+  "errMinQty": [
+    "Minimum amount is {min}.",
+    "न्यूनतम राशि {min} है।"
+  ],
+  "selectPair": [
+    "Select pair",
+    "जोड़ी चुनें"
+  ],
+  "spread": [
+    "Spread",
+    "स्प्रेड"
+  ],
+  "depthA11y": [
+    "{side} {qty} at {price}",
+    "{price} पर {side} {qty}"
+  ],
+  "bids": [
+    "Bids",
+    "बोलियां"
+  ],
+  "asks": [
+    "Asks",
+    "पूछ"
+  ],
+  "time": [
+    "Time",
+    "समय"
+  ],
+  "statusOpen": [
+    "Open",
+    "खुला"
+  ],
+  "statusPartial": [
+    "Partly filled",
+    "आंशिक रूप से पूरा"
+  ],
+  "statusFilled": [
+    "Filled",
+    "पूरा हुआ"
+  ],
+  "statusCancelled": [
+    "Cancelled",
+    "रद्द"
+  ],
+  "statusRejected": [
+    "Rejected",
+    "अस्वीकृत"
+  ],
+  "statusTriggered": [
+    "Triggered",
+    "ट्रिगर हुआ"
+  ],
+  "chartUnavailable": [
+    "Chart unavailable",
+    "चार्ट उपलब्ध नहीं"
+  ],
+  "walletTitle": [
+    "Wallet",
+    "वॉलेट"
+  ],
+  "totalValue": [
+    "Total value",
+    "कुल मूल्य"
+  ],
+  "assets": [
+    "Assets",
+    "एसेट"
+  ],
+  "hideZero": [
+    "Hide zero balances",
+    "शून्य बैलेंस छिपाएं"
+  ],
+  "escrowExplain": [
+    "In escrow: locked for open P2P orders until they complete or are cancelled.",
+    "एस्क्रो में: खुले P2P ऑर्डर के लिए लॉक, जब तक वे पूरे या रद्द न हों।"
+  ],
+  "inOrdersExplain": [
+    "In orders: reserved for your open spot orders.",
+    "ऑर्डर में: आपके खुले स्पॉट ऑर्डर के लिए आरक्षित।"
+  ],
+  "noBalances": [
+    "No balances yet. Deposit INR to get started.",
+    "अभी कोई बैलेंस नहीं। शुरू करने के लिए INR जमा करें।"
+  ],
+  "inrDepositTitle": [
+    "Deposit INR",
+    "INR जमा करें"
+  ],
+  "inrDepositIntro": [
+    "Transfer by IMPS, NEFT or RTGS to the account below. Use only your verified bank account:",
+    "नीचे दिए गए खाते में IMPS, NEFT या RTGS से ट्रांसफ़र करें। केवल अपने सत्यापित बैंक खाते का उपयोग करें:"
+  ],
+  "thirdPartyWarning": [
+    "Payments from any other person's account, including family members, will be refunded within 7 working days, minus bank charges. Never mention crypto in the payment remarks.",
+    "किसी अन्य व्यक्ति के खाते से भुगतान, परिवार के सदस्यों सहित, बैंक शुल्क घटाकर 7 कार्य दिवसों में वापस कर दिया जाएगा। भुगतान टिप्पणी में कभी भी क्रिप्टो का उल्लेख न करें।"
+  ],
+  "beneficiary": [
+    "Beneficiary",
+    "लाभार्थी"
+  ],
+  "accountNumber": [
+    "Account number",
+    "खाता संख्या"
+  ],
+  "ifsc": [
+    "IFSC",
+    "IFSC"
+  ],
+  "bank": [
+    "Bank",
+    "बैंक"
+  ],
+  "modes": [
+    "Modes",
+    "माध्यम"
+  ],
+  "minDeposit": [
+    "Minimum deposit",
+    "न्यूनतम जमा"
+  ],
+  "yourBank": [
+    "Your verified bank",
+    "आपका सत्यापित बैंक"
+  ],
+  "reportDeposit": [
+    "Already paid? Report your transfer",
+    "भुगतान कर दिया? अपना ट्रांसफ़र बताएं"
+  ],
+  "reportDepositSub": [
+    "Enter the UTR / reference number from your bank so we can match it faster.",
+    "अपने बैंक से UTR / संदर्भ संख्या दर्ज करें ताकि हम इसे जल्दी मिला सकें।"
+  ],
+  "utr": [
+    "UTR / reference number",
+    "UTR / संदर्भ संख्या"
+  ],
+  "errUtr": [
+    "Enter the 12–22 character UTR from your bank.",
+    "अपने बैंक से 12–22 अक्षर का UTR दर्ज करें।"
+  ],
+  "depositReported": [
+    "Thanks. We'll credit your wallet once the transfer is matched.",
+    "धन्यवाद। ट्रांसफ़र मिलने पर हम आपके वॉलेट में जमा कर देंगे।"
+  ],
+  "submit": [
+    "Submit",
+    "सबमिट करें"
+  ],
+  "inrWithdrawTitle": [
+    "Withdraw INR",
+    "INR निकालें"
+  ],
+  "withdrawTo": [
+    "Withdraw to",
+    "इसमें निकालें"
+  ],
+  "withdrawFee": [
+    "Withdrawal fee",
+    "निकासी शुल्क"
+  ],
+  "minAmount": [
+    "Minimum",
+    "न्यूनतम"
+  ],
+  "dailyLimit": [
+    "Daily limit",
+    "दैनिक सीमा"
+  ],
+  "processingTime": [
+    "Processing time",
+    "प्रोसेसिंग समय"
+  ],
+  "youWillReceive": [
+    "You will receive",
+    "आपको मिलेगा"
+  ],
+  "withdrawalSubmitted": [
+    "Withdrawal submitted. We'll notify you when it's sent.",
+    "निकासी सबमिट हो गई। भेजे जाने पर हम आपको सूचित करेंगे।"
+  ],
+  "otpSendTo": [
+    "Send a code to your email",
+    "अपने ईमेल पर कोड भेजें"
+  ],
+  "codeSent": [
+    "Code sent",
+    "कोड भेजा गया"
+  ],
+  "cryptoDepositTitle": [
+    "Deposit {asset}",
+    "{asset} जमा करें"
+  ],
+  "network": [
+    "Network",
+    "नेटवर्क"
+  ],
+  "address": [
+    "Address",
+    "पता"
+  ],
+  "memo": [
+    "Memo / tag",
+    "मेमो / टैग"
+  ],
+  "memoWarning": [
+    "This network needs the {label} as well as the address. Deposits without it may be lost.",
+    "इस नेटवर्क को पते के साथ {label} भी चाहिए। इसके बिना जमा खो सकता है।"
+  ],
+  "networkWarning": [
+    "Send only {asset} on the {network} network to this address. Other coins or networks will be lost.",
+    "इस पते पर केवल {network} नेटवर्क पर {asset} भेजें। अन्य कॉइन या नेटवर्क खो जाएंगे।"
+  ],
+  "confirmationsNeeded": [
+    "Credited after {count} network confirmations.",
+    "{count} नेटवर्क पुष्टियों के बाद जमा होगा।"
+  ],
+  "shareAddress": [
+    "Share address",
+    "पता शेयर करें"
+  ],
+  "cryptoWithdrawTitle": [
+    "Withdraw {asset}",
+    "{asset} निकालें"
+  ],
+  "pasteAddress": [
+    "Paste",
+    "पेस्ट करें"
+  ],
+  "fromWhitelist": [
+    "Saved addresses",
+    "सहेजे गए पते"
+  ],
+  "errAddress": [
+    "This is not a valid {network} address.",
+    "यह मान्य {network} पता नहीं है।"
+  ],
+  "networkFee": [
+    "Network fee",
+    "नेटवर्क शुल्क"
+  ],
+  "travelRuleTitle": [
+    "Where is this going?",
+    "यह कहां जा रहा है?"
+  ],
+  "travelRuleSub": [
+    "Indian law (the FATF Travel Rule) requires us to record who receives crypto you send.",
+    "भारतीय कानून (FATF ट्रैवल रूल) के लिए हमें यह दर्ज करना होता है कि आपके भेजे क्रिप्टो को कौन प्राप्त करता है।"
+  ],
+  "toExchange": [
+    "Another exchange",
+    "दूसरा एक्सचेंज"
+  ],
+  "toSelfHosted": [
+    "My own wallet",
+    "मेरा अपना वॉलेट"
+  ],
+  "exchangeName": [
+    "Exchange",
+    "एक्सचेंज"
+  ],
+  "beneficiaryName": [
+    "Account holder's name at that exchange",
+    "उस एक्सचेंज पर खाताधारक का नाम"
+  ],
+  "errRequired": [
+    "This is required.",
+    "यह आवश्यक है।"
+  ],
+  "selfHostedDeclaration": [
+    "I declare that I own and control this wallet, and I am not sending to someone else.",
+    "मैं घोषणा करता/करती हूं कि यह वॉलेट मेरा है और मेरे नियंत्रण में है, और मैं किसी और को नहीं भेज रहा/रही हूं।"
+  ],
+  "ownershipProof": [
+    "Proof of ownership",
+    "स्वामित्व का प्रमाण"
+  ],
+  "proofSignature": [
+    "Signed message",
+    "हस्ताक्षरित संदेश"
+  ],
+  "proofScreenshot": [
+    "Screenshot",
+    "स्क्रीनशॉट"
+  ],
+  "signThisMessage": [
+    "Sign this message in your wallet app and paste the signature:",
+    "इस संदेश को अपने वॉलेट ऐप में साइन करें और हस्ताक्षर पेस्ट करें:"
+  ],
+  "signature": [
+    "Signature",
+    "हस्ताक्षर"
+  ],
+  "uploadScreenshot": [
+    "Upload a screenshot of your wallet showing this address",
+    "इस पते को दिखाने वाले अपने वॉलेट का स्क्रीनशॉट अपलोड करें"
+  ],
+  "chooseImage": [
+    "Choose image",
+    "छवि चुनें"
+  ],
+  "uploaded": [
+    "Uploaded",
+    "अपलोड हो गया"
+  ],
+  "saveToWhitelist": [
+    "Save this address",
+    "यह पता सहेजें"
+  ],
+  "whitelistLabel": [
+    "Label (e.g. My Ledger)",
+    "लेबल (जैसे मेरा लेजर)"
+  ],
+  "reviewWithdrawal": [
+    "Review withdrawal",
+    "निकासी की समीक्षा करें"
+  ],
+  "withdrawIrreversible": [
+    "Crypto withdrawals can't be reversed. Check the address and network carefully.",
+    "क्रिप्टो निकासी वापस नहीं की जा सकती। पता और नेटवर्क ध्यान से जांचें।"
+  ],
+  "whitelistTitle": [
+    "Saved addresses",
+    "सहेजे गए पते"
+  ],
+  "removeAddress": [
+    "Remove address",
+    "पता हटाएं"
+  ],
+  "noWhitelist": [
+    "No saved addresses",
+    "कोई सहेजा गया पता नहीं"
+  ],
+  "withdrawDisabled": [
+    "Withdrawals on this network are paused.",
+    "इस नेटवर्क पर निकासी रुकी हुई है।"
+  ],
+  "depositDisabled": [
+    "Deposits on this network are paused.",
+    "इस नेटवर्क पर जमा रुका हुआ है।"
+  ],
+  "step": [
+    "Step {current} of {total}",
+    "चरण {current} / {total}"
+  ],
+  "swapTitle": [
+    "Swap",
+    "स्वैप"
+  ],
+  "swapSub": [
+    "Convert between INR, USDT, BTC and ETH at a fixed quote.",
+    "INR, USDT, BTC और ETH के बीच तय कोट पर बदलें।"
+  ],
+  "from": [
+    "From",
+    "से"
+  ],
+  "to": [
+    "To",
+    "में"
+  ],
+  "youPay": [
+    "You pay",
+    "आप देंगे"
+  ],
+  "youGet": [
+    "You get",
+    "आपको मिलेगा"
+  ],
+  "switchAssets": [
+    "Switch assets",
+    "एसेट बदलें"
+  ],
+  "getQuote": [
+    "Get quote",
+    "कोट पाएं"
+  ],
+  "rate": [
+    "Rate",
+    "दर"
+  ],
+  "spreadIncluded": [
+    "Spread (included in rate)",
+    "स्प्रेड (दर में शामिल)"
+  ],
+  "gst": [
+    "GST",
+    "GST"
+  ],
+  "tds": [
+    "TDS (1%)",
+    "TDS (1%)"
+  ],
+  "quoteExpiresIn": [
+    "Quote expires in {seconds}s",
+    "कोट {seconds} सेकंड में समाप्त होगा"
+  ],
+  "quoteExpired": [
+    "Quote expired. Refreshing…",
+    "कोट समाप्त। रीफ़्रेश हो रहा है…"
+  ],
+  "refreshQuote": [
+    "Refresh quote",
+    "कोट रीफ़्रेश करें"
+  ],
+  "confirmSwap": [
+    "Confirm swap",
+    "स्वैप की पुष्टि करें"
+  ],
+  "swapDone": [
+    "Swap complete",
+    "स्वैप पूरा हुआ"
+  ],
+  "minSwap": [
+    "Minimum swap is ₹100.",
+    "न्यूनतम स्वैप ₹100 है।"
+  ],
+  "sellTitle": [
+    "Sell to bank",
+    "बैंक में बेचें"
+  ],
+  "sellSub": [
+    "Sell crypto and get INR straight to your verified bank account by IMPS.",
+    "क्रिप्टो बेचें और सीधे अपने सत्यापित बैंक खाते में IMPS से INR पाएं।"
+  ],
+  "coin": [
+    "Coin",
+    "कॉइन"
+  ],
+  "payoutTo": [
+    "Payout to",
+    "भुगतान इसमें"
+  ],
+  "grossValue": [
+    "Sale value",
+    "बिक्री मूल्य"
+  ],
+  "platformFee": [
+    "Platform fee (0.5%)",
+    "प्लैटफ़ॉर्म शुल्क (0.5%)"
+  ],
+  "netPayout": [
+    "You receive in bank",
+    "बैंक में आपको मिलेगा"
+  ],
+  "sellNow": [
+    "Sell now",
+    "अभी बेचें"
+  ],
+  "minSell": [
+    "Minimum sale is ₹500.",
+    "न्यूनतम बिक्री ₹500 है।"
+  ],
+  "noVerifiedBank": [
+    "Add and verify a bank account in KYC first.",
+    "पहले KYC में बैंक खाता जोड़ें और सत्यापित करें।"
+  ],
+  "sellReceiptTitle": [
+    "Sale receipt",
+    "बिक्री रसीद"
+  ],
+  "sellPaid": [
+    "INR sent to your bank",
+    "INR आपके बैंक में भेजा गया"
+  ],
+  "utrShort": [
+    "UTR",
+    "UTR"
+  ],
+  "orderId": [
+    "Order ID",
+    "ऑर्डर ID"
+  ],
+  "downloadReceipt": [
+    "Share receipt",
+    "रसीद शेयर करें"
+  ],
+  "p2pTitle": [
+    "P2P",
+    "P2P"
+  ],
+  "p2pSub": [
+    "Buy and sell USDT directly with verified merchants. NS Exchange holds the USDT in escrow until payment is confirmed.",
+    "सत्यापित व्यापारियों के साथ सीधे USDT खरीदें और बेचें। भुगतान की पुष्टि होने तक NS Exchange USDT को एस्क्रो में रखता है।"
+  ],
+  "buyUsdt": [
+    "Buy USDT",
+    "USDT खरीदें"
+  ],
+  "sellUsdt": [
+    "Sell USDT",
+    "USDT बेचें"
+  ],
+  "myOrders": [
+    "My orders",
+    "मेरे ऑर्डर"
+  ],
+  "allMethods": [
+    "All methods",
+    "सभी माध्यम"
+  ],
+  "amountInr": [
+    "Amount (INR)",
+    "राशि (INR)"
+  ],
+  "limitsToday": [
+    "Today: {used} of {limit} used · up to {perOrder} per order",
+    "आज: {limit} में से {used} उपयोग · प्रति ऑर्डर {perOrder} तक"
+  ],
+  "merchantVerified": [
+    "Verified merchant",
+    "सत्यापित व्यापारी"
+  ],
+  "online": [
+    "Online",
+    "ऑनलाइन"
+  ],
+  "offline": [
+    "Offline",
+    "ऑफ़लाइन"
+  ],
+  "tradesCompletion": [
+    "{trades} trades · {rate}% completion",
+    "{trades} ट्रेड · {rate}% पूर्णता"
+  ],
+  "avgRelease": [
+    "Avg. release {minutes} min",
+    "औसत रिलीज़ {minutes} मिनट"
+  ],
+  "limits": [
+    "Limits",
+    "सीमाएं"
+  ],
+  "availableQty": [
+    "Available",
+    "उपलब्ध"
+  ],
+  "paymentWindow": [
+    "Pay within {minutes} min",
+    "{minutes} मिनट में भुगतान करें"
+  ],
+  "noOffers": [
+    "No offers match. Try another amount or payment method.",
+    "कोई ऑफ़र मेल नहीं खाता। कोई अन्य राशि या भुगतान माध्यम आज़माएं।"
+  ],
+  "offerTitle": [
+    "{side} USDT from {merchant}",
+    "{merchant} से USDT {side}"
+  ],
+  "merchantTerms": [
+    "Merchant terms",
+    "व्यापारी की शर्तें"
+  ],
+  "payFrom": [
+    "Pay from your own account",
+    "अपने खाते से भुगतान करें"
+  ],
+  "receiveTo": [
+    "Receive INR in your own account",
+    "अपने खाते में INR प्राप्त करें"
+  ],
+  "noPaymentMethods": [
+    "Add a verified UPI ID or bank account first.",
+    "पहले एक सत्यापित UPI ID या बैंक खाता जोड़ें।"
+  ],
+  "addUpi": [
+    "Add UPI ID",
+    "UPI ID जोड़ें"
+  ],
+  "p2pFee": [
+    "Fee ({pct}%)",
+    "शुल्क ({pct}%)"
+  ],
+  "youReceiveUsdt": [
+    "You receive",
+    "आपको मिलेगा"
+  ],
+  "youSendUsdt": [
+    "You sell",
+    "आप बेचेंगे"
+  ],
+  "createOrder": [
+    "Open order",
+    "ऑर्डर खोलें"
+  ],
+  "ownAccountRule": [
+    "Pay only from an account in your own KYC name. Payments from anyone else are refunded and may lead to suspension.",
+    "केवल अपने KYC नाम वाले खाते से भुगतान करें। किसी और से भुगतान वापस कर दिया जाता है और खाता निलंबित हो सकता है।"
+  ],
+  "noCryptoRemarks": [
+    "Never write 'crypto', 'USDT' or 'NS Exchange' in the payment remarks.",
+    "भुगतान टिप्पणी में कभी 'crypto', 'USDT' या 'NS Exchange' न लिखें।"
+  ],
+  "orderTitle": [
+    "P2P order",
+    "P2P ऑर्डर"
+  ],
+  "p2pPending": [
+    "Waiting for payment",
+    "भुगतान की प्रतीक्षा"
+  ],
+  "p2pPaid": [
+    "Paid · awaiting release",
+    "भुगतान हो गया · रिलीज़ की प्रतीक्षा"
+  ],
+  "p2pReleased": [
+    "Completed",
+    "पूरा हुआ"
+  ],
+  "p2pDisputed": [
+    "In dispute",
+    "विवाद में"
+  ],
+  "p2pCancelled": [
+    "Cancelled",
+    "रद्द"
+  ],
+  "p2pExpired": [
+    "Expired",
+    "समाप्त"
+  ],
+  "payWithin": [
+    "Pay within {time}",
+    "{time} में भुगतान करें"
+  ],
+  "buyerPaysWithin": [
+    "Buyer pays within {time}",
+    "खरीदार {time} में भुगतान करेगा"
+  ],
+  "payTo": [
+    "Pay to",
+    "इसे भुगतान करें"
+  ],
+  "name": [
+    "Name",
+    "नाम"
+  ],
+  "upiId": [
+    "UPI ID",
+    "UPI ID"
+  ],
+  "method": [
+    "Method",
+    "माध्यम"
+  ],
+  "iHavePaid": [
+    "I have paid",
+    "मैंने भुगतान कर दिया है"
+  ],
+  "confirmPaidTitle": [
+    "Confirm you've paid",
+    "पुष्टि करें कि आपने भुगतान कर दिया है"
+  ],
+  "confirmPaidBody": [
+    "Only confirm after the money has left your account. Marking as paid without paying can lead to account suspension.",
+    "केवल तभी पुष्टि करें जब पैसा आपके खाते से निकल चुका हो। बिना भुगतान के 'भुगतान हुआ' चिह्नित करने से खाता निलंबित हो सकता है।"
+  ],
+  "cancelP2pTitle": [
+    "Cancel this order?",
+    "यह ऑर्डर रद्द करें?"
+  ],
+  "cancelP2pBody": [
+    "Don't cancel if you've already paid. Frequent cancellations limit your P2P access.",
+    "अगर आपने पहले ही भुगतान कर दिया है तो रद्द न करें। बार-बार रद्द करने से आपकी P2P पहुंच सीमित होती है।"
+  ],
+  "releaseUsdt": [
+    "Release USDT",
+    "USDT रिलीज़ करें"
+  ],
+  "releaseTitle": [
+    "Release {qty} USDT?",
+    "{qty} USDT रिलीज़ करें?"
+  ],
+  "releaseBody": [
+    "Open your bank or UPI app and check that {amount} has arrived from {name}. Never release on a screenshot alone. Release can't be undone.",
+    "अपना बैंक या UPI ऐप खोलें और जांचें कि {name} से {amount} आ गया है। केवल स्क्रीनशॉट देखकर कभी रिलीज़ न करें। रिलीज़ वापस नहीं हो सकता।"
+  ],
+  "releaseCheck": [
+    "I've checked my account and the money has arrived",
+    "मैंने अपना खाता जांच लिया है और पैसा आ गया है"
+  ],
+  "openDispute": [
+    "Open dispute",
+    "विवाद खोलें"
+  ],
+  "disputeReason": [
+    "Reason",
+    "कारण"
+  ],
+  "reasonNotReceived": [
+    "I haven't received the payment",
+    "मुझे भुगतान नहीं मिला"
+  ],
+  "reasonNotReleased": [
+    "I paid but USDT wasn't released",
+    "मैंने भुगतान किया लेकिन USDT रिलीज़ नहीं हुआ"
+  ],
+  "reasonWrongAmount": [
+    "Wrong amount",
+    "गलत राशि"
+  ],
+  "reasonThirdParty": [
+    "Payment from someone else",
+    "किसी और से भुगतान"
+  ],
+  "reasonOther": [
+    "Other",
+    "अन्य"
+  ],
+  "describeProblem": [
+    "Describe what happened",
+    "बताएं क्या हुआ"
+  ],
+  "errDescription": [
+    "Describe what happened (at least 10 characters).",
+    "बताएं क्या हुआ (कम से कम 10 अक्षर)।"
+  ],
+  "disputeOpen": [
+    "Dispute open. Our team replies within 24 hours.",
+    "विवाद खुला है। हमारी टीम 24 घंटे में जवाब देती है।"
+  ],
+  "disputeStatusLabel": [
+    "Dispute: {status}",
+    "विवाद: {status}"
+  ],
+  "addEvidence": [
+    "Add evidence",
+    "सबूत जोड़ें"
+  ],
+  "evidenceCount": [
+    "{count} files attached",
+    "{count} फ़ाइलें संलग्न"
+  ],
+  "uploadProof": [
+    "Upload payment proof",
+    "भुगतान का प्रमाण अपलोड करें"
+  ],
+  "chat": [
+    "Chat",
+    "चैट"
+  ],
+  "typeMessage": [
+    "Type a message",
+    "संदेश लिखें"
+  ],
+  "send": [
+    "Send",
+    "भेजें"
+  ],
+  "chatSafety": [
+    "Never share OTPs, passwords or pay to details sent in chat. Payment details are only those shown above.",
+    "कभी भी OTP, पासवर्ड साझा न करें या चैट में भेजे गए विवरण पर भुगतान न करें। भुगतान विवरण केवल ऊपर दिखाए गए हैं।"
+  ],
+  "fromSystem": [
+    "NS Exchange",
+    "NS Exchange"
+  ],
+  "fromSupport": [
+    "Support",
+    "सहायता"
+  ],
+  "fromCounterparty": [
+    "Counterparty",
+    "दूसरा पक्ष"
+  ],
+  "noP2pOrders": [
+    "No P2P orders yet",
+    "अभी कोई P2P ऑर्डर नहीं"
+  ],
+  "statusUnderReview": [
+    "under review",
+    "समीक्षा में"
+  ],
+  "statusResolved": [
+    "resolved",
+    "सुलझ गया"
+  ],
+  "otcTitle": [
+    "OTC desk",
+    "OTC डेस्क"
+  ],
+  "otcSub": [
+    "Large trades of ₹25,00,000 or more, priced by our desk and settled from your verified bank account.",
+    "₹25,00,000 या अधिक के बड़े ट्रेड, हमारे डेस्क द्वारा मूल्य तय और आपके सत्यापित बैंक खाते से निपटान।"
+  ],
+  "otcApply": [
+    "Apply for OTC access",
+    "OTC पहुंच के लिए आवेदन करें"
+  ],
+  "otcPending": [
+    "Your OTC application is under review. We'll email you within 2 working days.",
+    "आपका OTC आवेदन समीक्षा में है। हम 2 कार्य दिवसों में ईमेल करेंगे।"
+  ],
+  "expectedVolume": [
+    "Expected monthly volume (INR)",
+    "अपेक्षित मासिक वॉल्यूम (INR)"
+  ],
+  "sourceOfFunds": [
+    "Source of funds",
+    "धन का स्रोत"
+  ],
+  "entityType": [
+    "Applying as",
+    "इस रूप में आवेदन"
+  ],
+  "notes": [
+    "Notes",
+    "टिप्पणियां"
+  ],
+  "otcRequestQuote": [
+    "Request a quote",
+    "कोट का अनुरोध करें"
+  ],
+  "otcAmountCurrency": [
+    "Amount in",
+    "राशि"
+  ],
+  "settlement": [
+    "Settlement",
+    "निपटान"
+  ],
+  "contactName": [
+    "Contact name",
+    "संपर्क नाम"
+  ],
+  "contactPhone": [
+    "Contact mobile",
+    "संपर्क मोबाइल"
+  ],
+  "otcSubmitted": [
+    "Request sent. A desk trader will call you shortly.",
+    "अनुरोध भेजा गया। डेस्क ट्रेडर जल्द आपको कॉल करेगा।"
+  ],
+  "otcMin": [
+    "The OTC minimum is ₹25,00,000.",
+    "OTC न्यूनतम ₹25,00,000 है।"
+  ],
+  "yourRequests": [
+    "Your requests",
+    "आपके अनुरोध"
+  ],
+  "srcBusiness": [
+    "Business income",
+    "व्यवसाय आय"
+  ],
+  "srcSalary": [
+    "Salary / savings",
+    "वेतन / बचत"
+  ],
+  "srcInvestments": [
+    "Investments",
+    "निवेश"
+  ],
+  "srcProperty": [
+    "Property sale",
+    "संपत्ति बिक्री"
+  ],
+  "entIndividual": [
+    "Individual",
+    "व्यक्ति"
+  ],
+  "entCompany": [
+    "Company",
+    "कंपनी"
+  ],
+  "entFamilyOffice": [
+    "Family office",
+    "फ़ैमिली ऑफ़िस"
+  ],
+  "settleBank": [
+    "INR to my bank",
+    "मेरे बैंक में INR"
+  ],
+  "settleUsdt": [
+    "USDT",
+    "USDT"
+  ],
+  "settleWallet": [
+    "My NS Exchange wallet",
+    "मेरा NS Exchange वॉलेट"
+  ],
+  "otcStatusSubmitted": [
+    "Submitted",
+    "सबमिट किया"
+  ],
+  "otcStatusInReview": [
+    "In review",
+    "समीक्षा में"
+  ],
+  "otcStatusQuoted": [
+    "Quoted",
+    "कोट दिया"
+  ],
+  "otcStatusSettled": [
+    "Settled",
+    "निपटाया"
+  ],
+  "otcStatusDeclined": [
+    "Declined",
+    "अस्वीकृत"
+  ],
+  "historyTitle": [
+    "History & reports",
+    "इतिहास और रिपोर्ट"
+  ],
+  "tabTrades": [
+    "Trades",
+    "ट्रेड"
+  ],
+  "tabDeposits": [
+    "Deposits",
+    "जमा"
+  ],
+  "tabWithdrawals": [
+    "Withdrawals",
+    "निकासी"
+  ],
+  "tabSwaps": [
+    "Swaps",
+    "स्वैप"
+  ],
+  "tabSells": [
+    "Sell to bank",
+    "बैंक में बेचें"
+  ],
+  "tabP2p": [
+    "P2P",
+    "P2P"
+  ],
+  "tabTds": [
+    "TDS",
+    "TDS"
+  ],
+  "dateRange": [
+    "Date range",
+    "तारीख सीमा"
+  ],
+  "clearRange": [
+    "Clear dates",
+    "तारीखें हटाएं"
+  ],
+  "export": [
+    "Export",
+    "निर्यात"
+  ],
+  "exportCsv": [
+    "Download CSV",
+    "CSV डाउनलोड करें"
+  ],
+  "exportPdf": [
+    "Download PDF",
+    "PDF डाउनलोड करें"
+  ],
+  "taxStatement": [
+    "Annual tax statement",
+    "वार्षिक कर विवरण"
+  ],
+  "taxStatementSub": [
+    "Trades, gains and TDS for a financial year (April–March), for your ITR.",
+    "आपके ITR के लिए एक वित्तीय वर्ष (अप्रैल–मार्च) के ट्रेड, लाभ और TDS।"
+  ],
+  "financialYear": [
+    "Financial year",
+    "वित्तीय वर्ष"
+  ],
+  "noHistory": [
+    "No records for this period",
+    "इस अवधि के लिए कोई रिकॉर्ड नहीं"
+  ],
+  "saleValue": [
+    "Sale value",
+    "बिक्री मूल्य"
+  ],
+  "tdsTotal": [
+    "Total TDS deducted: {amount}",
+    "कुल TDS काटा गया: {amount}"
+  ],
+  "statusPending": [
+    "Pending",
+    "लंबित"
+  ],
+  "statusProcessing": [
+    "Processing",
+    "प्रोसेस हो रहा"
+  ],
+  "statusCompleted": [
+    "Completed",
+    "पूरा हुआ"
+  ],
+  "statusFailed": [
+    "Failed",
+    "विफल"
+  ],
+  "statusRefunded": [
+    "Refunded",
+    "वापस किया"
+  ],
+  "notificationsTitle": [
+    "Notifications",
+    "सूचनाएं"
+  ],
+  "markAllRead": [
+    "Mark all as read",
+    "सभी को पढ़ा हुआ चिह्नित करें"
+  ],
+  "noNotifications": [
+    "You're all caught up",
+    "आपने सब देख लिया है"
+  ],
+  "unread": [
+    "Unread",
+    "अपठित"
+  ],
+  "helpTitle": [
+    "Help centre",
+    "सहायता केंद्र"
+  ],
+  "searchHelp": [
+    "Search help articles",
+    "सहायता लेख खोजें"
+  ],
+  "noArticles": [
+    "No articles match your search.",
+    "आपकी खोज से कोई लेख मेल नहीं खाता।"
+  ],
+  "stillNeedHelp": [
+    "Still need help?",
+    "अभी भी सहायता चाहिए?"
+  ],
+  "raiseTicket": [
+    "Raise a ticket",
+    "टिकट बनाएं"
+  ],
+  "category": [
+    "Category",
+    "श्रेणी"
+  ],
+  "subject": [
+    "Subject",
+    "विषय"
+  ],
+  "message": [
+    "Message",
+    "संदेश"
+  ],
+  "catAccount": [
+    "Account & login",
+    "खाता और लॉगिन"
+  ],
+  "catKyc": [
+    "KYC",
+    "KYC"
+  ],
+  "catDeposit": [
+    "Deposits & withdrawals",
+    "जमा और निकासी"
+  ],
+  "catTrading": [
+    "Trading",
+    "ट्रेडिंग"
+  ],
+  "catP2p": [
+    "P2P",
+    "P2P"
+  ],
+  "catOther": [
+    "Other",
+    "अन्य"
+  ],
+  "ticketCreated": [
+    "Ticket {id} created. We'll reply by email within 24 hours.",
+    "टिकट {id} बनाया गया। हम 24 घंटे में ईमेल से जवाब देंगे।"
+  ],
+  "errMessage": [
+    "Tell us a bit more (at least 10 characters).",
+    "थोड़ा और बताएं (कम से कम 10 अक्षर)।"
+  ],
+  "contactTitle": [
+    "Contact",
+    "संपर्क"
+  ],
+  "supportEmail": [
+    "Support",
+    "सहायता"
+  ],
+  "grievanceOfficer": [
+    "Grievance Officer",
+    "शिकायत अधिकारी"
+  ],
+  "grievanceDetails": [
+    "Details will be published here before launch.",
+    "विवरण लॉन्च से पहले यहां प्रकाशित किए जाएंगे।"
+  ],
+  "institutional": [
+    "Institutions & market makers",
+    "संस्थान और मार्केट मेकर"
+  ],
+  "company": [
+    "Company",
+    "कंपनी"
+  ],
+  "monthlyVolume": [
+    "Monthly volume",
+    "मासिक वॉल्यूम"
+  ],
+  "enquirySent": [
+    "Thanks. Our institutional team will be in touch.",
+    "धन्यवाद। हमारी संस्थागत टीम संपर्क करेगी।"
+  ],
+  "instMarketMaker": [
+    "Market maker",
+    "मार्केट मेकर"
+  ],
+  "instInstitution": [
+    "Institution",
+    "संस्थान"
+  ],
+  "instBroker": [
+    "Broker",
+    "ब्रोकर"
+  ],
+  "feesTitle": [
+    "Fees",
+    "शुल्क"
+  ],
+  "tier": [
+    "Tier",
+    "टियर"
+  ],
+  "maker": [
+    "Maker",
+    "मेकर"
+  ],
+  "taker": [
+    "Taker",
+    "टेकर"
+  ],
+  "volume30d": [
+    "30-day volume",
+    "30-दिन का वॉल्यूम"
+  ],
+  "yourTier": [
+    "Your tier",
+    "आपका टियर"
+  ],
+  "feesNotes": [
+    "18% GST applies to all fees. 1% TDS (Section 194S) is deducted on every sale of crypto. INR deposits are free; INR withdrawals cost ₹10. Crypto withdrawal fees are shown per network when you withdraw.",
+    "सभी शुल्कों पर 18% GST लागू है। क्रिप्टो की हर बिक्री पर 1% TDS (धारा 194S) काटा जाता है। INR जमा मुफ़्त है; INR निकासी ₹10 है। क्रिप्टो निकासी शुल्क निकालते समय प्रत्येक नेटवर्क के लिए दिखाया जाता है।"
+  ],
+  "faqTitle": [
+    "Frequently asked questions",
+    "अक्सर पूछे जाने वाले प्रश्न"
+  ],
+  "announcementsTitle": [
+    "Announcements",
+    "घोषणाएं"
+  ],
+  "pinned": [
+    "Pinned",
+    "पिन किया"
+  ],
+  "newsTitle": [
+    "News",
+    "समाचार"
+  ],
+  "catListing": [
+    "Listing",
+    "लिस्टिंग"
+  ],
+  "catProduct": [
+    "Product",
+    "उत्पाद"
+  ],
+  "catMaintenance": [
+    "Maintenance",
+    "रखरखाव"
+  ],
+  "catCompliance": [
+    "Compliance",
+    "अनुपालन"
+  ],
+  "newsDisclaimer": [
+    "News is for information only and is not investment advice.",
+    "समाचार केवल जानकारी के लिए है और निवेश सलाह नहीं है।"
+  ],
+  "lastUpdated": [
+    "Last updated {date}",
+    "अंतिम अपडेट {date}"
+  ],
+  "legalEnglishOnly": [
+    "This document is available in English. A Hindi version will be published after legal review.",
+    "यह दस्तावेज़ अंग्रेज़ी में उपलब्ध है। हिन्दी संस्करण कानूनी समीक्षा के बाद प्रकाशित किया जाएगा।"
+  ],
+  "legalPages": [
+    "Legal",
+    "कानूनी"
+  ],
+  "accountTitle": [
+    "Account",
+    "खाता"
+  ],
+  "profile": [
+    "Profile",
+    "प्रोफ़ाइल"
+  ],
+  "memberSince": [
+    "Member since {date}",
+    "{date} से सदस्य"
+  ],
+  "kycStatus": [
+    "KYC status",
+    "KYC स्थिति"
+  ],
+  "kycNotStarted": [
+    "Not started",
+    "शुरू नहीं हुआ"
+  ],
+  "kycInProgress": [
+    "In progress",
+    "प्रगति में"
+  ],
+  "kycPending": [
+    "Under review",
+    "समीक्षा में"
+  ],
+  "kycApproved": [
+    "Verified",
+    "सत्यापित"
+  ],
+  "kycRejected": [
+    "Rejected",
+    "अस्वीकृत"
+  ],
+  "kycReKycDue": [
+    "Re-KYC due",
+    "पुनः KYC बाकी"
+  ],
+  "security": [
+    "Security",
+    "सुरक्षा"
+  ],
+  "paymentMethods": [
+    "Bank & UPI",
+    "बैंक और UPI"
+  ],
+  "notificationSettings": [
+    "Notification settings",
+    "सूचना सेटिंग्स"
+  ],
+  "sessions": [
+    "Devices & sessions",
+    "डिवाइस और सत्र"
+  ],
+  "closeAccount": [
+    "Close account",
+    "खाता बंद करें"
+  ],
+  "appSettings": [
+    "Language & theme",
+    "भाषा और थीम"
+  ],
+  "about": [
+    "About",
+    "परिचय"
+  ],
+  "version": [
+    "Version {v}",
+    "संस्करण {v}"
+  ],
+  "twoFaOn": [
+    "Authenticator app 2FA is on",
+    "ऑथेंटिकेटर ऐप 2FA चालू है"
+  ],
+  "changePassword": [
+    "Change password",
+    "पासवर्ड बदलें"
+  ],
+  "currentPassword": [
+    "Current password",
+    "वर्तमान पासवर्ड"
+  ],
+  "newPassword": [
+    "New password",
+    "नया पासवर्ड"
+  ],
+  "passwordChanged": [
+    "Password changed. Crypto withdrawals are paused for 24 hours.",
+    "पासवर्ड बदल गया। क्रिप्टो निकासी 24 घंटे के लिए रुकी है।"
+  ],
+  "securityActivity": [
+    "Recent security activity",
+    "हाल की सुरक्षा गतिविधि"
+  ],
+  "apiKeys": [
+    "API keys",
+    "API कुंजियां"
+  ],
+  "apiKeysWebOnly": [
+    "Create and manage API keys on nsexchange.com. Keys are listed here so you can spot any you don't recognise.",
+    "API कुंजियां nsexchange.com पर बनाएं और प्रबंधित करें। कुंजियां यहां सूचीबद्ध हैं ताकि आप पहचान न होने वाली कुंजी देख सकें।"
+  ],
+  "noApiKeys": [
+    "No API keys",
+    "कोई API कुंजी नहीं"
+  ],
+  "lastUsed": [
+    "Last used {date}",
+    "अंतिम उपयोग {date}"
+  ],
+  "thisDevice": [
+    "This device",
+    "यह डिवाइस"
+  ],
+  "logOutSession": [
+    "Log out this session",
+    "इस सत्र से लॉग आउट करें"
+  ],
+  "sessionRemoved": [
+    "Session logged out",
+    "सत्र लॉग आउट हो गया"
+  ],
+  "bankAccounts": [
+    "Bank account",
+    "बैंक खाता"
+  ],
+  "upiIds": [
+    "UPI IDs",
+    "UPI ID"
+  ],
+  "addUpiTitle": [
+    "Add a UPI ID in your own name",
+    "अपने नाम की UPI ID जोड़ें"
+  ],
+  "errUpi": [
+    "Enter a valid UPI ID, like name@bank.",
+    "मान्य UPI ID दर्ज करें, जैसे name@bank।"
+  ],
+  "upiAdded": [
+    "UPI ID verified and added",
+    "UPI ID सत्यापित और जोड़ी गई"
+  ],
+  "upiRule": [
+    "Only UPI IDs registered in your own KYC name can be added (up to 3).",
+    "केवल आपके KYC नाम पर पंजीकृत UPI ID जोड़ी जा सकती हैं (अधिकतम 3)।"
+  ],
+  "bankChangeNote": [
+    "To change your bank account, contact support. A new penny-drop check is required.",
+    "अपना बैंक खाता बदलने के लिए सहायता से संपर्क करें। नई पेनी-ड्रॉप जांच आवश्यक है।"
+  ],
+  "nsLoginAlerts": [
+    "Login alerts",
+    "लॉगिन अलर्ट"
+  ],
+  "nsNewDevice": [
+    "New device alerts",
+    "नए डिवाइस अलर्ट"
+  ],
+  "nsDepositWithdrawal": [
+    "Deposits & withdrawals",
+    "जमा और निकासी"
+  ],
+  "nsOrderFills": [
+    "Order fills",
+    "ऑर्डर पूरा होना"
+  ],
+  "nsProduct": [
+    "Product updates",
+    "उत्पाद अपडेट"
+  ],
+  "email": [
+    "Email",
+    "ईमेल"
+  ],
+  "sms": [
+    "SMS",
+    "SMS"
+  ],
+  "push": [
+    "Push",
+    "पुश"
+  ],
+  "settingsSaved": [
+    "Settings saved",
+    "सेटिंग्स सहेजी गईं"
+  ],
+  "securityAlwaysOn": [
+    "Security alerts by email can't be turned off.",
+    "ईमेल द्वारा सुरक्षा अलर्ट बंद नहीं किए जा सकते।"
+  ],
+  "closeTitle": [
+    "Close your account",
+    "अपना खाता बंद करें"
+  ],
+  "closeBody": [
+    "Before closing, withdraw all balances and cancel open orders. We keep KYC and transaction records for 5 years after closure, as the PMLA requires. Closure can't be undone.",
+    "बंद करने से पहले, सभी बैलेंस निकालें और खुले ऑर्डर रद्द करें। PMLA के अनुसार हम बंद होने के 5 वर्ष बाद तक KYC और लेनदेन रिकॉर्ड रखते हैं। खाता बंद करना वापस नहीं हो सकता।"
+  ],
+  "closeConfirm": [
+    "I understand and want to close my account",
+    "मैं समझता/समझती हूं और अपना खाता बंद करना चाहता/चाहती हूं"
+  ],
+  "closeRequested": [
+    "Closure requested. We'll email you to confirm.",
+    "खाता बंद करने का अनुरोध किया गया। पुष्टि के लिए हम ईमेल करेंगे।"
+  ],
+  "closeHasBalance": [
+    "You still have balances. Withdraw them first.",
+    "आपके पास अभी भी बैलेंस है। पहले उन्हें निकालें।"
+  ],
+  "kycTitle": [
+    "Verify your identity",
+    "अपनी पहचान सत्यापित करें"
+  ],
+  "kycIntro": [
+    "Indian law (PMLA) requires us to verify every user before deposits or trading. It takes about 5 minutes. Keep your PAN and one more ID ready.",
+    "भारतीय कानून (PMLA) के अनुसार जमा या ट्रेडिंग से पहले हर उपयोगकर्ता का सत्यापन आवश्यक है। इसमें लगभग 5 मिनट लगते हैं। अपना PAN और एक अन्य ID तैयार रखें।"
+  ],
+  "kycSecureNote": [
+    "Screenshots are blocked on this screen to protect your documents.",
+    "आपके दस्तावेज़ों की सुरक्षा के लिए इस स्क्रीन पर स्क्रीनशॉट बंद हैं।"
+  ],
+  "stepPan": [
+    "PAN",
+    "PAN"
+  ],
+  "stepSecondId": [
+    "Second ID",
+    "दूसरी ID"
+  ],
+  "stepSelfie": [
+    "Liveness selfie",
+    "लाइवनेस सेल्फ़ी"
+  ],
+  "stepLocation": [
+    "Location",
+    "स्थान"
+  ],
+  "stepProfile": [
+    "Profile",
+    "प्रोफ़ाइल"
+  ],
+  "stepBank": [
+    "Bank account",
+    "बैंक खाता"
+  ],
+  "stepReview": [
+    "Review & submit",
+    "समीक्षा और सबमिट"
+  ],
+  "panNumber": [
+    "PAN",
+    "PAN"
+  ],
+  "nameAsOnPan": [
+    "Full name as on PAN",
+    "PAN पर लिखा पूरा नाम"
+  ],
+  "dob": [
+    "Date of birth",
+    "जन्म तिथि"
+  ],
+  "errPan": [
+    "Enter a valid PAN, like ABCDE1234F.",
+    "मान्य PAN दर्ज करें, जैसे ABCDE1234F।"
+  ],
+  "errDob": [
+    "Choose your date of birth. You must be 18 or older.",
+    "अपनी जन्म तिथि चुनें। आपकी आयु 18 वर्ष या अधिक होनी चाहिए।"
+  ],
+  "verifyPan": [
+    "Verify PAN",
+    "PAN सत्यापित करें"
+  ],
+  "panVerified": [
+    "PAN {pan} · {name}",
+    "PAN {pan} · {name}"
+  ],
+  "useDigilocker": [
+    "Aadhaar via DigiLocker (recommended)",
+    "DigiLocker से आधार (अनुशंसित)"
+  ],
+  "digilockerNote": [
+    "You'll sign in to DigiLocker and share your Aadhaar. We never see or store your full Aadhaar number.",
+    "आप DigiLocker में साइन इन करके अपना आधार साझा करेंगे। हम आपका पूरा आधार नंबर न देखते हैं, न संग्रहीत करते हैं।"
+  ],
+  "continueDigilocker": [
+    "Continue with DigiLocker",
+    "DigiLocker के साथ जारी रखें"
+  ],
+  "orUploadId": [
+    "Or upload a passport or Voter ID",
+    "या पासपोर्ट या वोटर ID अपलोड करें"
+  ],
+  "passport": [
+    "Passport",
+    "पासपोर्ट"
+  ],
+  "voterId": [
+    "Voter ID",
+    "वोटर ID"
+  ],
+  "idNumber": [
+    "ID number",
+    "ID नंबर"
+  ],
+  "frontPhoto": [
+    "Front photo",
+    "सामने की फ़ोटो"
+  ],
+  "backPhoto": [
+    "Back photo",
+    "पीछे की फ़ोटो"
+  ],
+  "chooseFile": [
+    "Choose photo",
+    "फ़ोटो चुनें"
+  ],
+  "errFront": [
+    "Add a photo of the front of your ID.",
+    "अपनी ID के सामने की फ़ोटो जोड़ें।"
+  ],
+  "secondIdDone": [
+    "{type} ending {last4}",
+    "{type}, अंतिम अंक {last4}"
+  ],
+  "aadhaar": [
+    "Aadhaar",
+    "आधार"
+  ],
+  "selfieBody": [
+    "Take a selfie in good light. Remove glasses and caps. We check that it's a live person and that it matches your ID.",
+    "अच्छी रोशनी में सेल्फ़ी लें। चश्मा और टोपी हटा दें। हम जांचते हैं कि यह जीवित व्यक्ति है और आपकी ID से मेल खाता है।"
+  ],
+  "takeSelfie": [
+    "Take selfie",
+    "सेल्फ़ी लें"
+  ],
+  "selfiePassed": [
+    "Liveness check passed",
+    "लाइवनेस जांच पास हुई"
+  ],
+  "selfieFailed": [
+    "We couldn't verify the selfie: {reason}",
+    "हम सेल्फ़ी सत्यापित नहीं कर सके: {reason}"
+  ],
+  "locationBody": [
+    "We record where you complete KYC, as the law requires. We use your location once, for this step only.",
+    "कानून के अनुसार, हम दर्ज करते हैं कि आपने KYC कहां पूरा किया। हम आपके स्थान का उपयोग केवल इस चरण के लिए एक बार करते हैं।"
+  ],
+  "allowLocation": [
+    "Share my location",
+    "मेरा स्थान साझा करें"
+  ],
+  "locationDenied": [
+    "Location is off. We'll record your IP address instead.",
+    "स्थान बंद है। हम इसके बजाय आपका IP पता दर्ज करेंगे।"
+  ],
+  "locationDone": [
+    "Recorded: {place}",
+    "दर्ज किया गया: {place}"
+  ],
+  "continueWithoutLocation": [
+    "Continue without location",
+    "स्थान के बिना जारी रखें"
+  ],
+  "occupation": [
+    "Occupation",
+    "पेशा"
+  ],
+  "incomeRange": [
+    "Annual income",
+    "वार्षिक आय"
+  ],
+  "occSalaried": [
+    "Salaried",
+    "वेतनभोगी"
+  ],
+  "occSelfEmployed": [
+    "Self-employed",
+    "स्व-नियोजित"
+  ],
+  "occBusiness": [
+    "Business",
+    "व्यवसाय"
+  ],
+  "occProfessional": [
+    "Professional",
+    "पेशेवर"
+  ],
+  "occStudent": [
+    "Student",
+    "छात्र"
+  ],
+  "occRetired": [
+    "Retired",
+    "सेवानिवृत्त"
+  ],
+  "occHomemaker": [
+    "Homemaker",
+    "गृहिणी"
+  ],
+  "incBelow1l": [
+    "Below ₹1 lakh",
+    "₹1 लाख से कम"
+  ],
+  "inc1l5l": [
+    "₹1–5 lakh",
+    "₹1–5 लाख"
+  ],
+  "inc5l10l": [
+    "₹5–10 lakh",
+    "₹5–10 लाख"
+  ],
+  "inc10l25l": [
+    "₹10–25 lakh",
+    "₹10–25 लाख"
+  ],
+  "inc25l1cr": [
+    "₹25 lakh – ₹1 crore",
+    "₹25 लाख – ₹1 करोड़"
+  ],
+  "incAbove1cr": [
+    "Above ₹1 crore",
+    "₹1 करोड़ से अधिक"
+  ],
+  "bankBody": [
+    "Add a savings or current account in your own name. We send ₹1 to check the name matches your PAN.",
+    "अपने नाम का बचत या चालू खाता जोड़ें। नाम PAN से मेल खाता है यह जांचने के लिए हम ₹1 भेजते हैं।"
+  ],
+  "confirmAccountNumber": [
+    "Re-enter account number",
+    "खाता संख्या फिर से दर्ज करें"
+  ],
+  "errAccount": [
+    "Enter 9–18 digits.",
+    "9–18 अंक दर्ज करें।"
+  ],
+  "errAccountMatch": [
+    "The account numbers don't match.",
+    "खाता संख्याएं मेल नहीं खातीं।"
+  ],
+  "errIfsc": [
+    "Enter a valid IFSC, like HDFC0001234.",
+    "मान्य IFSC दर्ज करें, जैसे HDFC0001234।"
+  ],
+  "verifyBank": [
+    "Verify bank account",
+    "बैंक खाता सत्यापित करें"
+  ],
+  "nameMismatch": [
+    "Name at bank ({bank}) doesn't match your PAN ({pan}). Add an account in your own name.",
+    "बैंक में नाम ({bank}) आपके PAN ({pan}) से मेल नहीं खाता। अपने नाम का खाता जोड़ें।"
+  ],
+  "kycSubmit": [
+    "Submit for review",
+    "समीक्षा के लिए सबमिट करें"
+  ],
+  "kycDeclaration": [
+    "I confirm the details are mine and correct, and I'm not acting for anyone else.",
+    "मैं पुष्टि करता/करती हूं कि विवरण मेरे हैं और सही हैं, और मैं किसी और की ओर से कार्य नहीं कर रहा/रही हूं।"
+  ],
+  "kycPendingTitle": [
+    "We're reviewing your KYC",
+    "हम आपके KYC की समीक्षा कर रहे हैं"
+  ],
+  "kycSubmittedAt": [
+    "Submitted {date}. Most reviews finish within 24 hours.",
+    "{date} को सबमिट किया गया। अधिकांश समीक्षाएं 24 घंटे में पूरी होती हैं।"
+  ],
+  "kycApprovedTitle": [
+    "You're verified",
+    "आप सत्यापित हैं"
+  ],
+  "kycApprovedBody": [
+    "You can now deposit INR and crypto, trade, swap and use P2P.",
+    "अब आप INR और क्रिप्टो जमा, ट्रेड, स्वैप और P2P का उपयोग कर सकते हैं।"
+  ],
+  "depositInrNow": [
+    "Deposit INR",
+    "INR जमा करें"
+  ],
+  "kycRejectedTitle": [
+    "We couldn't verify you",
+    "हम आपको सत्यापित नहीं कर सके"
+  ],
+  "kycRetry": [
+    "Fix and resubmit",
+    "सुधारें और फिर से सबमिट करें"
+  ],
+  "reKycTitle": [
+    "Time to update your KYC",
+    "अपना KYC अपडेट करने का समय"
+  ],
+  "reKycBody": [
+    "We periodically re-verify accounts, as the law requires. Please complete it by {date} to keep trading.",
+    "कानून के अनुसार हम समय-समय पर खातों का फिर से सत्यापन करते हैं। ट्रेडिंग जारी रखने के लिए कृपया {date} तक इसे पूरा करें।"
+  ],
+  "startReKyc": [
+    "Start re-KYC",
+    "पुनः KYC शुरू करें"
+  ],
+  "mockControls": [
+    "Demo controls (mock mode only)",
+    "डेमो नियंत्रण (केवल मॉक मोड)"
+  ],
+  "mockApprove": [
+    "Approve",
+    "स्वीकृत करें"
+  ],
+  "mockReject": [
+    "Reject",
+    "अस्वीकार करें"
+  ],
+  "mockReKyc": [
+    "Re-KYC due",
+    "पुनः KYC बाकी"
+  ],
+  "stepDone": [
+    "Done",
+    "पूरा"
+  ],
+  "goHome": [
+    "Go to home",
+    "होम पर जाएं"
+  ]
+}

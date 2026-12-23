@@ -247,7 +247,10 @@ for (const [path, ops] of Object.entries(spec.paths)) {
     const reauth = params.some((p) => p.in === 'header' && p.name === 'X-Reauth-Token');
     const okCode = Object.keys(op.responses).find((c) => c.startsWith('2'));
     const resSchema = op.responses[okCode]?.content?.['application/json']?.schema;
-    const res = resSchema ? typeOf(resSchema, pascal(op.operationId) + 'Response') : null;
+    const binary = Object.values(op.responses[okCode]?.content ?? {}).some((c) => c.schema?.format === 'binary');
+    const res = binary
+      ? { t: 'Uint8List', nullable: false, from: (e) => `Uint8List.fromList((${e} as List).cast<int>())` }
+      : resSchema ? typeOf(resSchema, pascal(op.operationId) + 'Response') : null;
     const body = op.requestBody?.content;
     const multipart = body?.['multipart/form-data'];
     const json = body?.['application/json']?.schema;
@@ -282,7 +285,7 @@ for (const [path, ops] of Object.entries(spec.paths)) {
         : method !== 'get' && method !== 'delete'
           ? 'data: body,'
           : '';
-    const opts = `options: Options(method: '${method.toUpperCase()}'${reauth ? ", headers: {'X-Reauth-Token': reauthToken}" : ''}),`;
+    const opts = `options: Options(method: '${method.toUpperCase()}'${reauth ? ", headers: {'X-Reauth-Token': reauthToken}" : ''}${binary ? ', responseType: ResponseType.bytes' : ''}),`;
     const ret = res ? `${res.t}${res.nullable ? '?' : ''}` : 'void';
     const resultLine = res
       ? `    return ${res.nullable ? `r.data == null ? null : ${res.from('r.data')}` : res.from('r.data')};`
@@ -299,7 +302,9 @@ ${resultLine}
 }
 writeFileSync(
   resolve(outDir, 'api.g.dart'),
-  `${header}import 'package:dio/dio.dart';
+  `${header}import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 
 import 'models.g.dart';
 

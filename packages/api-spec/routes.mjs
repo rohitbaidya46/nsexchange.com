@@ -106,7 +106,7 @@ export const routes = [
   ['get', '/history/deposits', 'history', 'Deposits', null, 'Page<Deposit>'],
   ['get', '/history/withdrawals', 'history', 'Withdrawals', null, 'Page<Withdrawal>'],
   ['get', '/history/tds', 'history', 'TDS per transaction', null, 'Page<TdsEntry>'],
-  ['get', '/reports/{kind}', 'history', 'Download history as CSV/PDF, or the annual tax statement (kind=tax-statement, fy=2026-27). Binary response.', null, null, { query: { format: 'ExportFormat', fy: 'string', from: 'string', to: 'string' } }],
+  ['get', '/reports/{kind}', 'history', 'Download history as CSV/PDF, or the annual tax statement (kind=tax-statement, fy=2026-27). Binary response.', null, null, { binary: true, query: { format: 'ExportFormat', fy: 'string', from: 'string', to: 'string' } }],
   // account
   ['get', '/account/profile', 'account', 'Profile', null, 'Profile'],
   ['get', '/account/sessions', 'account', 'Sessions and devices', null, 'Session[]'],

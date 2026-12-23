@@ -1,0 +1,1117 @@
+{
+  "@@locale": "en",
+  "appName": "NS Exchange",
+  "riskWarning": "Crypto prices can move sharply. Trade only what you can afford to lose. Crypto assets are unregulated and highly risky.",
+  "copyright": "© NS Exchange · Nuvsera Technology Pvt Ltd",
+  "fiuRegistered": "Registered with FIU-IND as a Reporting Entity (Reg. No. {regNo})",
+  "@fiuRegistered": {
+    "placeholders": {
+      "regNo": {
+        "type": "String"
+      }
+    }
+  },
+  "continueLabel": "Continue",
+  "cancel": "Cancel",
+  "close": "Close",
+  "confirm": "Confirm",
+  "retry": "Try again",
+  "save": "Save",
+  "done": "Done",
+  "back": "Back",
+  "next": "Next",
+  "copy": "Copy",
+  "copied": "Copied",
+  "share": "Share",
+  "search": "Search",
+  "viewAll": "View all",
+  "loading": "Loading…",
+  "emptyTitle": "Nothing here yet",
+  "errorTitle": "Something went wrong",
+  "offlineBanner": "You're offline. Prices and balances may be out of date.",
+  "reconnecting": "Reconnecting to live prices…",
+  "required": "Required",
+  "optional": "Optional",
+  "learnMore": "Learn more",
+  "status": "Status",
+  "amount": "Amount",
+  "price": "Price",
+  "total": "Total",
+  "fee": "Fee",
+  "gstOnFee": "18% GST on fee",
+  "tdsEstimated": "Estimated 1% TDS",
+  "tdsNote": "1% TDS (Section 194S) is deducted when you sell crypto for INR. It appears in your TDS statement.",
+  "available": "Available",
+  "inEscrow": "In escrow",
+  "inOrders": "In orders",
+  "buy": "Buy",
+  "sell": "Sell",
+  "max": "Max",
+  "date": "Date",
+  "reference": "Reference",
+  "timeIst": "Times are in IST",
+  "sessionExpired": "Your session ended. Please log in again.",
+  "idleLocked": "For your security we locked this screen after 15 minutes of inactivity.",
+  "rootWarningTitle": "This device may be rooted or jailbroken",
+  "rootWarningBody": "Apps on modified devices are easier to attack. Your account and funds are safer on a device with the original operating system. You can continue, but we recommend you don't trade or withdraw from this device.",
+  "rootWarningContinue": "I understand, continue",
+  "updateRequiredTitle": "Update required",
+  "updateRequiredBody": "This version of NS Exchange is no longer supported. Please update from the store to continue.",
+  "navHome": "Home",
+  "navMarkets": "Markets",
+  "navTrade": "Trade",
+  "navP2p": "P2P",
+  "navWallet": "Wallet",
+  "account": "Account",
+  "notifications": "Notifications",
+  "comingSoonTitle": "NS Exchange is coming soon",
+  "comingSoonSub": "India's compliant crypto exchange. Launching 19 February 2027.",
+  "launchTime": "Launch time: 10:00 AM IST",
+  "countdownDays": "Days",
+  "countdownHours": "Hours",
+  "countdownMinutes": "Minutes",
+  "countdownSeconds": "Seconds",
+  "countdownLabel": "{days} days, {hours} hours, {minutes} minutes and {seconds} seconds until launch",
+  "@countdownLabel": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "waitlistTitle": "Join the waitlist",
+  "waitlistSub": "Be first to know when we open. We'll only email you about the launch.",
+  "fieldName": "Full name",
+  "fieldEmail": "Email",
+  "fieldMobileOptional": "Mobile (optional)",
+  "waitlistConsent": "I agree to NS Exchange contacting me about the launch, as described in the Privacy Policy.",
+  "privacyPolicy": "Privacy Policy",
+  "joinWaitlist": "Join waitlist",
+  "waitlistSuccessTitle": "You're on the list",
+  "waitlistSuccessBody": "We'll email {email} when NS Exchange opens.",
+  "@waitlistSuccessBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "waitlistPosition": "Your place in line: #{position}",
+  "@waitlistPosition": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "waitlistReferral": "Your referral code: {code}",
+  "@waitlistReferral": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "waitlistAlready": "This email is already on the waitlist.",
+  "waitlistTooMany": "Too many attempts. Please wait a minute and try again.",
+  "errName": "Enter your full name (2–80 characters).",
+  "errEmail": "Enter a valid email address.",
+  "errMobile": "Enter a 10-digit Indian mobile number starting with 6–9.",
+  "errConsent": "Please accept to join the waitlist.",
+  "betaLoginLink": "Have an invite? Beta login",
+  "betaLoginTitle": "Beta login",
+  "betaLoginSub": "For invited testers only. Enter the email your invite was sent to and your invite code.",
+  "inviteCode": "Invite code",
+  "launchedTitle": "We're live!",
+  "login": "Log in",
+  "logout": "Log out",
+  "signup": "Create account",
+  "loginTitle": "Welcome back",
+  "signupTitle": "Create your account",
+  "emailOrMobile": "Email or mobile number",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordBody": "Reset your password from the login page at nsexchange.com, or email support from your registered address. You'll need a one-time code and your authenticator app. Crypto withdrawals pause for 24 hours after a reset.",
+  "noAccount": "New to NS Exchange? Create account",
+  "haveAccount": "Already have an account? Log in",
+  "orContinueWith": "or",
+  "continueGoogle": "Continue with Google",
+  "continueApple": "Sign in with Apple",
+  "passwordRules": "At least 10 characters, with upper and lower case letters, a number and a symbol.",
+  "errPassword": "Use at least 10 characters, with upper and lower case letters, a number and a symbol.",
+  "errIdentifier": "Enter an email or a 10-digit mobile number.",
+  "acceptTerms": "I accept the Terms of Use and Privacy Policy.",
+  "acceptRisk": "I have read the Risk Disclosure and understand crypto is high risk.",
+  "errAccept": "Please accept to continue.",
+  "otpTitle": "Enter the 6-digit code",
+  "otpSentTo": "We sent a code to {target}.",
+  "@otpSentTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCode": "One-time code",
+  "resendCode": "Resend code",
+  "resendIn": "Resend in {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "codeResent": "A new code is on its way.",
+  "totpTitle": "Authenticator code",
+  "totpSub": "Open your authenticator app and enter the 6-digit code for NS Exchange.",
+  "errCode": "Enter the 6-digit code.",
+  "newDeviceNotice": "New device: we've emailed you about this login. If it wasn't you, change your password straight away.",
+  "demoHint": "Demo mode: use demo@nsexchange.test / Demo@12345, and 123456 for every code.",
+  "twoFaSetupTitle": "Set up two-factor authentication",
+  "twoFaSetupSub": "2FA is required for every NS Exchange account. Scan this QR code with Google Authenticator, Microsoft Authenticator or Authy.",
+  "twoFaManualKey": "Can't scan? Enter this key manually:",
+  "twoFaOpenApp": "Open authenticator app",
+  "twoFaEnterCode": "Enter the 6-digit code from the app to finish.",
+  "twoFaEnable": "Turn on 2FA",
+  "backupCodesTitle": "Save your backup codes",
+  "backupCodesSub": "Each code works once if you lose your phone. Store them offline, somewhere safe. We won't show them again.",
+  "backupCodesSaved": "I've saved my backup codes",
+  "reauthTitle": "Confirm it's you",
+  "reauthSub": "Enter your authenticator code to continue.",
+  "reauthWithPassword": "Enter your password and authenticator code to continue.",
+  "emailSmsCode": "Email/SMS code",
+  "sendCode": "Send code",
+  "unlockTitle": "NS Exchange is locked",
+  "unlockSub": "Unlock with your fingerprint, face or device PIN.",
+  "unlock": "Unlock",
+  "unlockReason": "Unlock NS Exchange",
+  "biometricToggle": "Biometric unlock",
+  "biometricToggleSub": "Ask for fingerprint or Face ID when you open the app.",
+  "biometricUnavailable": "Biometric unlock isn't set up on this device.",
+  "usePasswordInstead": "Log out and use password",
+  "language": "Language",
+  "theme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeSystem": "System",
+  "errPasswordEmpty": "Enter your password.",
+  "confirmPassword": "Confirm password",
+  "errPasswordMatch": "Passwords do not match.",
+  "navMore": "More",
+  "pushPermissionTitle": "Get order and security alerts",
+  "pushPermissionBody": "We'll tell you when orders fill, deposits arrive and someone logs in from a new device. Alerts never contain codes or balances.",
+  "kycRequiredTitle": "Complete KYC to continue",
+  "kycRequiredBody": "Verify your identity to trade, deposit and withdraw. It takes about 5 minutes.",
+  "kycPendingBody": "Your KYC is under review. Most applications are reviewed within 24 hours.",
+  "startKyc": "Start KYC",
+  "viewKyc": "View KYC status",
+  "loginRequiredTitle": "Log in to continue",
+  "loginRequiredBody": "Create a free account or log in to use this feature.",
+  "marketsInr": "INR",
+  "marketsUsdt": "USDT",
+  "marketsFavourites": "Favourites",
+  "searchCoins": "Search coins",
+  "sortBy": "Sort by",
+  "sortVolume": "Volume",
+  "sortChange": "24h change",
+  "sortPrice": "Price",
+  "sortName": "Name",
+  "pair": "Pair",
+  "lastPrice": "Last price",
+  "change24h": "24h change",
+  "high24h": "24h high",
+  "low24h": "24h low",
+  "volume24h": "24h volume",
+  "addFavourite": "Add {pair} to favourites",
+  "@addFavourite": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFavourite": "Remove {pair} from favourites",
+  "@removeFavourite": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "noFavourites": "No favourites yet. Tap the star on any pair to add it here.",
+  "noResults": "No coins match \"{query}\".",
+  "@noResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "priceA11y": "{pair}, price {price}, {change} in 24 hours",
+  "@priceA11y": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "Hello, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGuest": "India's compliant crypto exchange",
+  "portfolioValue": "Estimated portfolio value",
+  "hideBalances": "Hide balances",
+  "showBalances": "Show balances",
+  "deposit": "Deposit",
+  "withdraw": "Withdraw",
+  "swap": "Swap",
+  "sellToBank": "Sell to bank",
+  "otc": "OTC desk",
+  "history": "History",
+  "help": "Help",
+  "announcements": "Announcements",
+  "news": "News",
+  "fees": "Fees",
+  "faq": "FAQ",
+  "contactUs": "Contact us",
+  "topMovers": "Top movers",
+  "quickActions": "Quick actions",
+  "seeMarkets": "See all markets",
+  "chart": "Chart",
+  "orderBook": "Order book",
+  "recentTrades": "Recent trades",
+  "openOrders": "Open orders",
+  "orderHistory": "Order history",
+  "limit": "Limit",
+  "market": "Market",
+  "stopLimit": "Stop-limit",
+  "stopPrice": "Stop price",
+  "limitPrice": "Limit price",
+  "marketPriceHint": "Best available market price",
+  "quantity": "Amount ({asset})",
+  "@quantity": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "spendTotal": "Total ({asset})",
+  "@spendTotal": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOfBalance": "{percent}% of available balance",
+  "@percentOfBalance": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "buyAsset": "Buy {asset}",
+  "@buyAsset": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "sellAsset": "Sell {asset}",
+  "@sellAsset": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "estFee": "Est. fee ({rate})",
+  "@estFee": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "youReceiveEst": "You receive (est.)",
+  "confirmOrderTitle": "Confirm order",
+  "orderPlaced": "Order placed",
+  "orderFilled": "Order filled",
+  "orderCancelled": "Order cancelled",
+  "cancelOrder": "Cancel order",
+  "cancelOrderA11y": "Cancel {side} order for {qty} at {price}",
+  "@cancelOrderA11y": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noOpenOrders": "No open orders",
+  "noOrderHistory": "No past orders yet",
+  "filled": "Filled",
+  "side": "Side",
+  "type": "Type",
+  "errAmount": "Enter a valid amount.",
+  "errPrice": "Enter a valid price.",
+  "errInsufficient": "Not enough {asset} available.",
+  "@errInsufficient": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "errMinNotional": "Minimum order value is {min}.",
+  "@errMinNotional": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "errMinQty": "Minimum amount is {min}.",
+  "@errMinQty": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "selectPair": "Select pair",
+  "spread": "Spread",
+  "depthA11y": "{side} {qty} at {price}",
+  "@depthA11y": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "bids": "Bids",
+  "asks": "Asks",
+  "time": "Time",
+  "statusOpen": "Open",
+  "statusPartial": "Partly filled",
+  "statusFilled": "Filled",
+  "statusCancelled": "Cancelled",
+  "statusRejected": "Rejected",
+  "statusTriggered": "Triggered",
+  "chartUnavailable": "Chart unavailable",
+  "walletTitle": "Wallet",
+  "totalValue": "Total value",
+  "assets": "Assets",
+  "hideZero": "Hide zero balances",
+  "escrowExplain": "In escrow: locked for open P2P orders until they complete or are cancelled.",
+  "inOrdersExplain": "In orders: reserved for your open spot orders.",
+  "noBalances": "No balances yet. Deposit INR to get started.",
+  "inrDepositTitle": "Deposit INR",
+  "inrDepositIntro": "Transfer by IMPS, NEFT or RTGS to the account below. Use only your verified bank account:",
+  "thirdPartyWarning": "Payments from any other person's account, including family members, will be refunded within 7 working days, minus bank charges. Never mention crypto in the payment remarks.",
+  "beneficiary": "Beneficiary",
+  "accountNumber": "Account number",
+  "ifsc": "IFSC",
+  "bank": "Bank",
+  "modes": "Modes",
+  "minDeposit": "Minimum deposit",
+  "yourBank": "Your verified bank",
+  "reportDeposit": "Already paid? Report your transfer",
+  "reportDepositSub": "Enter the UTR / reference number from your bank so we can match it faster.",
+  "utr": "UTR / reference number",
+  "errUtr": "Enter the 12–22 character UTR from your bank.",
+  "depositReported": "Thanks. We'll credit your wallet once the transfer is matched.",
+  "submit": "Submit",
+  "inrWithdrawTitle": "Withdraw INR",
+  "withdrawTo": "Withdraw to",
+  "withdrawFee": "Withdrawal fee",
+  "minAmount": "Minimum",
+  "dailyLimit": "Daily limit",
+  "processingTime": "Processing time",
+  "youWillReceive": "You will receive",
+  "withdrawalSubmitted": "Withdrawal submitted. We'll notify you when it's sent.",
+  "otpSendTo": "Send a code to your email",
+  "codeSent": "Code sent",
+  "cryptoDepositTitle": "Deposit {asset}",
+  "@cryptoDepositTitle": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "network": "Network",
+  "address": "Address",
+  "memo": "Memo / tag",
+  "memoWarning": "This network needs the {label} as well as the address. Deposits without it may be lost.",
+  "@memoWarning": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "networkWarning": "Send only {asset} on the {network} network to this address. Other coins or networks will be lost.",
+  "@networkWarning": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      },
+      "network": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmationsNeeded": "Credited after {count} network confirmations.",
+  "@confirmationsNeeded": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "shareAddress": "Share address",
+  "cryptoWithdrawTitle": "Withdraw {asset}",
+  "@cryptoWithdrawTitle": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
+  "pasteAddress": "Paste",
+  "fromWhitelist": "Saved addresses",
+  "errAddress": "This is not a valid {network} address.",
+  "@errAddress": {
+    "placeholders": {
+      "network": {
+        "type": "String"
+      }
+    }
+  },
+  "networkFee": "Network fee",
+  "travelRuleTitle": "Where is this going?",
+  "travelRuleSub": "Indian law (the FATF Travel Rule) requires us to record who receives crypto you send.",
+  "toExchange": "Another exchange",
+  "toSelfHosted": "My own wallet",
+  "exchangeName": "Exchange",
+  "beneficiaryName": "Account holder's name at that exchange",
+  "errRequired": "This is required.",
+  "selfHostedDeclaration": "I declare that I own and control this wallet, and I am not sending to someone else.",
+  "ownershipProof": "Proof of ownership",
+  "proofSignature": "Signed message",
+  "proofScreenshot": "Screenshot",
+  "signThisMessage": "Sign this message in your wallet app and paste the signature:",
+  "signature": "Signature",
+  "uploadScreenshot": "Upload a screenshot of your wallet showing this address",
+  "chooseImage": "Choose image",
+  "uploaded": "Uploaded",
+  "saveToWhitelist": "Save this address",
+  "whitelistLabel": "Label (e.g. My Ledger)",
+  "reviewWithdrawal": "Review withdrawal",
+  "withdrawIrreversible": "Crypto withdrawals can't be reversed. Check the address and network carefully.",
+  "whitelistTitle": "Saved addresses",
+  "removeAddress": "Remove address",
+  "noWhitelist": "No saved addresses",
+  "withdrawDisabled": "Withdrawals on this network are paused.",
+  "depositDisabled": "Deposits on this network are paused.",
+  "step": "Step {current} of {total}",
+  "@step": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "swapTitle": "Swap",
+  "swapSub": "Convert between INR, USDT, BTC and ETH at a fixed quote.",
+  "from": "From",
+  "to": "To",
+  "youPay": "You pay",
+  "youGet": "You get",
+  "switchAssets": "Switch assets",
+  "getQuote": "Get quote",
+  "rate": "Rate",
+  "spreadIncluded": "Spread (included in rate)",
+  "gst": "GST",
+  "tds": "TDS (1%)",
+  "quoteExpiresIn": "Quote expires in {seconds}s",
+  "@quoteExpiresIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteExpired": "Quote expired. Refreshing…",
+  "refreshQuote": "Refresh quote",
+  "confirmSwap": "Confirm swap",
+  "swapDone": "Swap complete",
+  "minSwap": "Minimum swap is ₹100.",
+  "sellTitle": "Sell to bank",
+  "sellSub": "Sell crypto and get INR straight to your verified bank account by IMPS.",
+  "coin": "Coin",
+  "payoutTo": "Payout to",
+  "grossValue": "Sale value",
+  "platformFee": "Platform fee (0.5%)",
+  "netPayout": "You receive in bank",
+  "sellNow": "Sell now",
+  "minSell": "Minimum sale is ₹500.",
+  "noVerifiedBank": "Add and verify a bank account in KYC first.",
+  "sellReceiptTitle": "Sale receipt",
+  "sellPaid": "INR sent to your bank",
+  "utrShort": "UTR",
+  "orderId": "Order ID",
+  "downloadReceipt": "Share receipt",
+  "p2pTitle": "P2P",
+  "p2pSub": "Buy and sell USDT directly with verified merchants. NS Exchange holds the USDT in escrow until payment is confirmed.",
+  "buyUsdt": "Buy USDT",
+  "sellUsdt": "Sell USDT",
+  "myOrders": "My orders",
+  "allMethods": "All methods",
+  "amountInr": "Amount (INR)",
+  "limitsToday": "Today: {used} of {limit} used · up to {perOrder} per order",
+  "@limitsToday": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "perOrder": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantVerified": "Verified merchant",
+  "online": "Online",
+  "offline": "Offline",
+  "tradesCompletion": "{trades} trades · {rate}% completion",
+  "@tradesCompletion": {
+    "placeholders": {
+      "trades": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "avgRelease": "Avg. release {minutes} min",
+  "@avgRelease": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "limits": "Limits",
+  "availableQty": "Available",
+  "paymentWindow": "Pay within {minutes} min",
+  "@paymentWindow": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "noOffers": "No offers match. Try another amount or payment method.",
+  "offerTitle": "{side} USDT from {merchant}",
+  "@offerTitle": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantTerms": "Merchant terms",
+  "payFrom": "Pay from your own account",
+  "receiveTo": "Receive INR in your own account",
+  "noPaymentMethods": "Add a verified UPI ID or bank account first.",
+  "addUpi": "Add UPI ID",
+  "p2pFee": "Fee ({pct}%)",
+  "@p2pFee": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "youReceiveUsdt": "You receive",
+  "youSendUsdt": "You sell",
+  "createOrder": "Open order",
+  "ownAccountRule": "Pay only from an account in your own KYC name. Payments from anyone else are refunded and may lead to suspension.",
+  "noCryptoRemarks": "Never write 'crypto', 'USDT' or 'NS Exchange' in the payment remarks.",
+  "orderTitle": "P2P order",
+  "p2pPending": "Waiting for payment",
+  "p2pPaid": "Paid · awaiting release",
+  "p2pReleased": "Completed",
+  "p2pDisputed": "In dispute",
+  "p2pCancelled": "Cancelled",
+  "p2pExpired": "Expired",
+  "payWithin": "Pay within {time}",
+  "@payWithin": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerPaysWithin": "Buyer pays within {time}",
+  "@buyerPaysWithin": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "payTo": "Pay to",
+  "name": "Name",
+  "upiId": "UPI ID",
+  "method": "Method",
+  "iHavePaid": "I have paid",
+  "confirmPaidTitle": "Confirm you've paid",
+  "confirmPaidBody": "Only confirm after the money has left your account. Marking as paid without paying can lead to account suspension.",
+  "cancelP2pTitle": "Cancel this order?",
+  "cancelP2pBody": "Don't cancel if you've already paid. Frequent cancellations limit your P2P access.",
+  "releaseUsdt": "Release USDT",
+  "releaseTitle": "Release {qty} USDT?",
+  "@releaseTitle": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseBody": "Open your bank or UPI app and check that {amount} has arrived from {name}. Never release on a screenshot alone. Release can't be undone.",
+  "@releaseBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "releaseCheck": "I've checked my account and the money has arrived",
+  "openDispute": "Open dispute",
+  "disputeReason": "Reason",
+  "reasonNotReceived": "I haven't received the payment",
+  "reasonNotReleased": "I paid but USDT wasn't released",
+  "reasonWrongAmount": "Wrong amount",
+  "reasonThirdParty": "Payment from someone else",
+  "reasonOther": "Other",
+  "describeProblem": "Describe what happened",
+  "errDescription": "Describe what happened (at least 10 characters).",
+  "disputeOpen": "Dispute open. Our team replies within 24 hours.",
+  "disputeStatusLabel": "Dispute: {status}",
+  "@disputeStatusLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "addEvidence": "Add evidence",
+  "evidenceCount": "{count} files attached",
+  "@evidenceCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadProof": "Upload payment proof",
+  "chat": "Chat",
+  "typeMessage": "Type a message",
+  "send": "Send",
+  "chatSafety": "Never share OTPs, passwords or pay to details sent in chat. Payment details are only those shown above.",
+  "fromSystem": "NS Exchange",
+  "fromSupport": "Support",
+  "fromCounterparty": "Counterparty",
+  "noP2pOrders": "No P2P orders yet",
+  "statusUnderReview": "under review",
+  "statusResolved": "resolved",
+  "otcTitle": "OTC desk",
+  "otcSub": "Large trades of ₹25,00,000 or more, priced by our desk and settled from your verified bank account.",
+  "otcApply": "Apply for OTC access",
+  "otcPending": "Your OTC application is under review. We'll email you within 2 working days.",
+  "expectedVolume": "Expected monthly volume (INR)",
+  "sourceOfFunds": "Source of funds",
+  "entityType": "Applying as",
+  "notes": "Notes",
+  "otcRequestQuote": "Request a quote",
+  "otcAmountCurrency": "Amount in",
+  "settlement": "Settlement",
+  "contactName": "Contact name",
+  "contactPhone": "Contact mobile",
+  "otcSubmitted": "Request sent. A desk trader will call you shortly.",
+  "otcMin": "The OTC minimum is ₹25,00,000.",
+  "yourRequests": "Your requests",
+  "srcBusiness": "Business income",
+  "srcSalary": "Salary / savings",
+  "srcInvestments": "Investments",
+  "srcProperty": "Property sale",
+  "entIndividual": "Individual",
+  "entCompany": "Company",
+  "entFamilyOffice": "Family office",
+  "settleBank": "INR to my bank",
+  "settleUsdt": "USDT",
+  "settleWallet": "My NS Exchange wallet",
+  "otcStatusSubmitted": "Submitted",
+  "otcStatusInReview": "In review",
+  "otcStatusQuoted": "Quoted",
+  "otcStatusSettled": "Settled",
+  "otcStatusDeclined": "Declined",
+  "historyTitle": "History & reports",
+  "tabTrades": "Trades",
+  "tabDeposits": "Deposits",
+  "tabWithdrawals": "Withdrawals",
+  "tabSwaps": "Swaps",
+  "tabSells": "Sell to bank",
+  "tabP2p": "P2P",
+  "tabTds": "TDS",
+  "dateRange": "Date range",
+  "clearRange": "Clear dates",
+  "export": "Export",
+  "exportCsv": "Download CSV",
+  "exportPdf": "Download PDF",
+  "taxStatement": "Annual tax statement",
+  "taxStatementSub": "Trades, gains and TDS for a financial year (April–March), for your ITR.",
+  "financialYear": "Financial year",
+  "noHistory": "No records for this period",
+  "saleValue": "Sale value",
+  "tdsTotal": "Total TDS deducted: {amount}",
+  "@tdsTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPending": "Pending",
+  "statusProcessing": "Processing",
+  "statusCompleted": "Completed",
+  "statusFailed": "Failed",
+  "statusRefunded": "Refunded",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all as read",
+  "noNotifications": "You're all caught up",
+  "unread": "Unread",
+  "helpTitle": "Help centre",
+  "searchHelp": "Search help articles",
+  "noArticles": "No articles match your search.",
+  "stillNeedHelp": "Still need help?",
+  "raiseTicket": "Raise a ticket",
+  "category": "Category",
+  "subject": "Subject",
+  "message": "Message",
+  "catAccount": "Account & login",
+  "catKyc": "KYC",
+  "catDeposit": "Deposits & withdrawals",
+  "catTrading": "Trading",
+  "catP2p": "P2P",
+  "catOther": "Other",
+  "ticketCreated": "Ticket {id} created. We'll reply by email within 24 hours.",
+  "@ticketCreated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "errMessage": "Tell us a bit more (at least 10 characters).",
+  "contactTitle": "Contact",
+  "supportEmail": "Support",
+  "grievanceOfficer": "Grievance Officer",
+  "grievanceDetails": "Details will be published here before launch.",
+  "institutional": "Institutions & market makers",
+  "company": "Company",
+  "monthlyVolume": "Monthly volume",
+  "enquirySent": "Thanks. Our institutional team will be in touch.",
+  "instMarketMaker": "Market maker",
+  "instInstitution": "Institution",
+  "instBroker": "Broker",
+  "feesTitle": "Fees",
+  "tier": "Tier",
+  "maker": "Maker",
+  "taker": "Taker",
+  "volume30d": "30-day volume",
+  "yourTier": "Your tier",
+  "feesNotes": "18% GST applies to all fees. 1% TDS (Section 194S) is deducted on every sale of crypto. INR deposits are free; INR withdrawals cost ₹10. Crypto withdrawal fees are shown per network when you withdraw.",
+  "faqTitle": "Frequently asked questions",
+  "announcementsTitle": "Announcements",
+  "pinned": "Pinned",
+  "newsTitle": "News",
+  "catListing": "Listing",
+  "catProduct": "Product",
+  "catMaintenance": "Maintenance",
+  "catCompliance": "Compliance",
+  "newsDisclaimer": "News is for information only and is not investment advice.",
+  "lastUpdated": "Last updated {date}",
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalEnglishOnly": "This document is available in English. A Hindi version will be published after legal review.",
+  "legalPages": "Legal",
+  "accountTitle": "Account",
+  "profile": "Profile",
+  "memberSince": "Member since {date}",
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kycStatus": "KYC status",
+  "kycNotStarted": "Not started",
+  "kycInProgress": "In progress",
+  "kycPending": "Under review",
+  "kycApproved": "Verified",
+  "kycRejected": "Rejected",
+  "kycReKycDue": "Re-KYC due",
+  "security": "Security",
+  "paymentMethods": "Bank & UPI",
+  "notificationSettings": "Notification settings",
+  "sessions": "Devices & sessions",
+  "closeAccount": "Close account",
+  "appSettings": "Language & theme",
+  "about": "About",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "twoFaOn": "Authenticator app 2FA is on",
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "passwordChanged": "Password changed. Crypto withdrawals are paused for 24 hours.",
+  "securityActivity": "Recent security activity",
+  "apiKeys": "API keys",
+  "apiKeysWebOnly": "Create and manage API keys on nsexchange.com. Keys are listed here so you can spot any you don't recognise.",
+  "noApiKeys": "No API keys",
+  "lastUsed": "Last used {date}",
+  "@lastUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "thisDevice": "This device",
+  "logOutSession": "Log out this session",
+  "sessionRemoved": "Session logged out",
+  "bankAccounts": "Bank account",
+  "upiIds": "UPI IDs",
+  "addUpiTitle": "Add a UPI ID in your own name",
+  "errUpi": "Enter a valid UPI ID, like name@bank.",
+  "upiAdded": "UPI ID verified and added",
+  "upiRule": "Only UPI IDs registered in your own KYC name can be added (up to 3).",
+  "bankChangeNote": "To change your bank account, contact support. A new penny-drop check is required.",
+  "nsLoginAlerts": "Login alerts",
+  "nsNewDevice": "New device alerts",
+  "nsDepositWithdrawal": "Deposits & withdrawals",
+  "nsOrderFills": "Order fills",
+  "nsProduct": "Product updates",
+  "email": "Email",
+  "sms": "SMS",
+  "push": "Push",
+  "settingsSaved": "Settings saved",
+  "securityAlwaysOn": "Security alerts by email can't be turned off.",
+  "closeTitle": "Close your account",
+  "closeBody": "Before closing, withdraw all balances and cancel open orders. We keep KYC and transaction records for 5 years after closure, as the PMLA requires. Closure can't be undone.",
+  "closeConfirm": "I understand and want to close my account",
+  "closeRequested": "Closure requested. We'll email you to confirm.",
+  "closeHasBalance": "You still have balances. Withdraw them first.",
+  "kycTitle": "Verify your identity",
+  "kycIntro": "Indian law (PMLA) requires us to verify every user before deposits or trading. It takes about 5 minutes. Keep your PAN and one more ID ready.",
+  "kycSecureNote": "Screenshots are blocked on this screen to protect your documents.",
+  "stepPan": "PAN",
+  "stepSecondId": "Second ID",
+  "stepSelfie": "Liveness selfie",
+  "stepLocation": "Location",
+  "stepProfile": "Profile",
+  "stepBank": "Bank account",
+  "stepReview": "Review & submit",
+  "panNumber": "PAN",
+  "nameAsOnPan": "Full name as on PAN",
+  "dob": "Date of birth",
+  "errPan": "Enter a valid PAN, like ABCDE1234F.",
+  "errDob": "Choose your date of birth. You must be 18 or older.",
+  "verifyPan": "Verify PAN",
+  "panVerified": "PAN {pan} · {name}",
+  "@panVerified": {
+    "placeholders": {
+      "pan": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "useDigilocker": "Aadhaar via DigiLocker (recommended)",
+  "digilockerNote": "You'll sign in to DigiLocker and share your Aadhaar. We never see or store your full Aadhaar number.",
+  "continueDigilocker": "Continue with DigiLocker",
+  "orUploadId": "Or upload a passport or Voter ID",
+  "passport": "Passport",
+  "voterId": "Voter ID",
+  "idNumber": "ID number",
+  "frontPhoto": "Front photo",
+  "backPhoto": "Back photo",
+  "chooseFile": "Choose photo",
+  "errFront": "Add a photo of the front of your ID.",
+  "secondIdDone": "{type} ending {last4}",
+  "@secondIdDone": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "aadhaar": "Aadhaar",
+  "selfieBody": "Take a selfie in good light. Remove glasses and caps. We check that it's a live person and that it matches your ID.",
+  "takeSelfie": "Take selfie",
+  "selfiePassed": "Liveness check passed",
+  "selfieFailed": "We couldn't verify the selfie: {reason}",
+  "@selfieFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "locationBody": "We record where you complete KYC, as the law requires. We use your location once, for this step only.",
+  "allowLocation": "Share my location",
+  "locationDenied": "Location is off. We'll record your IP address instead.",
+  "locationDone": "Recorded: {place}",
+  "@locationDone": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "continueWithoutLocation": "Continue without location",
+  "occupation": "Occupation",
+  "incomeRange": "Annual income",
+  "occSalaried": "Salaried",
+  "occSelfEmployed": "Self-employed",
+  "occBusiness": "Business",
+  "occProfessional": "Professional",
+  "occStudent": "Student",
+  "occRetired": "Retired",
+  "occHomemaker": "Homemaker",
+  "incBelow1l": "Below ₹1 lakh",
+  "inc1l5l": "₹1–5 lakh",
+  "inc5l10l": "₹5–10 lakh",
+  "inc10l25l": "₹10–25 lakh",
+  "inc25l1cr": "₹25 lakh – ₹1 crore",
+  "incAbove1cr": "Above ₹1 crore",
+  "bankBody": "Add a savings or current account in your own name. We send ₹1 to check the name matches your PAN.",
+  "confirmAccountNumber": "Re-enter account number",
+  "errAccount": "Enter 9–18 digits.",
+  "errAccountMatch": "The account numbers don't match.",
+  "errIfsc": "Enter a valid IFSC, like HDFC0001234.",
+  "verifyBank": "Verify bank account",
+  "nameMismatch": "Name at bank ({bank}) doesn't match your PAN ({pan}). Add an account in your own name.",
+  "@nameMismatch": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "pan": {
+        "type": "String"
+      }
+    }
+  },
+  "kycSubmit": "Submit for review",
+  "kycDeclaration": "I confirm the details are mine and correct, and I'm not acting for anyone else.",
+  "kycPendingTitle": "We're reviewing your KYC",
+  "kycSubmittedAt": "Submitted {date}. Most reviews finish within 24 hours.",
+  "@kycSubmittedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kycApprovedTitle": "You're verified",
+  "kycApprovedBody": "You can now deposit INR and crypto, trade, swap and use P2P.",
+  "depositInrNow": "Deposit INR",
+  "kycRejectedTitle": "We couldn't verify you",
+  "kycRetry": "Fix and resubmit",
+  "reKycTitle": "Time to update your KYC",
+  "reKycBody": "We periodically re-verify accounts, as the law requires. Please complete it by {date} to keep trading.",
+  "@reKycBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "startReKyc": "Start re-KYC",
+  "mockControls": "Demo controls (mock mode only)",
+  "mockApprove": "Approve",
+  "mockReject": "Reject",
+  "mockReKyc": "Re-KYC due",
+  "stepDone": "Done",
+  "goHome": "Go to home"
+}

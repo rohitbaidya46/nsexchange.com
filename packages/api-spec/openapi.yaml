@@ -2369,7 +2369,16 @@ paths:
             type: string
       responses:
         "200":
-          description: OK
+          description: File download
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+            application/pdf:
+              schema:
+                type: string
+                format: binary
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":

@@ -500,3 +500,29 @@ Uint8List minimalPdf(String text) {
   out.write('trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n$xref\n%%EOF');
   return Uint8List.fromList(latin1.encode(out.toString()));
 }
+
+/// Data for the mock WebSocket (lib/api/mock/mock_ws.dart). Returns null when the
+/// channel is unknown or private and the token is not valid.
+extension MockStream on MockBackend {
+  Object? streamPayload(String channel, {String? token}) {
+    final parts = channel.split(':');
+    final u = userForToken(token);
+    switch (parts[0]) {
+      case 'tickers':
+        return market.tickers();
+      case 'book':
+        return market.book(parts[1]);
+      case 'trades':
+        return market.trades(parts[1], 1 + _rng.nextInt(3));
+      case 'balances':
+        return u == null ? null : _priced(u);
+      case 'notifications':
+        return null; // pushed on change only
+      default:
+        return null;
+    }
+  }
+
+  /// The user's latest unread notification, for the "notifications" channel.
+  Map<String, dynamic>? latestNotification(String? token) => userForToken(token)?.notificationsFeed.firstOrNull;
+}

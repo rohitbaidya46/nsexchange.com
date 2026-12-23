@@ -64,7 +64,9 @@ for (const [method, path, tag, summary, req, res, opts = {}] of routes) {
     ...(params.length ? { parameters: params } : {}),
     ...(opts.auth === false ? { security: [] } : {}),
     responses: {
-      [status]: res ? { description: 'OK', content: { 'application/json': { schema: schemaFor(res) } } } : { description: 'OK' },
+      [status]: opts.binary
+        ? { description: 'File download', content: Object.fromEntries(['text/csv', 'application/pdf'].map((t) => [t, { schema: { type: 'string', format: 'binary' } }])) }
+        : res ? { description: 'OK', content: { 'application/json': { schema: schemaFor(res) } } } : { description: 'OK' },
       ...(opts.auth === false ? {} : { 401: { $ref: '#/components/responses/Unauthorized' } }),
       400: { $ref: '#/components/responses/BadRequest' },
       429: { $ref: '#/components/responses/RateLimited' },
